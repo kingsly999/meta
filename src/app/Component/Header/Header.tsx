@@ -1,0 +1,23 @@
+"use client"
+import { useRouter } from 'next/navigation';
+import React from 'react';
+
+function Header() {
+    const router=useRouter()
+    return (
+        <nav className='text-white bg-black flex flex-row p-2 items-center w-full z-20 sticky top-0' >
+            <div className='basis-1/2'>
+            <img  src='/MetaCognitivelogobg.png' className='w-36 cursor-pointer' onClick={e=>{router.push('/')}}/>
+            </div>
+            <div className='basis-1/2 flex justify-around '>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/')}}>Home</span>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/About')}}>About</span>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold'>Courses</span>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/ContactUs')}}>Contact Us</span>
+
+            </div>
+        </nav>
+    );
+}
+
+export default Header;
