@@ -77,7 +77,7 @@ const TestimonialSection: React.FC = () => {
             loading="lazy"
             src={testimonialData.avatarSrc}
             alt={`${testimonialData.authorName}'s profile picture`}
-            className="z-10 -mt-24 ml-10 justify-start items-start place-content-start h-36 w-36  rounded-full border-4 border-white shadow-md"
+            className="z-10 -mt-24 ml-10 justify-start items-start place-content-start h-36 w-36 object-cover rounded-full border-4 border-white shadow-md"
           />
           <p className="relative z-10 mt-8 px-8 text-lg italic md:text-xl">
             {testimonialData.testimonialText}

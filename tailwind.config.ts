@@ -13,6 +13,9 @@ export default {
 	fontFamily: {
 		poppins: ['var(--font-poppins)']
 	},
+	borderGradientColors: {
+		'purple-pink': ['#6b46c1', '#f687b3'],
+	  },
   	extend: {
 		animation: {
 			aurora: "aurora 60s linear infinite",
@@ -76,7 +79,7 @@ export default {
   		}
   	}
   },
-  plugins: [require("tailwindcss-animate"),addVariablesForColors],
+  plugins: [require("tailwindcss-animate"),addVariablesForColors,require('tailwindcss-border-gradients')(),],
 } satisfies Config;
 function addVariablesForColors({ addBase, theme }: any) {
 	let allColors = flattenColorPalette(theme("colors"));

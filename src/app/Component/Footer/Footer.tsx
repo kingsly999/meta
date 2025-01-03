@@ -35,11 +35,11 @@ const Footer: React.FC<FooterProps> = (props) => {
           <div className="mt-2 flex gap-3 w-full flex-col md:flex-row ">
 
             <div className="flex flex-row gap-2 items-center justify-start">
-              <img alt="call icon" className="text-white h-4 w-4" src={`./footer_call.svg`}/>
+              <img alt="call icon" className="text-white h-4 w-4" src={`.././footer_call.svg`}/>
               <p className="text-sm text-white">+91 7829696855</p>
             </div>
             <div className="flex flex-row gap-2 items-center ">
-              <img alt="email icon" className="text-white h-4 w-4" src={`./footer_email.svg`}/>
+              <img alt="email icon" className="text-white h-4 w-4" src={'.././footer_email.svg'}/>
               <a href="mailto:support@gkcloud.ai" className="text-sm text-white">Hello@metacognitive.co.in</a>
             </div>
           </div>
@@ -59,21 +59,21 @@ const Footer: React.FC<FooterProps> = (props) => {
               <div className="flex flex-row  gap-5 justify-start">
 
               <Link href="https://twitter.com/meta-cognitive" rel="noopener noreferrer" target="_blank">
-                <img alt="twitter icon" className="text-white h-6 w-6" src={`./Icon fa-brands-x-twitter.svg`} />
+                <img alt="twitter icon" className="text-white h-6 w-6" src={`.././Icon fa-brands-x-twitter.svg`} />
               </Link>
               <Link href="https://www.instagram.com/metacognitivecertifications/?igshid=NzZlODBkYWE4Ng%3D%3D" rel="noopener noreferrer" target="_blank">
-                <img alt="instagram icon" className="text-white h-6 w-6" src={`./Icon akar-instagram-fill.svg`} />
+                <img alt="instagram icon" className="text-white h-6 w-6" src={`.././Icon akar-instagram-fill.svg`} />
               </Link>
               <Link href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
-                <img alt="youtube icon" className="text-white h-6 w-8 " src={`./Icon feather-youtube.svg`} />
+                <img alt="youtube icon" className="text-white h-6 w-8 " src={`.././Icon feather-youtube.svg`} />
               </Link>
               </div>
              <div className="flex flex-row  w-full gap-5 justify-start">
              <Link href="https://www.linkedin.com/company/meta-cognitive/" rel="noopener noreferrer" target="_blank">
-                <img alt="linkedIn icon" className="text-white h-6 w-6" src={`./Icon ion-social-linkedin-outline.svg`} />
+                <img alt="linkedIn icon" className="text-white h-6 w-6" src={`.././Icon ion-social-linkedin-outline.svg`} />
               </Link>
               <Link href="https://www.facebook.com/people/Meta-Cognitive/61550610522824/?mibextid=ZbWKwL" rel="noopener noreferrer" target="_blank">
-                <img alt="facebook icon" className="text-white h-6 w-6" src={`./Icon-facebook.svg`} />
+                <img alt="facebook icon" className="text-white h-6 w-6" src={`.././Icon-facebook.svg`} />
               </Link>
              </div>
              

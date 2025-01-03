@@ -9,6 +9,7 @@ interface CardProps {
   content: string;
   highlight: string;
   onClick: () => void;
+  onHover:()=>void;
   active: boolean;
   index: number;
 }
@@ -60,6 +61,7 @@ const Card = ({
     highlight,
     content,
     onClick,
+    onHover,
     active,
     index,
   }: CardProps) => {
@@ -143,6 +145,7 @@ const Card = ({
             highlight={card.highlight}
             content={card.content}
             onClick={() => handleCardClick(index)}
+            onHover={() => handleCardClick(index)}
             active={activeCard === index}
             index={index}
           />

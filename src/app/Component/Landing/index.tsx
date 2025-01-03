@@ -70,21 +70,22 @@ export default function Landing() {
     const scale = useTransform(scrollYProgress, [0,0.5, 0.7,0.9], [1,20, 3,1]); // Zoom from 1x to 3x
     const translateY = useTransform(scrollYProgress, [0,0.5, 0.7,0.9], [0,0, 100,0]); 
     const translateX = useTransform(scrollYProgress, [0,0.2,0.5, 0.7], ["0%","10%","70%", "100%"]); 
-    const height=useTransform(scrollYProgress, [0.1,0.5], ['0vh','110vh']);
-    const opacity1=useTransform(scrollYProgress, [0.7,0.8], [0,1]);
+    const height=useTransform(scrollYProgress, [0.03,0.3], ['0vh','100vh']);
+    const opacity1=useTransform(scrollYProgress, [0.1,0.4], [0,1]);
     const border=useTransform(scrollYProgress, [0.9,1], ["0%","20%"]);
 
     // const opacity2=useTransform(scrollYProgress, [0.6,0.7], ["none","flex"]);
 
 
-    const opacity=useTransform(scrollYProgress, [0.2,0.23], [0,1]);
+    const opacity=useTransform(scrollYProgress, [0.01,0.23], [0,1]);
 
     const Top=useTransform(scrollYProgress, [0,0.2,0.7], ["0%","30%","50%"]);
 
     const width=useTransform(scrollYProgress,[0,0.4,0.7,0.8],[6,100,1000,0])
     const translateYText = useTransform(scrollYProgress, [0.6,0.8, 1], ["200%","100%", "100%"]); // Text slides over image
     const opacityText = useTransform(scrollYProgress, [0.6,0.7, 0.9], [0,1, 1]); // Fade in text
-    const clip=useTransform(scrollYProgress,[0.3,1],[
+    const clip=useTransform(scrollYProgress,[0.03,0.2,0.5],[
+        "circle(1% at 50% 50%)",
         "circle(1% at 50% 50%)",
         "circle(80% at 50% 50%)",
       ])
@@ -95,19 +96,30 @@ export default function Landing() {
       })
     
     return (
-        <div  className='w-full  h-[600vh] z-50 relative' ref={container} >
-            <div className='h-screen sticky top-0 '>
-            <Vortex
-              backgroundColor="black"
-              rangeY={800}
-              particleCount={50}
-              baseHue={120}
+        <div  className='w-full  h-[300vh]  relative' ref={container} >
+            <div className='h-screen sticky top-0 z-50'>
+            <div
               className="flex items-center flex-col justify-center px-2 md:px-10  w-full h-full">
-
+ <video
+              className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
+              src={'/video/aibg.mp4'}
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              Your browser does not support the video tag.
+            </video>
          <>
          {/* <ModelViewer filePath="/3dlogo.glb" /> */}
 <div className='flex flex-row '>
   <div className='basis-7/12 mt-10'>
+  <div className='flex items-end w-full justify-end relative'>
+  <hr className='w-4/12 border-t-8 border-white -top-16  right-28 absolute'/>
+  <hr className='w-4/12 border-t-4 border-[#711cbf] rotate-90  right-10  absolute'/>
+  </div>
+
+
   <motion.h1
   initial={{x:0}}
   whileInView={{x:-100}}
@@ -124,7 +136,13 @@ export default function Landing() {
    className="text-6xl  font-semibold text-white mt-2 dark:text-white text-center ">
    REDEF<span className='text-[#711cbf]'>I</span>NED
    </motion.h1>
-  </div>
+   <hr className='w-4/12 border-t-8 border-[#711cbf] mt-10'/>
+   <hr className='w-4/12 border-t-4 border-white rotate-90 -ml-16 -mt-12'/>
+
+   {/* <img
+        className="absolute top-10 w-[500px] -z-10 left-40 "
+        src="./Mc-bg.png"/>  */}
+       </div>
   <div className='basis-5/12'>
   <hr className='w-1/12 border-t-4 border-[#711cbf] mb-2'/>
   <span className='w-3/4 mt-2 text-md text-white text-center font-Poppins '>
@@ -193,7 +211,7 @@ GET STARTED
 
 
 
-</Vortex>
+</div>
 
 </div> 
   

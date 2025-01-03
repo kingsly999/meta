@@ -9,6 +9,7 @@ import { ParallaxProvider } from "react-scroll-parallax";
 import Mission from "../../Component/about-us/about-us/Mission";
 import FixedImage from "../../Component/about-us/about-us/animation";
 import Header from "@/app/Component/Header/Header";
+import Footer from "@/app/Component/Footer/Footer";
  
 const Aboutpage: React.FC = () => {
   const [visibleCardIndex, setVisibleCardIndex] = useState(0); // Track the currently visible card
@@ -42,7 +43,8 @@ const Aboutpage: React.FC = () => {
       <Mission />
     </ParallaxProvider>
 
-  
+    <Footer/>
+
           </div>
          
         {/* <Model3D/> */}
