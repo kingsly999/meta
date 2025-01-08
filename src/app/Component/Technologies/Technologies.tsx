@@ -119,11 +119,11 @@ const Technologies = () => {
       type="submit"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="flex justify-center gap-2 items-center mx-auto shadow-xl text-lg bg-gray-50 backdrop-blur-md lg:font-normal isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden border-2 rounded-full group"
+      className="flex justify-center gap-2 items-center ml-2 shadow-xl text-lg bg-purple-400 backdrop-blur-md lg:font-normal isolation-auto  before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden  rounded-full group"
     >
       Read More
       <svg
-        className="w-8 h-8 justify-end group-hover:rotate-90 group-hover:bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
+        className="w-8 h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
         viewBox="0 0 16 19"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -137,13 +137,13 @@ const Technologies = () => {
 
   const InfoCard = ({ title, description }: { title: string; description: string }) => (
     <div 
-      className="bg-gradient-to-bl from-gray-500 to-black opacity-100 rounded-lg space-y-2 p-2 w-80 mt-10"
+      className="bg-gradient-to-bl from-gray-800 to-black opacity-100 rounded-lg space-y-2 p-2 w-80 mt-8 "
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <h2 className="text-2xl font-bold text-white ml-3">{title}</h2>
       <p className="text-base text-white opacity-80 m-3 line-clamp-3 text-justify ">{description}</p>
-      <div className="justify-center text-center items-center">
+      <div className="w-full flex justify-start">
         <ReadMoreButton />
       </div>
     </div>
@@ -180,16 +180,16 @@ const Technologies = () => {
       </div>
 
       <div className="absolute inset-0 flex flex-col justify-between py-10">
-        <div className="flex justify-center items-center gap-64">
+        <div className="flex justify-center items-center gap-72">
           <div className="flex items-center gap-4 ">
             <InfoCard
               title={data[(currentIndex + 6) % data.length].title}
               description={data[(currentIndex + 6) % data.length].description}
             />
-            <img src="/arrow/Arrow_Left.png" alt="left arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_Left.png" alt="left arrow" className="w-24 h-24 object-contain" />
           </div>
           <div className="flex items-center gap-4">
-            <img src="/arrow/Arrow_Right.png" alt="right arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_Right.png" alt="right arrow" className="w-24 h-24 object-contain" />
             <InfoCard
               title={data[currentIndex].title}
               description={data[currentIndex].description}
@@ -197,16 +197,16 @@ const Technologies = () => {
           </div>
         </div>
 
-        <div className="flex justify-center items-center gap-64">
+        <div className="flex justify-center items-center gap-72">
           <div className="flex items-center gap-4">
             <InfoCard
               title={data[(currentIndex + 4) % data.length].title}
               description={data[(currentIndex + 4) % data.length].description}
             />
-            <img src="/arrow/Arrow_D_Left.png" alt="down left arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_D_Left.png" alt="down left arrow" className="w-24 h-24 object-contain" />
           </div>
           <div className="flex items-center gap-4">
-            <img src="/arrow/Arrow_D_Right.png" alt="down right arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_D_Right.png" alt="down right arrow" className="w-24 h-24 object-contain" />
             <InfoCard
               title={data[(currentIndex + 2) % data.length].title}
               description={data[(currentIndex + 2) % data.length].description}
