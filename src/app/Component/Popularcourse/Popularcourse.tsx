@@ -46,7 +46,7 @@ const cardsData = [
     image: "/images/cs.png",
     video: "/videos/bg.mp4",
     icon: "/course_icon/certificate.png",
-    title: "Gogle Cloud Certification",
+    title: "Google Cloud Certification",
     highlight: "cloud",
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
@@ -138,7 +138,7 @@ const Card = ({
  
     return (
         <div className="flex flex-col w-full">
-            <h1 className="text-black text-center text-4xl font-bold">POPULAR COURSES</h1>
+            <h1 className="text-white text-center text-4xl font-bold">POPULAR COURSES</h1>
       <div className="flex flex-row justify-center w-full items-center gap-4 md:gap-6 lg:gap-8 pt-16 sm:pt-24 pb-8 mx-auto px-4 sm:px-6">
         {cardsData.map((card, index) => (
           <Card

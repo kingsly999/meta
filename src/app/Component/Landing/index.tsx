@@ -10,6 +10,7 @@ import CountUp from "react-countup";
 
 import dynamic from "next/dynamic";
 import Popular_courses from "../Popularcourse/Popularcourse";
+import Why_us from "../Why-us/Why-us";
 
 export default function Landing() {
   const container = useRef<HTMLDivElement | null>(null);
@@ -107,8 +108,8 @@ export default function Landing() {
   });
 
   return (
-    <div className="w-full  h-[300vh]  relative" ref={container}>
-      <div className="h-screen sticky top-0 z-50">
+    <div className="w-full relative" ref={container}>
+      <div className="h-screen relative -top-20 z-0 pt-32">
         <div className="flex items-center flex-col justify-center px-2 md:px-10  w-full h-full">
           <video
             className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
@@ -138,7 +139,7 @@ export default function Landing() {
                 </motion.h1>
                 <motion.h1
                   initial={{ transform: "translateX(-100px)" }}
-                  animate={{ transform: "translateX(0px)" }}
+                  whileInView={{ transform: "translateX(0px)" }}
                   transition={{ type: "spring", duration: 2 }}
                   className="text-6xl  font-semibold text-white mt-2 dark:text-white text-center "
                 >
@@ -180,50 +181,6 @@ export default function Landing() {
                 </div>
               </div>
             </div>
-
-            <motion.div
-              className="z-40 text-black font-bold text-xl w-full bg-white   flex justify-center items-center absolute"
-              style={{ height: height, opacity, clipPath: clip }}
-            >
-              {/* <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full ">
-                <motion.h1 className="text-black text-4xl font-bold ">
-                  WHY US
-                </motion.h1>
-                <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around">
-                  {items.map((e, index) => {
-                    return (
-                      <motion.div
-                        key={e.title}
-                        className="flex flex-col justify-around w-full items-center"
-                        style={{ opacity: opacity1 }}
-                      >
-                        <motion.div>
-                          <div className="w-32 h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center">
-                            <img
-                              alt={e.desc}
-                              className="h-14 w-auto"
-                              src={e.image}
-                            />
-                          </div>
-                        </motion.div>
-                        <motion.div>
-                          <div className="text-4xl font-bold text-center text-black">
-                            <CountUp enableScrollSpy end={e.title} />{" "}
-                            <span>+</span>
-                          </div>
-
-                          <p className="text-lg text-black font-medium text-center mb-10">
-                            {e.desc}
-                          </p>
-                        </motion.div>
-                      </motion.div>
-                    );
-                  })}
-                </section>
-              </main> */}
-
-              <Popular_courses/>
-            </motion.div>
           </>
         </div>
       </div>

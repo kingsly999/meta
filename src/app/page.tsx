@@ -11,18 +11,20 @@ import Popularcourse from "./Component/Popularcourse/Popularcourse";
 import Footer from "./Component/Footer/Footer";
 import Technologies from "./Component/Technologies/Technologies";
 import Why_us from "./Component/Why-us/Why-us";
+import Popular_courses from "./Component/Popularcourse/Popularcourse";
 export default function Home() {
   return (
 <div className="h-full w-full ">
 
   <Header />
     <Landing/>
+              <Popular_courses/> 
+
     <Partner/>
     {/* <Shortdescription/> */}
 <Services/>
-{/* <Popularcourse/> */}
 <Technologies/>
-<Why_us/>
+{/* <Why_us/> */}
 <TestimonialSection/>
 <Footer/>
     </div>

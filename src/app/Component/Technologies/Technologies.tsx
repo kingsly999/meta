@@ -1,11 +1,29 @@
 'use client'
-import { useEffect, useState } from "react";
-
+import { useEffect, useState,useRef  } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import WhyUs from "../Why-us/Why-us";
 const Technologies = () => {
+    const container = useRef<HTMLDivElement | null>(null);
+    const { scrollYProgress } = useScroll({
+      target: container,
+      offset: ["start start", "end end"],
+    });
+  const height = useTransform(scrollYProgress, [0.1, 0.3], ["0vh", "100vh"]);
+  const opacity = useTransform(scrollYProgress, [0.1, 0.23], [0, 1]);
+      const clip = useTransform(
+        scrollYProgress,
+        [0.03, 0.2, 0.5],
+        ["circle(1% at 50% 50%)", "circle(1% at 50% 50%)", "circle(80% at 50% 50%)"]
+      );
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isRotating, setIsRotating] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-
+ 
   const logos = [
     "/Techimages/ai.png",
     "/Techimages/azure.png",
@@ -16,7 +34,7 @@ const Technologies = () => {
     "/Techimages/security.png",
     "/Techimages/server.png",
   ];
-
+ 
   const data = [
     {
       title: "Cloud",
@@ -75,37 +93,37 @@ const Technologies = () => {
       highlight: "desktop",
     },
   ];
-
+ 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsRotating(true);
     }, 2000);
-
+ 
     return () => clearTimeout(timer);
   }, []);
-
+ 
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    
+   
     if (isRotating && !isPaused) {
       interval = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % logos.length);
       }, 2000);
     }
-
+ 
     return () => clearInterval(interval);
   }, [isRotating, isPaused, logos.length]);
-
+ 
   const ReadMoreButton = () => (
     <button
       type="submit"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="flex justify-center gap-2 items-center mx-auto shadow-xl text-lg bg-gray-50 backdrop-blur-md lg:font-normal isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden border-2 rounded-full group"
+      className="flex justify-center gap-2 items-center ml-2 shadow-xl text-lg bg-purple-400 backdrop-blur-md lg:font-normal isolation-auto  before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden  rounded-full group"
     >
       Read More
       <svg
-        className="w-8 h-8 justify-end group-hover:rotate-90 group-hover:bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
+        className="w-8 h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
         viewBox="0 0 16 19"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -116,34 +134,35 @@ const Technologies = () => {
       </svg>
     </button>
   );
-
+ 
   const InfoCard = ({ title, description }: { title: string; description: string }) => (
-    <div 
-      className="bg-gradient-to-bl from-gray-500 to-black opacity-100 rounded-lg space-y-2 w-80 m-2"
+    <div
+      className="bg-gradient-to-bl from-gray-800 to-black opacity-100 rounded-lg space-y-2 p-2 w-80 mt-8 "
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <h2 className="text-2xl font-bold text-white ml-3">{title}</h2>
       <p className="text-base text-white opacity-80 m-3 line-clamp-3 text-justify ">{description}</p>
-      <div className="justify-center text-center items-center">
+      <div className="w-full flex justify-start">
         <ReadMoreButton />
       </div>
     </div>
   );
-
+ 
   return (
-    <div className="relative flex items-center justify-center min-h-screen bg-black overflow-hidden">
+    <div className=" w-full  h-[300vh]  relative" ref={container}>
+        <div className="sticky top-0  flex items-center justify-center min-h-screen bg-black  overflow-hidden">
       <div className="absolute w-[8rem] h-[8rem] bg-white rounded-full shadow-md flex items-center justify-center z-30">
         <h1 className="text-lg font-semibold text-gray-800">Technologies</h1>
       </div>
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-0 flex items-center justify-center  ">
         {logos.map((logo, idx) => {
           const angle = ((idx - currentIndex + logos.length) % logos.length) * (360 / logos.length);
           const x = Math.cos((angle * Math.PI) / 180) * 150;
           const y = Math.sin((angle * Math.PI) / 180) * 150;
           const isEvenPosition = ((idx - currentIndex + logos.length) % logos.length) % 2 === 0;
           const bgColorClass = isEvenPosition ? "bg-white" : "bg-purple-400";
-
+ 
           return (
             <div
               key={`logo-${idx}`}
@@ -159,35 +178,35 @@ const Technologies = () => {
           );
         })}
       </div>
-
+ 
       <div className="absolute inset-0 flex flex-col justify-between py-10">
-        <div className="flex justify-center items-center gap-64">
-          <div className="flex items-center gap-4">
+        <div className="flex justify-center items-center gap-72">
+          <div className="flex items-center gap-4 ">
             <InfoCard
               title={data[(currentIndex + 6) % data.length].title}
               description={data[(currentIndex + 6) % data.length].description}
             />
-            <img src="/arrow/Arrow_Left.png" alt="left arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_Left.png" alt="left arrow" className="w-24 h-24 object-contain" />
           </div>
           <div className="flex items-center gap-4">
-            <img src="/arrow/Arrow_Right.png" alt="right arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_Right.png" alt="right arrow" className="w-24 h-24 object-contain" />
             <InfoCard
               title={data[currentIndex].title}
               description={data[currentIndex].description}
             />
           </div>
         </div>
-
-        <div className="flex justify-center items-center gap-64">
+ 
+        <div className="flex justify-center items-center gap-72">
           <div className="flex items-center gap-4">
             <InfoCard
               title={data[(currentIndex + 4) % data.length].title}
               description={data[(currentIndex + 4) % data.length].description}
             />
-            <img src="/arrow/Arrow_D_Left.png" alt="down left arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_D_Left.png" alt="down left arrow" className="w-24 h-24 object-contain" />
           </div>
           <div className="flex items-center gap-4">
-            <img src="/arrow/Arrow_D_Right.png" alt="down right arrow" className="w-32 h-32 object-contain" />
+            <img src="/arrow/Arrow_D_Right.png" alt="down right arrow" className="w-24 h-24 object-contain" />
             <InfoCard
               title={data[(currentIndex + 2) % data.length].title}
               description={data[(currentIndex + 2) % data.length].description}
@@ -195,8 +214,55 @@ const Technologies = () => {
           </div>
         </div>
       </div>
+      <motion.div
+                   className="z-40 text-black font-bold text-xl w-full bg-white   flex justify-center items-center absolute"
+                   style={{ height: height, opacity, clipPath: clip }}
+                 >
+                   {/* <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full ">
+                     <motion.h1 className="text-black text-4xl font-bold ">
+                       WHY US
+                     </motion.h1>
+                     <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around">
+                       {items.map((e, index) => {
+                         return (
+                           <motion.div
+                             key={e.title}
+                             className="flex flex-col justify-around w-full items-center"
+                             style={{ opacity: opacity1 }}
+                           >
+                             <motion.div>
+                               <div className="w-32 h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center">
+                                 <img
+                                   alt={e.desc}
+                                   className="h-14 w-auto"
+                                   src={e.image}
+                                 />
+                               </div>
+                             </motion.div>
+                             <motion.div>
+                               <div className="text-4xl font-bold text-center text-black">
+                                 <CountUp enableScrollSpy end={e.title} />{" "}
+                                 <span>+</span>
+                               </div>
+     
+                               <p className="text-lg text-black font-medium text-center mb-10">
+                                 {e.desc}
+                               </p>
+                             </motion.div>
+                           </motion.div>
+                         );
+                       })}
+                     </section>
+                   </main> */}
+     
+                   <WhyUs/>
+                 </motion.div>
     </div>
+ 
+    </div>
+ 
   );
 };
-
+ 
 export default Technologies;
+ 
