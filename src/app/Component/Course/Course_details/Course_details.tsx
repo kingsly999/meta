@@ -35,7 +35,7 @@ const Course_details: React.FC = () => {
     <div className="flex space-y-10 items-center justify-center ">
     <img src="/course_icon/bg1.jpg" alt="bg"  className="absolute w-full h-screen object-fill opacity-90"/>
 
-      <div className="bg-black bg-opacity-30 items-center justify-center rounded-lg w-[1000px]  border-white border-[1px] border-opacity-15 z-10 grid grid-cols-2">
+      <div className="bg-black bg-opacity-70 items-center justify-center rounded-lg w-[1000px]  border-white border-[1px] border-opacity-15 z-10 grid grid-cols-2">
         <div>
         <div className="text-left bg-transparent p-2">
           {userCourse.length > 0 &&
@@ -72,7 +72,7 @@ const Course_details: React.FC = () => {
           </div>
         </div>
         <div className="mt-4 space-x-4 px-6 mb-5">
-        <button className="group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-rose-300  duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur  hover:underline-offset-4  origin-left hover:decoration-2 hover:text-rose-300 relative bg-neutral-800 h-12 w-44 border text-center p-3 text-gray-50 text-base font-bold rounded-lg  overflow-hidden  before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10  before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-rose-300 after:right-8 after:top-3 after:rounded-full after:blur-lg">
+        <button className="group group-hover:before:duration-500 group-hover:after:duration-500 after:duration-500 hover:border-purple-400  duration-500 before:duration-500 hover:duration-500 hover:after:-right-8 hover:before:right-12 hover:before:-bottom-8 hover:before:blur  hover:underline-offset-4  origin-left hover:decoration-2 hover:text-purple-500 relative bg-neutral-800 h-12 w-44 border text-center p-3 text-gray-50 text-base font-bold rounded-lg  overflow-hidden  before:absolute before:w-12 before:h-12 before:content[''] before:right-1 before:top-1 before:z-10  before:rounded-full before:blur-lg  after:absolute after:z-10 after:w-20 after:h-20 after:content['']  after:bg-purple-500 after:bg-opacity-50 after:right-8 after:top-3 after:rounded-full after:blur-lg">
         Enroll Now
       </button>
         </div>
