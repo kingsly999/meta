@@ -5,7 +5,7 @@ import React from 'react';
 function Header() {
     const router=useRouter()
     return (
-        <nav className='text-white bg-black flex flex-row p-2 items-center w-full z-50 sticky top-0' >
+        <nav className='text-white bg-transparent  flex flex-row p-2 items-center w-full z-50 sticky top-0' >
             <div className='basis-1/2'>
             <img  src='/MetaCognitivelogobg.png' className='w-36 cursor-pointer' onClick={e=>{router.push('/')}}/>
             </div>

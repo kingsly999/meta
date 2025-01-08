@@ -39,9 +39,9 @@ const Why_us = () => {
       const opacity1 = useTransform(scrollYProgress, [0.1, 0.4], [0, 1]);
 
   return (
-    <div>
+    <div className="w-full">
       <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full ">
-        <motion.h1 className="text-white text-4xl font-bold ">WHY US</motion.h1>
+        <motion.h1 className="text-black text-4xl font-bold ">WHY US</motion.h1>
         <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around">
           {items.map((e, index) => {
             return (
@@ -56,11 +56,11 @@ const Why_us = () => {
                   </div>
                 </motion.div>
                 <motion.div>
-                  <div className="text-4xl font-bold text-center text-white">
+                  <div className="text-4xl font-bold text-center text-black">
                     <CountUp enableScrollSpy end={e.title} /> <span>+</span>
                   </div>
 
-                  <p className="text-lg text-white font-medium text-center mb-10">
+                  <p className="text-lg text-black font-medium text-center mb-10">
                     {e.desc}
                   </p>
                 </motion.div>

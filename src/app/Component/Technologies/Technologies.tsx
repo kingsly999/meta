@@ -1,7 +1,25 @@
 'use client'
-import { useEffect, useState } from "react";
-
+import { useEffect, useState,useRef  } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import WhyUs from "../Why-us/Why-us";
 const Technologies = () => {
+    const container = useRef<HTMLDivElement | null>(null);
+    const { scrollYProgress } = useScroll({
+      target: container,
+      offset: ["start start", "end end"],
+    });
+  const height = useTransform(scrollYProgress, [0.1, 0.3], ["0vh", "100vh"]);
+  const opacity = useTransform(scrollYProgress, [0.1, 0.23], [0, 1]);
+      const clip = useTransform(
+        scrollYProgress,
+        [0.03, 0.2, 0.5],
+        ["circle(1% at 50% 50%)", "circle(1% at 50% 50%)", "circle(80% at 50% 50%)"]
+      );
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isRotating, setIsRotating] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -119,7 +137,7 @@ const Technologies = () => {
 
   const InfoCard = ({ title, description }: { title: string; description: string }) => (
     <div 
-      className="bg-gradient-to-bl from-gray-500 to-black opacity-100 rounded-lg space-y-2 w-80 m-2"
+      className="bg-gradient-to-bl from-gray-500 to-black opacity-100 rounded-lg space-y-2 p-2 w-80 mt-10"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -132,11 +150,12 @@ const Technologies = () => {
   );
 
   return (
-    <div className="relative flex items-center justify-center min-h-screen bg-black overflow-hidden">
+    <div className=" w-full  h-[300vh]  relative" ref={container}>
+        <div className="sticky top-0  flex items-center justify-center min-h-screen bg-black  overflow-hidden">
       <div className="absolute w-[8rem] h-[8rem] bg-white rounded-full shadow-md flex items-center justify-center z-30">
         <h1 className="text-lg font-semibold text-gray-800">Technologies</h1>
       </div>
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div className="absolute inset-0 flex items-center justify-center  ">
         {logos.map((logo, idx) => {
           const angle = ((idx - currentIndex + logos.length) % logos.length) * (360 / logos.length);
           const x = Math.cos((angle * Math.PI) / 180) * 150;
@@ -162,7 +181,7 @@ const Technologies = () => {
 
       <div className="absolute inset-0 flex flex-col justify-between py-10">
         <div className="flex justify-center items-center gap-64">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 ">
             <InfoCard
               title={data[(currentIndex + 6) % data.length].title}
               description={data[(currentIndex + 6) % data.length].description}
@@ -195,7 +214,53 @@ const Technologies = () => {
           </div>
         </div>
       </div>
+      <motion.div
+                   className="z-40 text-black font-bold text-xl w-full bg-white   flex justify-center items-center absolute"
+                   style={{ height: height, opacity, clipPath: clip }}
+                 >
+                   {/* <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full ">
+                     <motion.h1 className="text-black text-4xl font-bold ">
+                       WHY US
+                     </motion.h1>
+                     <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around">
+                       {items.map((e, index) => {
+                         return (
+                           <motion.div
+                             key={e.title}
+                             className="flex flex-col justify-around w-full items-center"
+                             style={{ opacity: opacity1 }}
+                           >
+                             <motion.div>
+                               <div className="w-32 h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center">
+                                 <img
+                                   alt={e.desc}
+                                   className="h-14 w-auto"
+                                   src={e.image}
+                                 />
+                               </div>
+                             </motion.div>
+                             <motion.div>
+                               <div className="text-4xl font-bold text-center text-black">
+                                 <CountUp enableScrollSpy end={e.title} />{" "}
+                                 <span>+</span>
+                               </div>
+     
+                               <p className="text-lg text-black font-medium text-center mb-10">
+                                 {e.desc}
+                               </p>
+                             </motion.div>
+                           </motion.div>
+                         );
+                       })}
+                     </section>
+                   </main> */}
+     
+                   <WhyUs/>
+                 </motion.div>
     </div>
+
+    </div>
+  
   );
 };
 
