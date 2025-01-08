@@ -1,5 +1,6 @@
 import BootcampTopics from "@/app/Component/Course/Bootcamp/Bootcamp";
 import Course_details from "@/app/Component/Course/Course_details/Course_details";
+import Eligibility from "@/app/Component/Course/Eligibility/Eligibility";
 import FAQSection from "@/app/Component/Course/FAQ/Faq";
 import FeatureAndRolesSection from "@/app/Component/Course/Feature&Role/FeatureandRole";
 import SessionForm from "@/app/Component/Course/Form/SessionForm";
@@ -26,14 +27,12 @@ const Courses = () => {
         <div className="w-full space-y-6 z-10">
           <Course_details />
         </div>
-        {/* <div className="lg:w-1/3 lg:mt-0 -ml-10">
-          <SessionForm />
-        </div> */}
       </div>
       <div>
       <CardSection />
       <Tools/>
       <FeatureAndRolesSection />
+      <Eligibility/>
       <BootcampTopics />
       <FAQSection />
       <Top_hiring_company />

@@ -40,7 +40,7 @@ const Card: React.FC<CardProps> = ({ title, description, icon, index }) => {
   return (
     <div
       ref={cardRef}
-      className={`transition-all duration-1000 ease-in-out transform ${
+      className={`transition-all duration-1000 ease-in-out transform cursor-pointer ${
         isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"
       }`}
       style={{
@@ -111,7 +111,7 @@ const CardSection: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex items-center justify-center mt-2">
         <div className="bg-black m-0 p-0 min-h-screen w-[1000px] justify-center items-center" >
       <section
         ref={sectionRef}
@@ -122,23 +122,23 @@ const CardSection: React.FC = () => {
          <div className="flex space-x-8 p-10 px-0">
       
       <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
-        <h2 className="text-sm font-medium text-blue-400">Next Cohort starts</h2>
-        <p className="text-xl font-semibold text-gray-300 mt-2">28 Sep, 2023</p>
+        <h2 className="text-lg font-semibold text-blue-400 text-center">Next Cohort starts</h2>
+        <p className="text-base font-medium text-gray-300 mt-2 text-center">28 Sep, 2023</p>
       </div>
 
       <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
-        <h2 className="text-sm font-medium text-blue-400">Program Duration</h2>
-        <p className="text-xl font-semibold text-gray-300 mt-2">03 Months</p>
+        <h2 className="text-lg font-semibold text-blue-400 text-center">Program Duration</h2>
+        <p className="text-base font-medium text-gray-300 mt-2 text-center">03 Months</p>
       </div>
 
       <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
-        <h2 className="text-sm font-medium text-blue-400">Learning Format</h2>
-        <p className="text-xl font-semibold text-gray-300 mt-2">Online Live Classes</p>
+        <h2 className="text-lg font-semibold text-blue-400 text-center">Learning Format</h2>
+        <p className="text-base font-medium text-gray-300 mt-2 text-center">Online Live Classes</p>
       </div>
 
       <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
-        <h2 className="text-sm font-medium text-blue-400">Batch Members</h2>
-        <p className="text-xl font-semibold text-gray-300 mt-2">3</p>
+        <h2 className="text-lg font-semibold text-blue-400 text-center">Batch Members</h2>
+        <p className="text-base font-medium text-gray-300 mt-2 text-center">3</p>
       </div>
     </div>
         <h2 className="text-3xl text-white font-bold mb-8 text-center">Why Join This Program?</h2>

@@ -11,8 +11,8 @@ function Header() {
             </div>
             <div className='basis-1/2 flex justify-around '>
                 <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/')}}>Home</span>
-                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/About')}}>About</span>
-                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/Courses')}}>Courses</span>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/About')}}>Who We Are</span>
+                <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/Courses')}}>What We Offer</span>
                 <span className='hover:cursor-pointer hover:text-lg hover:font-bold' onClick={e=>{router.push('/pages/ContactUs')}}>Contact Us</span>
 
             </div>

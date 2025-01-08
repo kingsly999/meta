@@ -109,7 +109,7 @@ export default function Landing() {
 
   return (
     <div className="w-full relative" ref={container}>
-      <div className="h-screen relative -top-20 z-0 pt-20">
+      <div className="h-screen relative -top-20 z-0 pt-32">
         <div className="flex items-center flex-col justify-center px-2 md:px-10  w-full h-full">
           <video
             className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
