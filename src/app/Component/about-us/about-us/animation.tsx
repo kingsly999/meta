@@ -58,7 +58,7 @@ const FixedImage: React.FC = () => {
       />
       <div className="relative z-10 flex flex-col items-center justify-center text-center text-white space-y-10 px-4">
         {isMerged ? (
-          <p className="text-sm md:text-xl duration-500 mt-6 max-w-3xl text-center">
+          <p className="text-sm md:text-xl duration-500 mt-6 max-w-3xl text-justify">
             At Metacognitive, we are dedicated to harnessing the power of AI to
             deliver transformative learning experiences for students and
             professionals alike. Our curriculum empowers learners to develop

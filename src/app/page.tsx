@@ -9,6 +9,8 @@ import TestimonialSection from "./Component/Testimonial/TestimonialSection";
 import Partner from "./Component/Partners/Partner";
 import Popularcourse from "./Component/Popularcourse/Popularcourse";
 import Footer from "./Component/Footer/Footer";
+import Technologies from "./Component/Technologies/Technologies";
+import Why_us from "./Component/Why-us/Why-us";
 export default function Home() {
   return (
 <div className="h-full w-full ">
@@ -18,7 +20,9 @@ export default function Home() {
     <Partner/>
     {/* <Shortdescription/> */}
 <Services/>
-<Popularcourse/>
+{/* <Popularcourse/> */}
+<Technologies/>
+<Why_us/>
 <TestimonialSection/>
 <Footer/>
     </div>

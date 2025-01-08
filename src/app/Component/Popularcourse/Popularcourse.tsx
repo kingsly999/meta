@@ -18,35 +18,35 @@ const cardsData = [
   {
     image: "/images/DT.png",
     video: "/videos/bg.mp4",
-    icon: "/icon/icon-dcc.png",
-    title: "Multi-Platform Prompt Engineering Bootcamp",
-    highlight: "bootcamp",
+    icon: "/course_icon/college.png",
+    title: "College",
+    highlight: "college",
     content:
       "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
   },
   {
     image: "/images/bgcourse2.jpg",
     video: "/videos/bg.mp4",
-    icon: "/icon/icon-dcc.png",
-    title: "Associate Cloud Engineer",
-    highlight: "cloud",
+    icon: "/course_icon/school.png",
+    title: "School",
+    highlight: "school",
     content:
       "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
   },
   {
     image: "/images/inf.png",
     video: "/videos/bg.mp4",
-    icon: "/icon/icon-dcc.png",
-    title: "Multi Cloud Certification",
-    highlight: "cloud",
+    icon: "/course_icon/work.png",
+    title: "Work",
+    highlight: "work",
     content:
       "Cloud computing is one of the most transformative technologies of our time. It is revolutionizing the way businesses operate and is creating new opportunities for professionals in every field. If you are interested in a career in cloud computing, the best way to get started is by enrolling in a cloud computing program. A cloud computing program will teach you the skills and knowledge you need to be successful in this exciting field.",
   },
   {
     image: "/images/cs.png",
     video: "/videos/bg.mp4",
-    icon: "/icon/icon-dcc.png",
-    title: "Consultancy Services",
+    icon: "/course_icon/certificate.png",
+    title: "Gogle Cloud Certification",
     highlight: "cloud",
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
@@ -92,15 +92,20 @@ const Card = ({
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-30"></div>
         <div className="relative z-10 flex flex-col items-start justify-end w-full h-full">
           {!active && (
-            <div className="w-16 sm:w-20 flex justify-center items-center mb-4">
-              <img src='/icon/open-book.png' alt="Icon" className="w-8 sm:w-10 h-8 sm:h-10" />
+            <div className="w-16 sm:w-20 flex justify-center items-center mb-4 ">
+              <div className="bg-white p-2 rounded-2xl">
+              <img src={cardsData[index].icon} alt="Icon" className="w-8 sm:w-10 h-8 sm:h-10" />
+              </div>
             </div>
           )}
  
           {active && (
             <>
               <div className="text-white space-x-2 flex ml-4">
-              <img src='/icon/open-book.png' alt="Icon" className="w-8 sm:w-10 h-8 sm:h-10" />
+                <div className="bg-white p-2 rounded-2xl">
+                <img src={cardsData[index].icon} alt="Icon" className="w-8 sm:w-10 h-8 sm:h-10" />
+
+                </div>
  
                 <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl flex space-x-1 mt-2">
                   {title.split(" ").map((word, i) =>
@@ -124,7 +129,7 @@ const Card = ({
     );
   };
  
-  const Service = () => {
+  const Popular_courses = () => {
     const [activeCard, setActiveCard] = useState(0);
  
     const handleCardClick = (index: number) => {
@@ -133,7 +138,7 @@ const Card = ({
  
     return (
         <div className="flex flex-col w-full">
-            <h1 className="text-white text-center text-4xl font-bold">Popular Courses</h1>
+            <h1 className="text-black text-center text-4xl font-bold">POPULAR COURSES</h1>
       <div className="flex flex-row justify-center w-full items-center gap-4 md:gap-6 lg:gap-8 pt-16 sm:pt-24 pb-8 mx-auto px-4 sm:px-6">
         {cardsData.map((card, index) => (
           <Card
@@ -150,11 +155,10 @@ const Card = ({
             index={index}
           />
         ))}
-        <h1 className="text-white underline cursor-pointer">view all</h1>
       </div>
       </div>
 
     );
   };
  
-  export default Service;
+  export default Popular_courses;

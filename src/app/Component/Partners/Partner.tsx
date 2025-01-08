@@ -19,7 +19,7 @@ const Partner: React.FC = () => {
         {/* Header */}
         <div className="flex flex-row justify-center text-left space-y-6 p-4">
           <p className="text-white text-5xl text-center">
-            Exceptional Partners <br />
+          Valued Partners <br />
             <span className="text-purple-500">We've Collaborated With</span>
           </p>
         </div>

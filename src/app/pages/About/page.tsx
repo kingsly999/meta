@@ -24,7 +24,7 @@ const Aboutpage: React.FC = () => {
       style={{ scrollBehavior: "smooth" }}
     >
       <Head>
-       <title>Become an AI Expert: Top-Rated AI Training Courses Online | GK Cloud</title>
+       <title></title>
         <meta name="description" content="This is my project description" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -37,7 +37,7 @@ const Aboutpage: React.FC = () => {
           <div className="h-[200vh]"></div>
           </div>
  
-          <div className="z-30 absolute bg-black">
+          <div className="z-30 relative bg-black">
           <ParallaxProvider>
       <Journey />
       <Mission />

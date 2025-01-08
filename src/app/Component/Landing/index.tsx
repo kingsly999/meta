@@ -1,221 +1,232 @@
-"use client"
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion"
-import { Container } from 'postcss';
-import CountUp from 'react-countup';
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import CountUp from "react-countup";
 
-import { ContainerScroll } from '@/components/ui/container-scroll-animation';
-import { Vortex } from '@/components/ui/vortex';
-import { AuroraBackground } from '@/components/ui/aurora-background';
-import { BackgroundGradientAnimation } from '@/components/ui/background-gradient-animation';
-import AnimatedCircularProgressBar from '@/components/ui/animated-circular-progress-bar';
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
+import Popular_courses from "../Popularcourse/Popularcourse";
 
 export default function Landing() {
-    const container=useRef<HTMLDivElement|null>(null);
-    const ModelViewer = dynamic(() => import('../Modalviewer/Modalviewer'), { ssr: false });
-    const items = [
-      {
-          image: "/mentor.png",
-          title: 20,
-          desc: "Mentors"
+  const container = useRef<HTMLDivElement | null>(null);
+  const items = [
+    {
+      image: "/mentor.png",
+      title: 20,
+      desc: "Mentors",
+    },
+    {
+      image: "/year.png",
+      title: 25,
+      desc: "Years",
+    },
+    {
+      image: "/book.png",
 
-      }, {
-          image:  "/year.png",
-          title: 25,
-          desc: "Years"
-
-      }, {
-          image:  "/book.png",
-
-          title: 50000,
-          desc: "Courses"
-
-      }, {
-          image:  "/students.png",
-          title: 15000,
-          desc: "Students"
-
-      }
+      title: 50000,
+      desc: "Courses",
+    },
+    {
+      image: "/students.png",
+      title: 15000,
+      desc: "Students",
+    },
   ];
-    const [isLoaded, setIsLoaded] = useState(false);
-    const [value, setValue] = useState(0);
-    useEffect(() => {
-      console.log('React version:', React.version);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [value, setValue] = useState(0);
+  useEffect(() => {
 
-      const handleIncrement = (prev: number) => {
-        if (prev === 100) {
-          setIsLoaded(true)
+    const handleIncrement = (prev: number) => {
+      if (prev === 100) {
+        setIsLoaded(true);
 
-          return 0;
+        return 0;
+      }
+      return prev + 10;
+    };
+    setValue(handleIncrement);
+    const interval = setInterval(() => setValue(handleIncrement), 500);
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
+  const { scrollYProgress } = useScroll({
+    target: container,
+    offset: ["start start", "end end"],
+  });
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.7, 0.9],
+    [1, 20, 3, 1]
+  );
+  const translateY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 0.7, 0.9],
+    [0, 0, 100, 0]
+  );
+  const translateX = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.5, 0.7],
+    ["0%", "10%", "70%", "100%"]
+  );
+  const height = useTransform(scrollYProgress, [0.03, 0.3], ["0vh", "100vh"]);
+  const opacity1 = useTransform(scrollYProgress, [0.1, 0.4], [0, 1]);
+  const border = useTransform(scrollYProgress, [0.9, 1], ["0%", "20%"]);
 
-        }
-        return prev + 10;
-      };
-      setValue(handleIncrement);
-      const interval = setInterval(() => setValue(handleIncrement), 500);
-      return () =>{
-   
-        clearInterval(interval);
-      } 
-    }, []);
-    // useEffect(() => {
-    //   const timer = setTimeout(() => setIsLoaded(true), 5000); // Delay animation
-    //   return () => clearTimeout(timer);
-    // }, []);
-    const {scrollYProgress}=useScroll({
-        target:container,
-        offset:['start start', 'end end']
-    })
-    const scale = useTransform(scrollYProgress, [0,0.5, 0.7,0.9], [1,20, 3,1]); // Zoom from 1x to 3x
-    const translateY = useTransform(scrollYProgress, [0,0.5, 0.7,0.9], [0,0, 100,0]); 
-    const translateX = useTransform(scrollYProgress, [0,0.2,0.5, 0.7], ["0%","10%","70%", "100%"]); 
-    const height=useTransform(scrollYProgress, [0.03,0.3], ['0vh','100vh']);
-    const opacity1=useTransform(scrollYProgress, [0.1,0.4], [0,1]);
-    const border=useTransform(scrollYProgress, [0.9,1], ["0%","20%"]);
+  const opacity = useTransform(scrollYProgress, [0.01, 0.23], [0, 1]);
 
-    // const opacity2=useTransform(scrollYProgress, [0.6,0.7], ["none","flex"]);
+  const Top = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.7],
+    ["0%", "30%", "50%"]
+  );
 
+  const width = useTransform(
+    scrollYProgress,
+    [0, 0.4, 0.7, 0.8],
+    [6, 100, 1000, 0]
+  );
+  const translateYText = useTransform(
+    scrollYProgress,
+    [0.6, 0.8, 1],
+    ["200%", "100%", "100%"]
+  );
+  const opacityText = useTransform(scrollYProgress, [0.6, 0.7, 0.9], [0, 1, 1]);
+  const clip = useTransform(
+    scrollYProgress,
+    [0.03, 0.2, 0.5],
+    ["circle(1% at 50% 50%)", "circle(1% at 50% 50%)", "circle(80% at 50% 50%)"]
+  );
 
-    const opacity=useTransform(scrollYProgress, [0.01,0.23], [0,1]);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    console.log("x changed to", latest);
+  });
 
-    const Top=useTransform(scrollYProgress, [0,0.2,0.7], ["0%","30%","50%"]);
+  return (
+    <div className="w-full  h-[300vh]  relative" ref={container}>
+      <div className="h-screen sticky top-0 z-50">
+        <div className="flex items-center flex-col justify-center px-2 md:px-10  w-full h-full">
+          <video
+            className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
+            src={"/video/aibg.mp4"}
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            Your browser does not support the video tag.
+          </video>
+          <>
+            <div className="flex flex-row ">
+              <div className="basis-7/12 mt-10">
+                <div className="flex items-end w-full justify-end relative">
+                  <hr className="w-4/12 border-t-8 border-white -top-16  right-28 absolute" />
+                  <hr className="w-4/12 border-t-4 border-[#711cbf] rotate-90  right-10  absolute" />
+                </div>
 
-    const width=useTransform(scrollYProgress,[0,0.4,0.7,0.8],[6,100,1000,0])
-    const translateYText = useTransform(scrollYProgress, [0.6,0.8, 1], ["200%","100%", "100%"]); // Text slides over image
-    const opacityText = useTransform(scrollYProgress, [0.6,0.7, 0.9], [0,1, 1]); // Fade in text
-    const clip=useTransform(scrollYProgress,[0.03,0.2,0.5],[
-        "circle(1% at 50% 50%)",
-        "circle(1% at 50% 50%)",
-        "circle(80% at 50% 50%)",
-      ])
+                <motion.h1
+                  initial={{ x: 0 }}
+                  whileInView={{ x: -100 }}
+                  transition={{ type: "spring", duration: 2 }}
+                  className="text-6xl  font-semibold text-white dark:text-white text-center "
+                >
+                  LE<span className="text-[#711cbf]">A</span>RNING
+                </motion.h1>
+                <motion.h1
+                  initial={{ transform: "translateX(-100px)" }}
+                  animate={{ transform: "translateX(0px)" }}
+                  transition={{ type: "spring", duration: 2 }}
+                  className="text-6xl  font-semibold text-white mt-2 dark:text-white text-center "
+                >
+                  REDEF<span className="text-[#711cbf]">I</span>NED
+                </motion.h1>
+                <hr className="w-4/12 border-t-8 border-[#711cbf] mt-10" />
+                <hr className="w-4/12 border-t-4 border-white rotate-90 -ml-16 -mt-12" />
+              </div>
+              <div className="basis-5/12 text-justify">
+                <hr className="w-1/12 border-t-4 border-[#711cbf] mb-2" />
+                <span className="mt-2 text-md text-white font-Poppins">
+                  Meta Cognitive empowers students and professionals with
+                  personalized pathways in emerging technologies, leveraging AI
+                  to drive innovation and success. We deliver industry-relevant
+                  courses tailored to individual goals, aligned with market
+                  demands, and enriched with practical projects and real-world
+                  case studies. Through AI-driven solutions, we personalize
+                  learning, promote creativity, and equip learners with
+                  essential future-ready skills.
+                </span>
 
-
-    useMotionValueEvent(scrollYProgress, "change", (latest) => {
-        console.log("x changed to", latest)
-      })
-    
-    return (
-        <div  className='w-full  h-[300vh]  relative' ref={container} >
-            <div className='h-screen sticky top-0 z-50'>
-            <div
-              className="flex items-center flex-col justify-center px-2 md:px-10  w-full h-full">
- <video
-              className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
-              src={'/video/aibg.mp4'}
-              autoPlay
-              loop
-              muted
-              playsInline
-            >
-              Your browser does not support the video tag.
-            </video>
-         <>
-         {/* <ModelViewer filePath="/3dlogo.glb" /> */}
-<div className='flex flex-row '>
-  <div className='basis-7/12 mt-10'>
-  <div className='flex items-end w-full justify-end relative'>
-  <hr className='w-4/12 border-t-8 border-white -top-16  right-28 absolute'/>
-  <hr className='w-4/12 border-t-4 border-[#711cbf] rotate-90  right-10  absolute'/>
-  </div>
-
-
-  <motion.h1
-  initial={{x:0}}
-  whileInView={{x:-100}}
-
-  transition={{ type: "spring",duration:2}}
-
-  className="text-6xl  font-semibold text-white dark:text-white text-center ">
-  LE<span className='text-[#711cbf]'>A</span>RNING
-   </motion.h1>
-   <motion.h1 
-     initial={{ transform: "translateX(-100px)" }}
-     animate={{ transform: "translateX(0px)" }}
-     transition={{ type: "spring",duration:2 }}
-   className="text-6xl  font-semibold text-white mt-2 dark:text-white text-center ">
-   REDEF<span className='text-[#711cbf]'>I</span>NED
-   </motion.h1>
-   <hr className='w-4/12 border-t-8 border-[#711cbf] mt-10'/>
-   <hr className='w-4/12 border-t-4 border-white rotate-90 -ml-16 -mt-12'/>
-
-   {/* <img
-        className="absolute top-10 w-[500px] -z-10 left-40 "
-        src="./Mc-bg.png"/>  */}
-       </div>
-  <div className='basis-5/12'>
-  <hr className='w-1/12 border-t-4 border-[#711cbf] mb-2'/>
-  <span className='w-3/4 mt-2 text-md text-white text-center font-Poppins '>
-  Meta Cognitive empowers students and professionals with personalized pathways in emerging technologies, leveraging AI to drive innovation and success. We deliver industry-relevant courses tailored to individual goals, aligned with market demands, and enriched with practical projects and real-world case studies. Through AI-driven solutions, we personalize learning, promote creativity, and equip learners with essential future-ready skills.
-   </span>
-   <div className='flex flex-row justify-start gap-12 py-10 w-3/4'>
-<button
-  type="submit"
-  className="flex justify-center gap-2 items-center  shadow-xl hover:scale-105 text-lg bg-gradient-to-b from-[#711cbf] via-[#7f56f3] to-[#5691f3] backdrop-blur-md lg:font-semibold isolation-auto  before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-4 py-2 overflow-hidden  rounded-full group"
->
-GET STARTED
- <svg
-    className="w-8 h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
-    viewBox="0 0 16 19"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
-      className="fill-gray-800 group-hover:fill-gray-800"
-    ></path>
-  </svg>
-</button>
-
-
-
-   </div>
-  </div>
-
-</div>
-
-  
-<motion.div className='z-50 text-black font-bold text-xl w-full bg-white   flex justify-center items-center absolute' style={{height:height,opacity,clipPath:clip}}>
-<main className='flex flex-col justify-center items-center gap-14 mt-24 w-full '  >
-  <motion.h1 className='text-black text-4xl font-bold '>WHY US</motion.h1>
-            <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around" >
-{
-    items.map((e,index)=>{
-        return <motion.div key={e.title} className='flex flex-col justify-around w-full items-center' style={{opacity:opacity1}}>
-             <motion.div
-            
-            >
-            <div className='w-32 h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center'>
-            <img
-                                 alt={e.desc}  
-                                        className="h-14 w-auto"
-                                        src={e.image}/>
-                                        
+                <div className="flex flex-row justify-start gap-12 py-10 w-3/4">
+                  <button
+                    type="submit"
+                    className="flex justify-center gap-2 items-center  shadow-xl hover:scale-105 text-lg bg-gradient-to-b from-[#711cbf] via-[#7f56f3] to-[#5691f3] backdrop-blur-md lg:font-semibold isolation-auto  before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-4 py-2 overflow-hidden  rounded-full group"
+                  >
+                    GET STARTED
+                    <svg
+                      className="w-8 h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
+                      viewBox="0 0 16 19"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
+                        className="fill-gray-800 group-hover:fill-gray-800"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
-            </motion.div>
+
             <motion.div
-        
+              className="z-40 text-black font-bold text-xl w-full bg-white   flex justify-center items-center absolute"
+              style={{ height: height, opacity, clipPath: clip }}
             >
-            <div className='text-4xl font-bold text-center text-black'>
-            <CountUp enableScrollSpy end={e.title} /> <span>+</span>
-          </div>
-           
-            <p className='text-lg text-black font-medium text-center mb-10'>{e.desc}</p>
+              {/* <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full ">
+                <motion.h1 className="text-black text-4xl font-bold ">
+                  WHY US
+                </motion.h1>
+                <section className=" w-full  lg:px-14  grid grid-cols-2 lg:grid-cols-4 gap-2  items-start justify-around">
+                  {items.map((e, index) => {
+                    return (
+                      <motion.div
+                        key={e.title}
+                        className="flex flex-col justify-around w-full items-center"
+                        style={{ opacity: opacity1 }}
+                      >
+                        <motion.div>
+                          <div className="w-32 h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center">
+                            <img
+                              alt={e.desc}
+                              className="h-14 w-auto"
+                              src={e.image}
+                            />
+                          </div>
+                        </motion.div>
+                        <motion.div>
+                          <div className="text-4xl font-bold text-center text-black">
+                            <CountUp enableScrollSpy end={e.title} />{" "}
+                            <span>+</span>
+                          </div>
+
+                          <p className="text-lg text-black font-medium text-center mb-10">
+                            {e.desc}
+                          </p>
+                        </motion.div>
+                      </motion.div>
+                    );
+                  })}
+                </section>
+              </main> */}
+
+              <Popular_courses/>
             </motion.div>
-        </motion.div>
-    })
+          </>
+        </div>
+      </div>
+    </div>
+  );
 }
-        </section>
-        </main></motion.div>
-
-</>
-
-
-
-</div>
-
-</div> 
-  
-</div>
-    );
-}
-

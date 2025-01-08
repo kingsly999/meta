@@ -9,18 +9,12 @@ const Mission: React.FC = () => {
           <div className="text-white space-y-6 p-4">
             <div className="space-y-6 animate-fade-in">
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
-                Our Mission
+                Our Vision & Mission
               </h2>
               <p className="text-lg md:text-xl leading-relaxed text-justify">
-                At Meta Cognitive, we recognize the importance of streamlining
-                the learning process. From lab, exam vouchers to comprehensive
-                exam preparation materials, we've got you covered. One key
-                aspect of our commitment to accessibility is our limited batch
-                size policy. This personalized approach fosters a sense of
-                community, where learners can engage with instructors and peers,
-                ask questions, and explore their interests freely.
-              </p>
-              <div className="space-y-4">
+              Mission: <br/>To create Innovative and ethical AI solutions that can positively impact People’s lives and transform industries. <br/>
+              Vision: <br/>To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
+              {/* <div className="space-y-4">
                 {[
                   "Identify Career Prospects",
                   "Build Customised Career Plans",
@@ -32,7 +26,7 @@ const Mission: React.FC = () => {
                     <span className="text-lg">{item}</span>
                   </div>
                 ))}
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="relative h-[350px] sm:h-[300px] md:h-[650px] lg:h-[480px] overflow-hidden rounded-lg">

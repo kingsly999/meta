@@ -1,0 +1,202 @@
+'use client'
+import { useEffect, useState } from "react";
+
+const Technologies = () => {
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [isRotating, setIsRotating] = useState<boolean>(false);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+
+  const logos = [
+    "/Techimages/ai.png",
+    "/Techimages/azure.png",
+    "/Techimages/azureinfrastructure.png",
+    "/Techimages/cloud-computing.png",
+    "/Techimages/infrastructure.png",
+    "/Techimages/management.png",
+    "/Techimages/security.png",
+    "/Techimages/server.png",
+  ];
+
+  const data = [
+    {
+      title: "Cloud",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
+      highlight: "bootcamp",
+    },
+    {
+      title: "AI",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
+      highlight: "cloud",
+    },
+    {
+      title: "Azure",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Cloud computing is one of the mostg program will teach you the skills and knowledge you need to be successful in this exciting field.",
+      highlight: "cloud",
+    },
+    {
+      title: "Azure Infrastructure",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
+      highlight: "desktop",
+    },
+    {
+      title: "Cloud-Computing",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
+      highlight: "bootcamp",
+    },
+    {
+      title: "Infrastructure",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
+      highlight: "cloud",
+    },
+    {
+      title: "Business Automation",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Cloud computing is one of the mostg program will teach you the skills and knowledge you need to be successful in this exciting field.",
+      highlight: "cloud",
+    },
+    {
+      title: "Security",
+      avatarSrc: "/user/ps1.jpeg",
+      description:
+        "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
+      highlight: "desktop",
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsRotating(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    
+    if (isRotating && !isPaused) {
+      interval = setInterval(() => {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % logos.length);
+      }, 2000);
+    }
+
+    return () => clearInterval(interval);
+  }, [isRotating, isPaused, logos.length]);
+
+  const ReadMoreButton = () => (
+    <button
+      type="submit"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="flex justify-center gap-2 items-center mx-auto shadow-xl text-lg bg-gray-50 backdrop-blur-md lg:font-normal isolation-auto border-gray-50 before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 hover:text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden border-2 rounded-full group"
+    >
+      Read More
+      <svg
+        className="w-8 h-8 justify-end group-hover:rotate-90 group-hover:bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
+        viewBox="0 0 16 19"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
+          className="fill-gray-800 group-hover:fill-gray-800"
+        ></path>
+      </svg>
+    </button>
+  );
+
+  const InfoCard = ({ title, description }: { title: string; description: string }) => (
+    <div 
+      className="bg-gradient-to-bl from-gray-500 to-black opacity-100 rounded-lg space-y-2 w-80 m-2"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <h2 className="text-2xl font-bold text-white ml-3">{title}</h2>
+      <p className="text-base text-white opacity-80 m-3 line-clamp-3 text-justify ">{description}</p>
+      <div className="justify-center text-center items-center">
+        <ReadMoreButton />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="relative flex items-center justify-center min-h-screen bg-black overflow-hidden">
+      <div className="absolute w-[8rem] h-[8rem] bg-white rounded-full shadow-md flex items-center justify-center z-30">
+        <h1 className="text-lg font-semibold text-gray-800">Technologies</h1>
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        {logos.map((logo, idx) => {
+          const angle = ((idx - currentIndex + logos.length) % logos.length) * (360 / logos.length);
+          const x = Math.cos((angle * Math.PI) / 180) * 150;
+          const y = Math.sin((angle * Math.PI) / 180) * 150;
+          const isEvenPosition = ((idx - currentIndex + logos.length) % logos.length) % 2 === 0;
+          const bgColorClass = isEvenPosition ? "bg-white" : "bg-purple-400";
+
+          return (
+            <div
+              key={`logo-${idx}`}
+              className={`absolute w-16 h-16 ${bgColorClass} rounded-full shadow-lg flex items-center justify-center border-2 border-gray-200 transition-transform duration-1000 ease-in-out cursor-pointer hover:scale-110`}
+              style={{
+                transform: `translate(${x}px, ${y}px)`,
+              }}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <img src={logo} alt={`Logo ${idx + 1}`} className="w-12 h-12 object-contain" />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="absolute inset-0 flex flex-col justify-between py-10">
+        <div className="flex justify-center items-center gap-64">
+          <div className="flex items-center gap-4">
+            <InfoCard
+              title={data[(currentIndex + 6) % data.length].title}
+              description={data[(currentIndex + 6) % data.length].description}
+            />
+            <img src="/arrow/Arrow_Left.png" alt="left arrow" className="w-32 h-32 object-contain" />
+          </div>
+          <div className="flex items-center gap-4">
+            <img src="/arrow/Arrow_Right.png" alt="right arrow" className="w-32 h-32 object-contain" />
+            <InfoCard
+              title={data[currentIndex].title}
+              description={data[currentIndex].description}
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-center items-center gap-64">
+          <div className="flex items-center gap-4">
+            <InfoCard
+              title={data[(currentIndex + 4) % data.length].title}
+              description={data[(currentIndex + 4) % data.length].description}
+            />
+            <img src="/arrow/Arrow_D_Left.png" alt="down left arrow" className="w-32 h-32 object-contain" />
+          </div>
+          <div className="flex items-center gap-4">
+            <img src="/arrow/Arrow_D_Right.png" alt="down right arrow" className="w-32 h-32 object-contain" />
+            <InfoCard
+              title={data[(currentIndex + 2) % data.length].title}
+              description={data[(currentIndex + 2) % data.length].description}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Technologies;

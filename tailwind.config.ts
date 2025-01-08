@@ -10,26 +10,55 @@ export default {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-	fontFamily: {
-		poppins: ['var(--font-poppins)']
-	},
-	borderGradientColors: {
-		'purple-pink': ['#6b46c1', '#f687b3'],
-	  },
+  	fontFamily: {
+  		poppins: [
+  			'var(--font-poppins)'
+  		]
+  	},
+  	borderGradientColors: {
+  		'purple-pink': [
+  			'#6b46c1',
+  			'#f687b3'
+  		]
+  	},
   	extend: {
-		animation: {
-			aurora: "aurora 60s linear infinite",
-		  },
-		  keyframes: {
-			aurora: {
-			  from: {
-				backgroundPosition: "50% 50%, 50% 50%",
-			  },
-			  to: {
-				backgroundPosition: "350% 50%, 350% 50%",
-			  },
-			},
-		  },
+  		animation: {
+  			aurora: 'aurora 60s linear infinite',
+  			load: 'loadAnimation 2s infinite',
+  			'accordion-down': 'accordion-down 0.2s ease-out',
+  			'accordion-up': 'accordion-up 0.2s ease-out'
+  		},
+  		keyframes: {
+  			loadAnimation: {
+  				'100%': {
+  					'background-position': '-100% 0'
+  				}
+  			},
+  			aurora: {
+  				from: {
+  					backgroundPosition: '50% 50%, 50% 50%'
+  				},
+  				to: {
+  					backgroundPosition: '350% 50%, 350% 50%'
+  				}
+  			},
+  			'accordion-down': {
+  				from: {
+  					height: '0'
+  				},
+  				to: {
+  					height: 'var(--radix-accordion-content-height)'
+  				}
+  			},
+  			'accordion-up': {
+  				from: {
+  					height: 'var(--radix-accordion-content-height)'
+  				},
+  				to: {
+  					height: '0'
+  				}
+  			}
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
