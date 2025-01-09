@@ -7,6 +7,15 @@ const Mission: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="text-white space-y-6 p-4">
+                     <div className="space-y-6 animate-fade-in">
+              <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
+          Vission
+              </h2>
+              <p className="text-lg md:text-xl leading-relaxed text-justify">
+              To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
+             
+            </div>
+            <br/>
             <div className="space-y-6 animate-fade-in">
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
              Mission
@@ -27,15 +36,6 @@ const Mission: React.FC = () => {
                   </div>
                 ))}
               </div> */}
-            </div>
-            <br/>
-            <div className="space-y-6 animate-fade-in">
-              <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
-          Vission
-              </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-justify">
-              To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
-             
             </div>
           </div>
           <div className="relative h-[350px] sm:h-[300px] md:h-[650px] lg:h-[480px] overflow-hidden rounded-lg">

@@ -216,7 +216,7 @@ export default function Services() {
                   AI Learning
                 </motion.h1>
 
-                <h1>
+                <h1  className="text-justify">
                   AI Learning refers to the process of acquiring knowledge and
                   skills related to artificial intelligence (AI). It encompasses
                   understanding key concepts such as machine learning, neural
@@ -243,12 +243,12 @@ export default function Services() {
                 >
                   Customize Learning
                 </motion.h1>
-                <h1>
-                  "Discover a personalized and interactive way to learn with our
+                <h1 className="text-justify">
+                  Discover a personalized and interactive way to learn with our
                   platform. Whether you're advancing your career, diving into a
                   new hobby, or brushing up on your skills, our tailored
                   resources and tools ensure a seamless and engaging learning
-                  experience. Start building your knowledge today!"
+                  experience. Start building your knowledge today!
                 </h1>
                 <button
                   className="text-white bg-gradient-to-r from-emerald-500 mt-3 via-emerald-600 to-emerald-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-emerald-300 dark:focus:ring-emerald-800 shadow-lg shadow-emerald-500/50 dark:shadow-lg dark:shadow-emerald-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"
@@ -272,12 +272,12 @@ export default function Services() {
                   1 to 1 Training
                 </motion.h1>
 
-                <h1>
-                  "Unlock your full potential with dedicated 1-to-1 training
+                <h1 className="text-justify">
+                  Unlock your full potential with dedicated 1-to-1 training
                   tailored to your unique goals and pace. Work closely with
                   expert instructors who provide personalized guidance, hands-on
                   support, and focused feedback to help you achieve measurable
-                  results. Your success starts here!"
+                  results. Your success starts here!
                 </h1>
                 <button
                   className="text-white bg-gradient-to-r from-purple-500 mt-3 via-purple-600 to-purple-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-purple-300 dark:focus:ring-purple-800 shadow-lg shadow-purple-500/50 dark:shadow-lg dark:shadow-purple-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"

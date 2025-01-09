@@ -111,15 +111,16 @@ const Tools: React.FC = () => {
                         color="text.secondary"
                       ></TimelineOppositeContent>
                       <TimelineSeparator>
-                        {index > 0 && <TimelineConnector />}
+                        {index > 0 && <TimelineConnector style={{height:"15px"}} />}
                         <TimelineDot
                           color={index % 2 === 0 ? "primary" : "secondary"}
+                          style={{fontSize:"30px",padding:"10px"}}
                         >
                           {tool.icon}
                         </TimelineDot>
-                        {index < toolsData.length - 1 && <TimelineConnector />}
+                        {index < toolsData.length - 1 && <TimelineConnector style={{height:"15px"}} />}
                       </TimelineSeparator>
-                      <TimelineContent sx={{ py: "20px", px: 2 }}>
+                      <TimelineContent sx={{py:"30px"}} >
                         <Typography variant="h6" component="span">
                           {tool.title}
                         </Typography>
