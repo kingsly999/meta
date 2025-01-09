@@ -23,7 +23,7 @@ const Technologies = () => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isRotating, setIsRotating] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
- 
+
   const logos = [
     "/Techimages/ai.png",
     "/Techimages/azure.png",
@@ -34,7 +34,7 @@ const Technologies = () => {
     "/Techimages/security.png",
     "/Techimages/server.png",
   ];
- 
+
   const data = [
     {
       title: "Cloud",
@@ -93,27 +93,27 @@ const Technologies = () => {
       highlight: "desktop",
     },
   ];
- 
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsRotating(true);
     }, 2000);
- 
+
     return () => clearTimeout(timer);
   }, []);
- 
+
   useEffect(() => {
     let interval: NodeJS.Timeout;
-   
+    
     if (isRotating && !isPaused) {
       interval = setInterval(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % logos.length);
       }, 2000);
     }
- 
+
     return () => clearInterval(interval);
   }, [isRotating, isPaused, logos.length]);
- 
+
   const ReadMoreButton = () => (
     <button
       type="submit"
@@ -134,13 +134,9 @@ const Technologies = () => {
       </svg>
     </button>
   );
- 
+
   const InfoCard = ({ title, description }: { title: string; description: string }) => (
-<<<<<<< HEAD
     <div 
-=======
-    <div
->>>>>>> 1bb2cc53dc99703ac103f36a3b084943bfba09f6
       className="bg-gradient-to-bl from-gray-800 to-black opacity-100 rounded-lg space-y-2 p-2 w-80 mt-8 "
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -152,7 +148,7 @@ const Technologies = () => {
       </div>
     </div>
   );
- 
+
   return (
     <div className=" w-full  h-[300vh]  relative" ref={container}>
         <div className="sticky top-0  flex items-center justify-center min-h-screen bg-black  overflow-hidden">
@@ -166,7 +162,7 @@ const Technologies = () => {
           const y = Math.sin((angle * Math.PI) / 180) * 150;
           const isEvenPosition = ((idx - currentIndex + logos.length) % logos.length) % 2 === 0;
           const bgColorClass = isEvenPosition ? "bg-white" : "bg-purple-400";
- 
+
           return (
             <div
               key={`logo-${idx}`}
@@ -182,7 +178,7 @@ const Technologies = () => {
           );
         })}
       </div>
- 
+
       <div className="absolute inset-0 flex flex-col justify-between py-10">
         <div className="flex justify-center items-center gap-72">
           <div className="flex items-center gap-4 ">
@@ -200,11 +196,7 @@ const Technologies = () => {
             />
           </div>
         </div>
-<<<<<<< HEAD
 
-=======
- 
->>>>>>> 1bb2cc53dc99703ac103f36a3b084943bfba09f6
         <div className="flex justify-center items-center gap-72">
           <div className="flex items-center gap-4">
             <InfoCard
@@ -266,11 +258,10 @@ const Technologies = () => {
                    <WhyUs/>
                  </motion.div>
     </div>
- 
+
     </div>
- 
+  
   );
 };
- 
+
 export default Technologies;
- 

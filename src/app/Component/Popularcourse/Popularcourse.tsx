@@ -1,6 +1,11 @@
 "use client"
-import React, { useState } from "react";
- 
+import { useEffect, useState,useRef  } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 interface CardProps {
   image: string;
   video?: string;
@@ -13,7 +18,8 @@ interface CardProps {
   active: boolean;
   index: number;
 }
- 
+
+
 const cardsData = [
   {
     image: "/images/DT.png",
@@ -131,13 +137,28 @@ const Card = ({
  
   const Popular_courses = () => {
     const [activeCard, setActiveCard] = useState(0);
- 
+    const container = useRef<HTMLDivElement | null>(null);
+    const { scrollYProgress } = useScroll({
+      target: container,
+      offset: ["start start", "end end"],
+    });
+     
+    const scrollnum = useTransform(scrollYProgress, [0.2, 0.4,0.6,0.8], [0, 1,2,3]);
+
+    useEffect(()=>{
+      scrollnum.onChange((value) => {
+        setActiveCard(Math.round(value)); // Round to the nearest integer to match card indices
+      });
+  
+
+    },[scrollnum])
     const handleCardClick = (index: number) => {
       setActiveCard(index);
     };
  
     return (
-        <div className="flex flex-col w-full">
+      <div className=" w-full  h-[400vh]  relative" ref={container}>
+    <div className="flex flex-col w-full sticky top-14 ">
             <h1 className="text-white text-center text-4xl font-bold">POPULAR COURSES</h1>
       <div className="flex flex-row justify-center w-full items-center gap-4 md:gap-6 lg:gap-8 pt-16 sm:pt-24 pb-8 mx-auto px-4 sm:px-6">
         {cardsData.map((card, index) => (
@@ -157,6 +178,8 @@ const Card = ({
         ))}
       </div>
       </div>
+      </div>
+    
 
     );
   };

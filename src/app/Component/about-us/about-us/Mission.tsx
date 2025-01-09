@@ -9,11 +9,11 @@ const Mission: React.FC = () => {
           <div className="text-white space-y-6 p-4">
             <div className="space-y-6 animate-fade-in">
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
-                Our Vision & Mission
+             Mission
               </h2>
               <p className="text-lg md:text-xl leading-relaxed text-justify">
-              Mission: <br/>To create Innovative and ethical AI solutions that can positively impact People’s lives and transform industries. <br/>
-              Vision: <br/>To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
+              To create Innovative and ethical AI solutions that can positively impact People’s lives and transform industries. <br/>
+</p>
               {/* <div className="space-y-4">
                 {[
                   "Identify Career Prospects",
@@ -27,6 +27,15 @@ const Mission: React.FC = () => {
                   </div>
                 ))}
               </div> */}
+            </div>
+            <br/>
+            <div className="space-y-6 animate-fade-in">
+              <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
+          Vission
+              </h2>
+              <p className="text-lg md:text-xl leading-relaxed text-justify">
+              To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
+             
             </div>
           </div>
           <div className="relative h-[350px] sm:h-[300px] md:h-[650px] lg:h-[480px] overflow-hidden rounded-lg">
