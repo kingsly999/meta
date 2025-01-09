@@ -12,6 +12,7 @@ import Footer from "./Component/Footer/Footer";
 import Technologies from "./Component/Technologies/Technologies";
 import Why_us from "./Component/Why-us/Why-us";
 import Popular_courses from "./Component/Popularcourse/Popularcourse";
+import Nasscom from "./Component/Nasscom/Nasscom";
 export default function Home() {
   return (
 <div className="h-full w-full ">
@@ -19,6 +20,7 @@ export default function Home() {
   <Header />
     <Landing/>
               <Popular_courses/> 
+              <Nasscom/>
 
     <Partner/>
     {/* <Shortdescription/> */}
