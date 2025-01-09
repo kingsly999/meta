@@ -52,7 +52,7 @@ const cardsData = [
     image: "/images/cs.png",
     video: "/videos/bg.mp4",
     icon: "/course_icon/certificate.png",
-    title: "Google Cloud Certification",
+    title: "Global Cloud Certification",
     highlight: "cloud",
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",

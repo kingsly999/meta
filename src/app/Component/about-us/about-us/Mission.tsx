@@ -9,7 +9,7 @@ const Mission: React.FC = () => {
           <div className="text-white space-y-6 p-4">
                      <div className="space-y-6 animate-fade-in">
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
-          Vission
+          Vision
               </h2>
               <p className="text-lg md:text-xl leading-relaxed text-justify">
               To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
