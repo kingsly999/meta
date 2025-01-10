@@ -14,7 +14,7 @@ import React from "react";
 const Courses = () => {
   return (
     <div>
-      <Header />
+      <Header  background="black"/>
       {/* <video
         className="fixed top-0 left-0 w-full h-full object-cover opacity-90 blur-3xl"
         src="/video/course_bg1.mp4"

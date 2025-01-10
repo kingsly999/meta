@@ -38,7 +38,7 @@ const Course_details: React.FC = () => {
     }
   
     return (
-      <div className="flex  items-center justify-center relative -top-8">
+      <div className="flex  items-center justify-center relative ">
         <img src="/course_icon/bg1.jpg" alt="bg" className="absolute w-full h-screen object-fill opacity-90" />
         <div className="bg-black bg-opacity-70 items-center justify-center rounded-lg w-[1000px] border-white border-[1px] border-opacity-15 z-10 grid grid-cols-2  mt-4">
           <div>

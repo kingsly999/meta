@@ -1,3 +1,4 @@
+"use client"
 import Image from "next/image";
 import Landing from "./Component/Landing";
 import Header from "./Component/Header/Header";
@@ -12,19 +13,39 @@ import Footer from "./Component/Footer/Footer";
 import Technologies from "./Component/Technologies/Technologies";
 import Why_us from "./Component/Why-us/Why-us";
 import Popular_courses from "./Component/Popularcourse/Popularcourse";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { useRef, useState } from "react";
 export default function Home() {
-  return (
-<div className="h-full w-full ">
+      const container = useRef<HTMLDivElement | null>(null);
+      const { scrollYProgress } = useScroll({
+        target: container,
+        offset: ["start start", "end end"],
+      });
+      const bg = useTransform(scrollYProgress, [0,0.02, 0.5], ["transparent","transparent","black"]);
+      const [backgroundColor, setBackgroundColor] = useState("transparent");
 
-  <Header />
+      // Update backgroundColor whenever bg changes
+      useMotionValueEvent(scrollYProgress, "change", (latest) => {
+        const currentBg = bg.get(); // Get the current value of bg
+        console.log(latest,bg.get());
+        
+        setBackgroundColor(currentBg);
+      });
+  return (
+<div className="h-full w-full " ref={container}>
+
+  <Header background={backgroundColor} />
     <Landing/>
               <Popular_courses/> 
 
     <Partner/>
-    {/* <Shortdescription/> */}
 <Services/>
 <Technologies/>
-{/* <Why_us/> */}
 <TestimonialSection/>
 <Footer/>
     </div>

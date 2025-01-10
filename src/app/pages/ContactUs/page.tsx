@@ -25,7 +25,7 @@ const ContactUs = () => {
 
   return (
     <div className="min-h-screen bg-black flex flex-col">
-      <Header />
+      <Header background="header" />
 
       <section className="w-full bg-black px-4 md:px-8 lg:px-32  h-auto">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
