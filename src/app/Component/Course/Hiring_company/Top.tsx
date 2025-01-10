@@ -33,7 +33,7 @@ const Top_hiring_company: React.FC = () => {
     <div className="overflow-hidden m-0 p-0 z-50">
       <h2 className="text-center text-white text-2xl font-bold mb-4 px-6 z-50">Top Hiring Companies</h2>
       <div className="flex animate-scroll z-50">
-        <div className="flex-shrink-0 w-full h-32 mx-4 z-50">
+        <div className="flex-shrink-0 w-full h-32 z-50">
           {isClient && (
             <Marquee className="bg-white">
               {images.map((image, index) => (

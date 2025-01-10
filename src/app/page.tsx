@@ -20,6 +20,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef, useState } from "react";
+import Nasscom from "./Component/Nasscom/Nasscom";
 export default function Home() {
       const container = useRef<HTMLDivElement | null>(null);
       const { scrollYProgress } = useScroll({
@@ -42,6 +43,7 @@ export default function Home() {
   <Header background={backgroundColor} />
     <Landing/>
               <Popular_courses/> 
+              <Nasscom/>
 
     <Partner/>
 <Services/>
