@@ -12,6 +12,8 @@ body {
   background-color: black;
   font-family: 'Poppins';
 }
+
+
 .wavy-line {
   background: repeating-linear-gradient(
     135deg,

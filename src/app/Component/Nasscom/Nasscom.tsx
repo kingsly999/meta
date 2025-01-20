@@ -13,8 +13,7 @@ const Nasscom = () => {
       <div className="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-6">
         <div className="w-full md:w-6/12 lg:w-5/12">
           <motion.div
-            initial={{ x: -100 }}
-            whileInView={{ x: 0 }}
+           
             transition={{ type: "spring", duration: 1 }}
             className="bg-light_blue p-4 md:p-6 rounded-xl flex flex-col justify-center items-center shadow-md"
           >
@@ -33,8 +32,7 @@ const Nasscom = () => {
 
         <div className="w-full md:w-6/12 lg:w-5/12 flex justify-center">
           <motion.div
-            initial={{ x: 100 }}
-            whileInView={{ x: 0 }}
+        
             transition={{ type: "spring", duration: 1 }}
             className="bg-light_blue rounded-xl flex justify-center items-center p-4 shadow-md"
           >

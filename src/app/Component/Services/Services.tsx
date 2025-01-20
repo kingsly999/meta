@@ -37,7 +37,7 @@ export default function Services() {
           SERVICES
         </h1>
 
-        <div className="flex flex-col md:flex-row justify-center items-center h-full">
+        <div className="flex flex-col md:flex-row lg:flex-row justify-center items-center h-full">
           <div className="md:basis-5/12 w-full flex justify-center mb-6 md:mb-0">
             {imagevalue === 1 ? (
               <motion.div
@@ -140,10 +140,10 @@ export default function Services() {
                 transition={{ type: "spring" }}
                 className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1 className="text-[#4c90ff] font-bold text-2xl md:text-3xl mb-4">
+                <motion.h1 className="text-[#4c90ff] font-bold text-xl md:text-3xl lg:text-3xl mb-4">
                   AI Learning
                 </motion.h1>
-                <p className="text-justify">
+                <p className="text-justify text-sm md:text-base lg:text-base">
                   AI Learning refers to the process of acquiring knowledge and
                   skills related to artificial intelligence (AI). It encompasses
                   understanding key concepts such as machine learning, neural
@@ -161,10 +161,10 @@ export default function Services() {
                 transition={{ type: "spring" }}
                 className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1 className="text-[#59b165] font-bold text-2xl md:text-3xl mb-4">
+                <motion.h1 className="text-[#59b165] font-bold text-xl md:text-3xl lg:text-3xl mb-4">
                   Customize Learning
                 </motion.h1>
-                <p className="text-justify">
+                <p className="text-justify text-sm md:text-base lg:text-base">
                   Discover a personalized and interactive way to learn with our
                   platform. Whether you're advancing your career, diving into a
                   new hobby, or brushing up on your skills, our tailored
@@ -183,10 +183,10 @@ export default function Services() {
                 transition={{ type: "spring" }}
                 className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1 className="text-[#9725ff] font-bold text-2xl md:text-3xl mb-4">
+                <motion.h1 className="text-[#9725ff] font-bold text-xl md:text-3xl lg:text-3xl mb-4">
                   1 to 1 Training
                 </motion.h1>
-                <p className="text-justify">
+                <p className="text-justify text-sm md:text-base lg:text-base">
                   Unlock your full potential with dedicated 1-to-1 training
                   tailored to your unique goals and pace. Work closely with
                   expert instructors who provide personalized guidance and
