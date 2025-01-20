@@ -195,72 +195,71 @@ const Technologies = () => {
 
   return (
     <div className="w-full h-[300vh] relative" ref={container}>
-                  <div className="sticky top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
-
-      {isMobile ? (
-        <>
-          <div className="flex items-center justify-center min-h-screen bg-black overflow-hidden w-[1000px]">
-            <div className="relative flex flex-col items-center mt-10">
-              <div className="relative w-24 h-24 md:w-24 md:h-24 lg:w-32 lg:h-32 bg-white rounded-full shadow-md flex items-center justify-self-center top-[70px] z-30">
-                <h1 className="text-xs md:text-lg lg:text-xl font-semibold text-gray-800 m-2">
-                  Technologies
-                </h1>
-              </div>
-              <div className="relative">
-                {logos.map((logo, idx) => {
-                  const angle =
-                    ((idx - currentIndex + logos.length) % logos.length) *
-                    (360 / logos.length);
-                  const x = Math.cos((angle * Math.PI) / 180) * radius;
-                  const y = Math.sin((angle * Math.PI) / 180) * radius;
-
-                  const targetPosition = (currentIndex + 2) % logos.length;
-                  const isTargetPosition = idx === targetPosition;
-
-                  const bgColorClass = isTargetPosition
-                    ? "bg-purple-400"
-                    : "bg-white";
-
-                  return (
-                    <div
-                      key={`logo-${idx}`}
-                      className={`absolute -ml-6 w-12 h-12 md:w-16 md:h-16 ${bgColorClass} rounded-full shadow-lg flex items-center justify-center border-2 border-gray-200 transform hover:scale-110 transition-transform`}
-                      style={{ transform: `translate(${x}px, ${y}px)` }}
-                      onMouseEnter={() => setIsPaused(true)}
-                      onMouseLeave={() => setIsPaused(false)}
-                    >
-                      <img
-                        src={logo}
-                        alt={`Logo ${idx + 1}`}
-                        className="w-8 h-8 md:w-12 md:h-12 object-contain"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="relative mt-40 flex  flex-col justify-center items-center gap-8 md:gap-32 lg:gap-72">
-                <div className="flex flex-col items-center gap-2 md:gap-4">
-                  <img
-                    src="/arrow/Down.png"
-                    alt="left arrow"
-                    className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-                  />
-                  <InfoCard
-                    title={data[(currentIndex + 3) % data.length].title}
-                    description={
-                      data[(currentIndex + 3) % data.length].description
-                    }
-                  />
+      <div className="sticky top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
+        {isMobile ? (
+          <>
+            <div className="flex items-center justify-center min-h-screen bg-black overflow-hidden ">
+              <div className="relative flex flex-col items-center mt-10">
+                <div className="relative w-24 h-24 md:w-24 md:h-24 lg:w-32 lg:h-32 bg-white rounded-full shadow-md flex items-center justify-self-center top-[70px] z-30">
+                  <h1 className="text-xs md:text-lg lg:text-xl font-semibold text-gray-800 m-2">
+                    Technologies
+                  </h1>
                 </div>
-                <div className="z-40 text-black font-bold text-xl w-full flex justify-center items-center">
-                  <WhyUs />
+                <div className="relative">
+                  {logos.map((logo, idx) => {
+                    const angle =
+                      ((idx - currentIndex + logos.length) % logos.length) *
+                      (360 / logos.length);
+                    const x = Math.cos((angle * Math.PI) / 180) * radius;
+                    const y = Math.sin((angle * Math.PI) / 180) * radius;
+
+                    const targetPosition = (currentIndex + 2) % logos.length;
+                    const isTargetPosition = idx === targetPosition;
+
+                    const bgColorClass = isTargetPosition
+                      ? "bg-purple-400"
+                      : "bg-white";
+
+                    return (
+                      <div
+                        key={`logo-${idx}`}
+                        className={`absolute -ml-6 w-12 h-12 md:w-16 md:h-16 ${bgColorClass} rounded-full shadow-lg flex items-center justify-center border-2 border-gray-200 transform hover:scale-110 transition-transform`}
+                        style={{ transform: `translate(${x}px, ${y}px)` }}
+                        onMouseEnter={() => setIsPaused(true)}
+                        onMouseLeave={() => setIsPaused(false)}
+                      >
+                        <img
+                          src={logo}
+                          alt={`Logo ${idx + 1}`}
+                          className="w-8 h-8 md:w-12 md:h-12 object-contain"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="relative mt-40 flex  flex-col justify-center items-center gap-8 md:gap-32 lg:gap-72">
+                  <div className="flex flex-col items-center gap-2 md:gap-4">
+                    <img
+                      src="/arrow/Down.png"
+                      alt="left arrow"
+                      className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
+                    />
+                    <InfoCard
+                      title={data[(currentIndex + 3) % data.length].title}
+                      description={
+                        data[(currentIndex + 3) % data.length].description
+                      }
+                    />
+                  </div>
+                  <div className="z-40 text-black font-bold text-xl w-full flex justify-center items-center">
+                    <WhyUs />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </>
-      ) : (
-        <>
+          </>
+        ) : (
+          <>
             <div className="absolute w-36 h-36 md:w-36 md:h-36 lg:w-36 lg:h-36 bg-white rounded-full shadow-md flex items-center justify-center z-30 ">
               <h1 className="text-xs md:text-base lg:text-xl font-semibold text-gray-800 ">
                 Technologies
@@ -299,75 +298,77 @@ const Technologies = () => {
                 );
               })}
             </div>
-        </>
-      )}
+          </>
+        )}
 
-      { !isMobile && 
-        <div className="absolute inset-0 flex flex-col justify-between py-4 md:py-6 lg:py-10">
-          <div className="flex justify-center items-center gap-8 md:gap-32 lg:gap-72">
-            <div className="flex items-center gap-2 md:gap-4">
-              <InfoCard
-                title={data[(currentIndex + 6) % data.length].title}
-                description={data[(currentIndex + 6) % data.length].description}
-              />
-              <img
-                src="/arrow/Arrow_Left.png"
-                alt="left arrow"
-                className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-              />
+        {!isMobile && (
+          <div className="absolute inset-0 flex flex-col justify-between py-4 md:py-6 lg:py-10">
+            <div className="flex justify-center items-center gap-8 md:gap-32 lg:gap-72">
+              <div className="flex items-center gap-2 md:gap-4">
+                <InfoCard
+                  title={data[(currentIndex + 6) % data.length].title}
+                  description={
+                    data[(currentIndex + 6) % data.length].description
+                  }
+                />
+                <img
+                  src="/arrow/Arrow_Left.png"
+                  alt="left arrow"
+                  className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
+                />
+              </div>
+              <div className="flex items-center gap-2 md:gap-4">
+                <img
+                  src="/arrow/Arrow_Right.png"
+                  alt="right arrow"
+                  className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
+                />
+                <InfoCard
+                  title={data[currentIndex].title}
+                  description={data[currentIndex].description}
+                />
+              </div>
             </div>
-            <div className="flex items-center gap-2 md:gap-4">
-              <img
-                src="/arrow/Arrow_Right.png"
-                alt="right arrow"
-                className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-              />
-              <InfoCard
-                title={data[currentIndex].title}
-                description={data[currentIndex].description}
-              />
+
+            <div className="flex justify-center items-center gap-8 md:gap-32 lg:gap-72">
+              <div className="flex items-center gap-2 md:gap-4">
+                <InfoCard
+                  title={data[(currentIndex + 4) % data.length].title}
+                  description={
+                    data[(currentIndex + 4) % data.length].description
+                  }
+                />
+                <img
+                  src="/arrow/Arrow_D_Left.png"
+                  alt="down left arrow"
+                  className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
+                />
+              </div>
+              <div className="flex items-center gap-2 md:gap-4">
+                <img
+                  src="/arrow/Arrow_D_Right.png"
+                  alt="down right arrow"
+                  className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
+                />
+                <InfoCard
+                  title={data[(currentIndex + 2) % data.length].title}
+                  description={
+                    data[(currentIndex + 2) % data.length].description
+                  }
+                />
+              </div>
             </div>
           </div>
-
-          <div className="flex justify-center items-center gap-8 md:gap-32 lg:gap-72">
-            <div className="flex items-center gap-2 md:gap-4">
-              <InfoCard
-                title={data[(currentIndex + 4) % data.length].title}
-                description={data[(currentIndex + 4) % data.length].description}
-              />
-              <img
-                src="/arrow/Arrow_D_Left.png"
-                alt="down left arrow"
-                className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-              />
-            </div>
-            <div className="flex items-center gap-2 md:gap-4">
-              <img
-                src="/arrow/Arrow_D_Right.png"
-                alt="down right arrow"
-                className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
-              />
-              <InfoCard
-                title={data[(currentIndex + 2) % data.length].title}
-                description={data[(currentIndex + 2) % data.length].description}
-              />
-            </div>
-          </div>
-        </div>
-      }
-      {isMobile ? (
-        <div className="z-40 text-black font-bold text-xl w-full flex justify-center items-center">
-          {/* <WhyUs /> */}
-        </div>
-      ) : (
-        <motion.div
-          className="z-40 text-black font-bold text-xl w-full bg-white flex justify-center items-center absolute"
-          style={{ height: height, opacity, clipPath: clip }}
-        >
-          <WhyUs />
-        </motion.div>
-      )}
-    </div>
+        )}
+        {!isMobile &&
+          <motion.div
+            className="z-40 text-black font-bold text-xl w-full bg-white flex justify-center items-center absolute"
+            style={{ height: height, opacity, clipPath: clip }}
+          >
+            <WhyUs />
+          </motion.div>
+        }
+      </div>
     </div>
   );
 };
