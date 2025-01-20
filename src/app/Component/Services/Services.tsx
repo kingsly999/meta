@@ -31,117 +31,71 @@ export default function Services() {
     setimagevalue(Math.round(value));
   });
   return (
-    <div className="h-[300vh] relative" ref={container}>
+    <div className="h-[500vh] relative" ref={container}>
       <div className="p-10 sticky h-screen top-10 ">
         <h1 className="w-full text-white text-center text-4xl font-bold">
           SERVICES
         </h1>
 
-        <div className="flex flex-row  justify-center items-center h-full ">
-          <div className="basis-5/12 flex justify-center ">
-            {imagevalue == 1 ? (
+        <div className="flex flex-col md:flex-row justify-center items-center h-full">
+          <div className="md:basis-5/12 w-full flex justify-center mb-6 md:mb-0">
+            {imagevalue === 1 ? (
               <motion.div
                 key={key}
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                style={{
-                  position: "relative",
-                  width: "300px", // Adjust size as needed
-                  height: "300px",
-                  background: "#4c90ff", // Main circle background color
-                  borderRadius: "50%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  boxShadow: "0 0 0 10px #ffffff, 0 0 0 10px #3b82f6", // White and blue border effect
-                }}
+                className="relative w-40 h-40 md:w-72 md:h-72 bg-[#4c90ff] rounded-full flex justify-center items-center shadow-[0_0_0_10px_#ffffff,0_0_0_10px_#3b82f6]"
               >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "260px", // Inner circle size
-                    height: "260px",
-                    background: "#ffffff",
-                    borderRadius: "50%",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    flexDirection: "column",
-                    boxShadow: "inset 0 0 5px rgba(0, 0, 0, 0.2)", // Optional inner shadow
-                  }}
-                >
+                <div className="relative w-40 h-40 md:w-60 md:h-60 bg-white rounded-full flex justify-center items-center shadow-inner">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./ailearning.jpg"
-                    className="border h-full  "
-                    style={{ clipPath: " circle(36% at 50% 50%)" }}
+                    className="h-full w-full border object-cover"
+                    style={{ clipPath: "circle(36% at 50% 50%)" }}
                   />
                 </div>
-                <div className=" bg-[#4c90ff] absolute rounded-[50%] p-5 -top-10 -left-10 z-10">
+                <div className="absolute -top-5 -left-5 bg-[#4c90ff] rounded-full p-3 md:p-5">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./ai-brain.png"
-                    className="h-24  "
+                    className="h-12 md:h-24"
                   />
                 </div>
               </motion.div>
-            ) : imagevalue == 2 ? (
+            ) : imagevalue === 2 ? (
               <motion.div
                 key={key}
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                style={{
-                  position: "relative",
-                  width: "300px", // Adjust size as needed
-                  height: "300px",
-                  background: "#59b165", // Main circle background color
-                  borderRadius: "50%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  boxShadow: "0 0 0 10px #ffffff, 0 0 0 10px #59b165", // White and blue border effect
-                }}
+                className="relative w-40 h-40 md:w-72 md:h-72 bg-[#59b165] rounded-full flex justify-center items-center shadow-[0_0_0_10px_#ffffff,0_0_0_10px_#59b165]"
               >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "260px", // Inner circle size
-                    height: "260px",
-                    background: "#ffffff",
-                    borderRadius: "50%",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    flexDirection: "column",
-                    boxShadow: "inset 0 0 10px rgba(0, 0, 0, 0.2)", // Optional inner shadow
-                  }}
-                >
+                <div className="relative w-40 h-40 md:w-60 md:h-60 bg-white rounded-full flex justify-center items-center shadow-inner">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./customize1.png"
-                    className="border h-full object-cover"
-                    style={{ clipPath: " circle(40% at 50% 50%)" }}
+                    className="h-full w-full border object-cover"
+                    style={{ clipPath: "circle(40% at 50% 50%)" }}
                   />
                 </div>
-                <div className=" bg-[#59b165] absolute rounded-[50%] p-5 -top-10 -left-10 z-10">
+                <div className="absolute -top-5 -left-5 bg-[#59b165] rounded-full p-3 md:p-5">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./creativity.png"
-                    className="h-24  "
+                    className="h-12 md:h-24"
                   />
                 </div>
               </motion.div>
@@ -151,109 +105,73 @@ export default function Services() {
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                style={{
-                  position: "relative",
-                  width: "300px", // Adjust size as needed
-                  height: "300px",
-                  background: "#9725ff", // Main circle background color
-                  borderRadius: "50%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  boxShadow: "0 0 0 10px #ffffff, 0 0 0 10px #711cbf", // White and blue border effect
-                }}
+                className="relative w-40 h-40 md:w-72 md:h-72 bg-[#9725ff] rounded-full flex justify-center items-center shadow-[0_0_0_10px_#ffffff,0_0_0_10px_#711cbf]"
               >
-                <div
-                  style={{
-                    position: "relative",
-                    width: "260px", // Inner circle size
-                    height: "260px",
-                    background: "#ffffff",
-                    borderRadius: "50%",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    flexDirection: "column",
-                    boxShadow: "inset 0 0 10px rgba(0, 0, 0, 0.2)", // Optional inner shadow
-                  }}
-                >
+                <div className="relative w-40 h-40 md:w-60 md:h-60 bg-white rounded-full flex justify-center items-center shadow-inner">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./1to1.jpg"
-                    className="border h-full object-fill"
-                    style={{ clipPath: " circle(40% at 50% 50%)" }}
+                    className="h-full w-full border object-cover"
+                    style={{ clipPath: "circle(40% at 50% 50%)" }}
                   />
                 </div>
-                <div className=" bg-[#9725ff] absolute rounded-[50%] p-5 -top-10 -left-10 z-10">
+                <div className="absolute -top-5 -left-5 bg-[#9725ff] rounded-full p-3 md:p-5">
                   <motion.img
                     key={key}
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
                     src="./learning.png"
-                    className="h-24  "
+                    className="h-12 md:h-24"
                   />
                 </div>
               </motion.div>
             )}
           </div>
-          <div className="basis-6/12  text-white flex flex-col items-start justify-start">
-            {imagevalue == 1 ? (
+          <div className="md:basis-6/12 w-full text-white flex flex-col items-start justify-start">
+            {imagevalue === 1 ? (
               <motion.div
                 key={key}
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                className=" w-[100%] top-[200px] bg-white text-black p-5 rounded-xl "
+                className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1
-                  className="text-[#4c90ff] text-start w-[90%] py-5 top-0  font-bold text-3xl"
-                  style={{ opacity: 1 }}
-                >
+                <motion.h1 className="text-[#4c90ff] font-bold text-2xl md:text-3xl mb-4">
                   AI Learning
                 </motion.h1>
-
-                <h1  className="text-justify">
+                <p className="text-justify">
                   AI Learning refers to the process of acquiring knowledge and
                   skills related to artificial intelligence (AI). It encompasses
                   understanding key concepts such as machine learning, neural
                   networks, natural language processing, and computer vision.
-                </h1>
-                <button
-                  className="text-white bg-gradient-to-r from-blue-500 mt-3 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"
-                  type="button"
-                >
+                </p>
+                <button className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-blue-300">
                   Know More
                 </button>
               </motion.div>
-            ) : imagevalue == 2 ? (
+            ) : imagevalue === 2 ? (
               <motion.div
                 key={key}
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                className=" w-[100%] top-[200px]  bg-white text-black p-5 rounded-xl "
+                className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1
-                  className="text-[#59b165] text-start w-[90%] py-5  font-bold text-3xl"
-                  style={{ opacity: 1 }}
-                >
+                <motion.h1 className="text-[#59b165] font-bold text-2xl md:text-3xl mb-4">
                   Customize Learning
                 </motion.h1>
-                <h1 className="text-justify">
+                <p className="text-justify">
                   Discover a personalized and interactive way to learn with our
                   platform. Whether you're advancing your career, diving into a
                   new hobby, or brushing up on your skills, our tailored
                   resources and tools ensure a seamless and engaging learning
-                  experience. Start building your knowledge today!
-                </h1>
-                <button
-                  className="text-white bg-gradient-to-r from-emerald-500 mt-3 via-emerald-600 to-emerald-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-emerald-300 dark:focus:ring-emerald-800 shadow-lg shadow-emerald-500/50 dark:shadow-lg dark:shadow-emerald-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"
-                  type="button"
-                >
+                  experience.
+                </p>
+                <button className="text-white bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-emerald-300">
                   Know More
                 </button>
               </motion.div>
@@ -263,26 +181,18 @@ export default function Services() {
                 initial={{ scale: 0.5 }}
                 whileInView={{ scale: 1 }}
                 transition={{ type: "spring" }}
-                className="  w-[100%] top-[200px]  bg-white text-black p-5 rounded-xl "
+                className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
-                <motion.h1
-                  className="text-[#9725ff] text-start w-[90%] py-5  font-bold text-3xl"
-                  style={{ opacity: 1 }}
-                >
+                <motion.h1 className="text-[#9725ff] font-bold text-2xl md:text-3xl mb-4">
                   1 to 1 Training
                 </motion.h1>
-
-                <h1 className="text-justify">
+                <p className="text-justify">
                   Unlock your full potential with dedicated 1-to-1 training
                   tailored to your unique goals and pace. Work closely with
-                  expert instructors who provide personalized guidance, hands-on
-                  support, and focused feedback to help you achieve measurable
-                  results. Your success starts here!
-                </h1>
-                <button
-                  className="text-white bg-gradient-to-r from-purple-500 mt-3 via-purple-600 to-purple-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-purple-300 dark:focus:ring-purple-800 shadow-lg shadow-purple-500/50 dark:shadow-lg dark:shadow-purple-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2"
-                  type="button"
-                >
+                  expert instructors who provide personalized guidance and
+                  support.
+                </p>
+                <button className="text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-purple-300">
                   Know More
                 </button>
               </motion.div>

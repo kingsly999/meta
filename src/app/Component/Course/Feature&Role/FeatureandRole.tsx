@@ -27,21 +27,6 @@ const keyFeatures: Feature[] = [
   { icon: <FaUserTie />, text: "Job Assistance" },
 ];
 
-// Job Roles Data
-interface Job {
-  title: string;
-  salary: string;
-}
-
-const jobs: Job[] = [
-  { title: "Cloud DevOps Engineer", salary: "3.6-18LPA" },
-  { title: "Cloud Support Associate", salary: "3-14LPA" },
-  { title: "Junior Cloud Engineer", salary: "1.8-8LPA" },
-  { title: "Cloud Infrastructure Engineer", salary: "2-10LPA" },
-  { title: "Cloud Operations Analyst", salary: "4-11.5LPA" },
-  { title: "Cloud Systems Administrator", salary: "3.4-16LPA" },
-];
-
 // KeyFeatures Component
 const KeyFeatures: React.FC = () => {
   const [visible, setVisible] = useState<boolean[]>(
@@ -74,6 +59,7 @@ const KeyFeatures: React.FC = () => {
       observer.disconnect();
     };
   }, []);
+
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -84,76 +70,49 @@ const KeyFeatures: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center w-[1000px] bg-black bg-opacity-30 rounded-2xl border-2 border-purple-400 border-opacity-35 z-30">
-      <div className="p-6 space-y-8 w-[1000px]">
+    <div className="w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-8 bg-black bg-opacity-30 rounded-2xl border-2 border-purple-400 border-opacity-35">
+      <div className="space-y-8">
         <h1
-          className={`text-4xl text-center font-semibold text-blue-400 hover:text-white transform transition-all duration-700 ease-in-out`}
+          className="text-2xl sm:text-3xl md:text-4xl text-center font-semibold text-blue-400 hover:text-white transform transition-all duration-700 ease-in-out"
         >
           Key Features & Impact
         </h1>
-        <div className="text-justify">
-          <p
-            className={`text-base text-justify text-white transform transition-all duration-700 ease-in-out`}
-          >
-            Learn from industry experts and experienced educators who are
-            passionate about sharing their knowledge. Our instructors ensure you
-            receive high-quality education. Access your courses 24/7, from
-            anywhere.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <p className="text-base sm:text-lg text-justify text-white">
+          Learn from industry experts and experienced educators who are
+          passionate about sharing their knowledge. Our instructors ensure you
+          receive high-quality education. Access your courses 24/7, from
+          anywhere.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {keyFeatures.map((feature, index) => (
             <div
               key={index}
               ref={(el) => {
                 featureRefs.current[index] = el;
               }}
-              className={`flex items-center space-x-6 transform transition-all duration-700 ease-in-out`}
-              style={{
-                transitionDelay: `${index * 100}ms`,
-              }}
+              className={`flex items-center space-x-4 p-4 rounded-lg bg-gray-800 bg-opacity-50 transform transition-all duration-700 ease-in-out ${
+                visible[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="text-blue-500 text-5xl">{feature.icon}</div>
-              <p className="text-gray-300 font-semibold">{feature.text}</p>
+              <div className="text-blue-500 text-4xl md:text-5xl">{feature.icon}</div>
+              <p className="text-gray-300 font-semibold text-sm sm:text-base">
+                {feature.text}
+              </p>
             </div>
           ))}
         </div>
       </div>
-      {/* <div className="grid grid-cols-2 gap-x-10 gap-y-4 mt-10">
-        {jobs.map((job, index) => (
-          <div
-            key={index}
-            className={`w-56 h-20 rounded-xl p-4 pl-12 text-left transform transition-all duration-700 ease-in-out shadow-lg bg-white ${
-              animate
-                ? "translate-x-0 opacity-100"
-                : "translate-x-full opacity-0"
-            }`}
-            style={{ transitionDelay: `${index * 200}ms` }}
-          >
-            <div className="absolute -left-6 top-1/2 transform -translate-y-1/2 flex items-center justify-center bg-black rounded-full w-12 h-12 shadow-md">
-              <CiCloudOn size={24} color="white" />
-            </div>
-            <h2 className="font-bold text-sm text-blue-600">{job.title}</h2>
-            <p className="text-sm font-medium text-gray-700">
-              Avg Salary - {job.salary}
-            </p>
-          </div>
-        ))}
-      </div> */}
     </div>
   );
 };
 
 const FeatureAndRolesSection: React.FC = () => {
   return (
-    <div className="flex min-h-screen w-full justify-center items-center">
-    <div className="w-[1000px] bg-opacity-35 z-20 rounded-2xl">
+    <div className="flex justify-center items-center md:h-[500px] sm:h-[500px] px-4 sm:px-6 lg:px-8">
       <KeyFeatures />
     </div>
-  </div>
-  
   );
 };
 
 export default FeatureAndRolesSection;
-    

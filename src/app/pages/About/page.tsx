@@ -26,7 +26,7 @@ const Aboutpage: React.FC = () => {
       <Head>
        <title></title>
         <meta name="description" content="This is my project description" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/logo/mc1.png" />
       </Head>
         <Header/>
 

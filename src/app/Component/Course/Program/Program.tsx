@@ -119,24 +119,24 @@ const CardSection: React.FC = () => {
           isSectionVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-         <div className="flex space-x-8 p-10 px-0">
+         <div className="md:flex ms:flex-col sm:flex sm:flex-row md:space-x-8 sm:space-x-0 p-10 px-0">
       
-      <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
+      <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md md:w-1/4 mb-5">
         <h2 className="text-lg font-semibold text-blue-400 text-center">Next Cohort starts</h2>
         <p className="text-base font-medium text-gray-300 mt-2 text-center">28 Sep, 2023</p>
       </div>
 
-      <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
+      <div className="p-6 bg-black border-2 hover:bg-black hover:bg-opacity-30 border-purple-400 border-opacity-35 rounded-lg shadow-md md:w-1/4 mb-5">
         <h2 className="text-lg font-semibold text-blue-400 text-center">Program Duration</h2>
         <p className="text-base font-medium text-gray-300 mt-2 text-center">03 Months</p>
       </div>
 
-      <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
+      <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md md:w-1/4 mb-5">
         <h2 className="text-lg font-semibold text-blue-400 text-center">Learning Format</h2>
         <p className="text-base font-medium text-gray-300 mt-2 text-center">Online Live Classes</p>
       </div>
 
-      <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md w-1/4">
+      <div className="p-6 bg-black hover:bg-black hover:bg-opacity-30 border-2 border-purple-400 border-opacity-35 rounded-lg shadow-md md:w-1/4 mb-5">
         <h2 className="text-lg font-semibold text-blue-400 text-center">Batch Members</h2>
         <p className="text-base font-medium text-gray-300 mt-2 text-center">3</p>
       </div>

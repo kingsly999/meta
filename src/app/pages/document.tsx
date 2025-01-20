@@ -4,8 +4,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-      <title></title>
-      <link rel="icon" href="/favicon.ico" />
+      <link rel="icon" href="/favicon.45db1c09.ico" />
       </Head>
       <body>
         <Main />

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { FaArrowCircleDown, FaArrowCircleRight } from "react-icons/fa"; // Changed to down arrow icon
+import { FaArrowCircleDown, FaArrowCircleRight } from "react-icons/fa";
 
 interface FAQItem {
   question: string;
@@ -44,22 +44,24 @@ const FAQSection: React.FC = () => {
   ];
 
   return (
-    <div className="w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-2 gap-12 items-center bg-black ">
-      {/* Left Section */}
+    <div className="mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-2 gap-8 items-center bg-black">
       <div className="space-y-8 z-10">
         <div>
-          <h4 className="text-white flex pb-6 text-xl"><FaArrowCircleRight className="pr-2 text-2xl"/>FAQ</h4>
-          <h2 className="text-4xl font-extrabold text-white mb-4">
+          <h4 className="text-white flex items-center text-xl pb-4">
+            <FaArrowCircleRight className="pr-2 text-2xl" />
+            FAQ
+          </h4>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             Explore Common Queries
           </h2>
-          <p className="text-gray-500 leading-relaxed">
+          <p className="text-gray-400 leading-relaxed">
             Whether you&apos;re seeking specific information or have a query in
             mind, this is your one-stop resource hub. If your question isn&apos;t
             addressed here, our dedicated support team is just a message away.
           </p>
         </div>
         <Image
-          src="/Person.png" // Place your image in the public folder
+          src="/Person.png"
           alt="Person working on laptop"
           width={600}
           height={400}
@@ -67,23 +69,18 @@ const FAQSection: React.FC = () => {
         />
       </div>
 
-      {/* Right Section */}
-      <div className="space-y-6 z-10">
+      <div className="space-y-4 z-10">
         {faqs.map((faq, index) => (
-          <div key={index} className="border-b border-gray-200 pb-4 ">
+          <div key={index} className="border-b border-gray-600 pb-2">
             <button
               onClick={() => toggleFAQ(index)}
               className="flex items-center w-full text-left text-lg font-semibold text-gray-200 focus:outline-none"
             >
-              {/* <FaArrowCircleRight
-                className={`transition-transform duration-300 ${
-                  activeIndex === index ? "transform rotate-90" : ""
-                }`}
-              /> */}
-              <span className="ml-2 text-wrap text-sm">{faq.question}</span>
+              <span className="ml-2 text-wrap text-base sm:text-sm">
+                {faq.question}
+              </span>
             </button>
 
-            {/* Answer */}
             <div
               className={`overflow-hidden transition-all duration-500 ease-in-out ${
                 activeIndex === index
@@ -91,7 +88,7 @@ const FAQSection: React.FC = () => {
                   : "max-h-0 opacity-0"
               }`}
             >
-              <p className="text-gray-400 ml-2">{faq.answer}</p>
+              <p className="text-gray-400 ml-4 mt-2">{faq.answer}</p>
             </div>
           </div>
         ))}
