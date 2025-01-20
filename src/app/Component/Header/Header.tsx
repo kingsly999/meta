@@ -2,7 +2,12 @@
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
-function Header() {
+type HeaderProps = {
+    background: string;
+  };
+ 
+  const Header: React.FC<HeaderProps> = ({ background }) => {
+ 
     const router = useRouter();
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -10,7 +15,7 @@ function Header() {
 
     return (
         <>
-            <nav className="bg-transparent text-white p-4 items-center w-full z-50 sticky top-0">
+            <nav className="bg-transparent text-white p-2 items-center w-full z-50 sticky top-0 " style={{backgroundColor:background}}>
                 <div className="flex justify-between items-center">
                     <div>
                         <img
