@@ -136,11 +136,8 @@ export default function Landing() {
                   initial={{ x: 0 }}
                   whileInView={{ x: -100 }}
                   transition={{ type: "spring", duration: 2 }}
-<<<<<<< HEAD
-                  className="text-4xl md:text-6xl  font-semibold text-white dark:text-white text-center ml-32 md:m-0 lg:m-0"
-=======
+
                   className="text-4xl md:text-6xl  font-semibold text-white dark:text-white text-center ml-32 md:m-0 lg:m-0 "
->>>>>>> 9fd8b49508614b851012a5148eb168a7437b2701
                 >
                   LE<span className="text-[#711cbf]">A</span>RNING
                 </motion.h1>

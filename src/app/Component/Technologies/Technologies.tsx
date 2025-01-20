@@ -194,8 +194,8 @@ const Technologies = () => {
   );
 
   return (
-    <div className="w-full h-[300vh] relative" ref={container}>
-      <div className="sticky top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
+    <div className="w-full md:h-[300vh] lg:h-[300vh] relative" ref={container}>
+      <div className="md:sticky md:top-0 lg:top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
         {isMobile ? (
           <>
             <div className="flex items-center justify-center min-h-screen bg-black overflow-hidden ">
