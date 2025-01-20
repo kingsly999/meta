@@ -71,7 +71,7 @@ const TestimonialSection: React.FC = () => {
   return (
     <div className="flex overflow-hidden flex-col items-center px-6 pt-20 pb-16 text-white bg-black md:px-20 md:pt-32 md:pb-24 min-h-screen">
       <h1 className="font-bold text-4xl text-primary mb-16">Testimonials</h1>
-      <div className="relative flex flex-col p-5 w-full max-w-3xl rounded-3xl bg-gradient-to-bl from-gray-500 opacity-100 to-black text-center shadow-lg border-white border-t-2 ">
+      <div className="relative flex flex-col p-5 mt-10 w-full max-w-3xl rounded-3xl bg-gradient-to-bl from-gray-500 opacity-100 to-black text-center shadow-lg border-white border-t-2 ">
         <div className="items-start">
           <img
             loading="lazy"
