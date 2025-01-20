@@ -3,14 +3,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "axios";
 import SessionForm from "../Form/SessionForm";
+import axiosPublic from "../../Constant/Api";
 
 const Course_details: React.FC = () => {
     const [userCourse, setUserInfo] = useState<any[]>([]);
     const [loading, setLoading] = useState(true); // Add loading state
   
-    const axiosPublic = axios.create({
-      baseURL: "http://stu.globalknowledgetech.com:5001",
-    });
+    
   
     const fetchCourseDetails = async (slug: string) => {
       try {

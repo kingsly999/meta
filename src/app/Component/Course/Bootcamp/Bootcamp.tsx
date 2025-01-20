@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/accordion';
 import { ChevronDown } from 'lucide-react';
 import axios from 'axios';
+import axiosPublic from "../../Constant/Api";
 
 interface ModuleItem {
   moduleItemName: string;
@@ -24,13 +25,10 @@ interface Section {
 }
 
 const fetchCourseDetails = async (slug: string): Promise<Section[]> => {
-  const axiosInstance = axios.create({
-    baseURL: "http://stu.globalknowledgetech.com:5001",
-    headers: { "Content-Type": "application/json" },
-  });
+
 
   try {
-    const response = await axiosInstance.get("/lms/course-details", {
+    const response = await axiosPublic.get("/lms/course-details", {
       params: { slug },
     });
 
@@ -67,7 +65,7 @@ const CourseAccordion = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const data = await fetchCourseDetails("prompt-engineering-for-gen-ai");
+        const data = await fetchCourseDetails("gen-ai-for-all");
         setSections(data);
       } catch (err) {
         setError((err as Error).message);

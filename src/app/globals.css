@@ -12,7 +12,9 @@ body {
   background-color: black;
   font-family: 'Poppins';
 }
-
+.portrait-mode {
+  display: none;
+}
 
 .wavy-line {
   background: repeating-linear-gradient(

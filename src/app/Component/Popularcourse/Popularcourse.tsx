@@ -166,18 +166,14 @@ const Popular_courses = () => {
     [0, 1, 2, 3]
   );
 
-  useEffect(() => {
-    scrollnum.onChange((value) => {
-      setActiveCard(Math.round(value));
-    });
-  }, [scrollnum]);
+
 
   const handleCardClick = (index: number) => {
     setActiveCard(index);
   };
 
   return (
-    <div className={`w-full ${isMobile ? "h-[600vh]" : "h-[250vh]"} relative`} ref={container}>
+    <div className={`w-full  relative`} ref={container}>
       <div className="flex flex-col w-full sticky top-20">
         <h1 className="text-white text-center text-3xl sm:text-4xl font-bold mb-8">
           POPULAR COURSES

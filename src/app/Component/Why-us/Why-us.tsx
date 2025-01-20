@@ -44,7 +44,7 @@ const Why_us = () => {
         <div className="w-full">
             <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full px-4 sm:px-8 md:px-12 lg:px-16">
                 <motion.h1 className="text-white md:text-black text-3xl sm:text-4xl font-bold text-center">WHY US</motion.h1>
-                <section className="w-full grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 items-center justify-around">
+                <section className="w-full grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 items-center justify-around">
                     {items.map((e, index) => {
                         return (
                             <motion.div

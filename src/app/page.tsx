@@ -19,7 +19,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Nasscom from "./Component/Nasscom/Nasscom";
 export default function Home() {
       const container = useRef<HTMLDivElement | null>(null);
@@ -37,6 +37,7 @@ export default function Home() {
         
         setBackgroundColor(currentBg);
       });
+   
   return (
 <div className="h-full w-full " ref={container}>
 
