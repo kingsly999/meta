@@ -73,13 +73,13 @@ const Certifications: React.FC = () => {
       </div>
 
       {/* Certifications Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer">
         {filteredCertifications.map((certification) => (
           <div
-            key={certification.certificationId}
+            key={certification.certificateCourseId}
             className="bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-lavender-900/20 hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105"
           >
-            <h3 className="text-lg font-bold text-gray-200">
+            <h3 className="text-lg font-medium text-gray-200">
               {certification.title}
             </h3>
           </div>

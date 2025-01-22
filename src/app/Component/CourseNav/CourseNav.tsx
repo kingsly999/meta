@@ -12,7 +12,7 @@ const CourseNav: React.FC<CourseNavProps> = ({ activeTab, onTabChange }) => {
         onClick={() => onTabChange('courses')}
         className={`text-2xl font-bold transition-colors ${
           activeTab === 'courses' 
-            ? 'text-lavender-500' 
+            ? 'text-white' 
             : 'text-gray-400 hover:text-lavender-300'
         }`}
       >
@@ -23,7 +23,7 @@ const CourseNav: React.FC<CourseNavProps> = ({ activeTab, onTabChange }) => {
         onClick={() => onTabChange('certifications')}
         className={`text-2xl font-bold transition-colors ${
           activeTab === 'certifications' 
-            ? 'text-lavender-500' 
+            ? 'text-white' 
             : 'text-gray-400 hover:text-lavender-300'
         }`}
       >

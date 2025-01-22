@@ -53,7 +53,7 @@ const Why_us = () => {
                                 style={{ opacity: opacity1 }}
                             >
                                 <motion.div>
-                                    <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mb-3 rounded-full bg-gray-100 flex items-center justify-center">
+                                    <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mb-3 rounded-full bg-purple-500 flex items-center justify-center">
                                         <img alt={e.desc} className="h-10 sm:h-12 md:h-14 w-auto" src={e.image} />
                                     </div>
                                 </motion.div>

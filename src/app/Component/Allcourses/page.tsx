@@ -1,13 +1,13 @@
 "use client";
 import { useState } from "react";
 
-import Sidebar from "../Component/Sidebar/Sidebar";
-import CourseCard from "../Component/CourseCard/CourseCard";
-import CourseNav from "../Component/CourseNav/CourseNav";
-import Certifications from '../Component/Certifications/Certifications';
+import Sidebar from "../Sidebar/Sidebar";
+import CourseCard from "../CourseCard/CourseCard";
+import CourseNav from "../CourseNav/CourseNav";
+import Certifications from '../Certifications/Certifications';
 import { useCourseManagement } from "@/app/hooks/useCourseManagement";
-import Header from "../Component/Header/Header";
-import Footer from "../Component/Footer/Footer";
+import Header from "../Header/Header";
+import Footer from "../Footer/Footer";
 
 export default function Home() {
   const {
@@ -51,7 +51,11 @@ export default function Home() {
               </main>
             </div>
           ) : (
+            <div className="flex flex-col lg:flex-row gap-8 justify-center">
+           
             <Certifications />
+
+          </div>
           )}
         </div>
         <Footer/>

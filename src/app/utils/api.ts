@@ -12,12 +12,13 @@ export interface CourseData {
   CourseCategory?: CourseCategory;
   courseId: number;
   title: string;
+  slug:string;
   originalPrice: string;
   discountedPrice: string;
 }
 
 export const fetchCourses = async (): Promise<CourseData[]> => {
-  const response = await fetch('http://stu.globalknowledgetech.com:5001/lms/course');
+  const response = await fetch('http://stu.globalknowledgetech.com:5002/lms/course');
   const data = await response.json();
   return data.courses;
 };
@@ -32,30 +33,27 @@ interface CertificationCategory {
 }
 
 export interface CertificationData {
-  certificationId: number;
+  certificateCourseId: number;
   title: string;
-  Partner?: CertificationPartner;
-  CertificationCategory?: CertificationCategory;
   description?: string;
-  duration?: string;
-  level?: string;
+
 }
 
 export const fetchCertifications = async (): Promise<CertificationData[]> => {
   try {
-    const response = await fetch('http://stu.globalknowledgetech.com:5001/lms/certifications');
+    const response = await fetch('http://stu.globalknowledgetech.com:5002/lms/certificate-course');
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
     const data = await response.json();
     
     // Check if data has the expected structure
-    if (!data || !Array.isArray(data.certifications)) {
+    if (!data || !Array.isArray(data.certificateCourses)) {
       console.error('Invalid API response structure:', data);
       return [];
     }
     
-    return data.certifications;
+    return data.certificateCourses;
   } catch (error) {
     console.error('Error fetching certifications:', error);
     return [];
@@ -64,7 +62,7 @@ export const fetchCertifications = async (): Promise<CertificationData[]> => {
 
 export const fetchCoursesByPartner = async () => {
   try {
-    const response = await fetch('http://stu.globalknowledgetech.com:5001/lms/course');
+    const response = await fetch('http://stu.globalknowledgetech.com:5002/lms/course');
     const data = await response.json();
     
     // Group courses by partner

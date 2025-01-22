@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import CountUp from "react-countup";
+import { useRouter } from 'next/navigation';
 
 import dynamic from "next/dynamic";
 import Popular_courses from "../Popularcourse/Popularcourse";
@@ -14,6 +15,8 @@ import Why_us from "../Why-us/Why-us";
 
 export default function Landing() {
   const container = useRef<HTMLDivElement | null>(null);
+      const router = useRouter();
+  
   const items = [
     {
       image: "/mentor.png",
@@ -168,6 +171,7 @@ export default function Landing() {
                 <button
                   type="submit"
                   className="flex justify-center text-white gap-2 items-center shadow-xl hover:scale-105 text-lg bg-gradient-to-b from-[#711cbf] via-[#7f56f3] to-[#5691f3] backdrop-blur-md lg:font-semibold isolation-auto relative z-10 px-4 py-2 rounded-full group"
+                  onClick={() => router.push('/Courses')}
                 >
                   GET STARTED
                   <svg

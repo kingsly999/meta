@@ -113,8 +113,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
               onClick={() => handleFilterChange('partner', partner.id)}
               className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
                 filters.partner === partner.id
-                  ? 'bg-lavender-900/50 text-lavender-200 font-medium border border-lavender-700'
-                  : 'text-gray-300 hover:bg-lavender-900/20'
+                  ? 'bg-white text-lavender-200 font-medium border border-lavender-700'
+                  : 'text-gray-300  hover:text-white hover:font-bold'
               }`}
             >
               {partner.name}
@@ -135,8 +135,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
               onClick={() => handleFilterChange('technology', technology)}
               className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
                 filters.technology === technology
-                  ? 'bg-lavender-900/50 text-lavender-200 font-medium border border-lavender-700'
-                  : 'text-gray-300 hover:bg-lavender-900/20'
+                ? 'bg-white text-lavender-200 font-medium border border-lavender-700'
+                  : 'text-gray-300  hover:text-white hover:font-bold'
               }`}
             >
               {technology}
@@ -148,7 +148,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
       {/* Reset Button */}
       <button
         onClick={resetFilters}
-        className="w-full py-3 px-4 rounded-xl border-2 border-lavender-700/50 text-gray-300 hover:bg-lavender-900/20 transition-all font-medium"
+        className="w-full py-3 px-4 rounded-xl border-2 border-lavender-700/50 text-gray-300 hover:bg-lavender-900/20 transition-all font-medium hover:bg-white hover:text-black"
       >
         Reset All Filters
       </button>

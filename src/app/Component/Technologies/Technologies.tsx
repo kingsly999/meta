@@ -194,7 +194,7 @@ const Technologies = () => {
   );
 
   return (
-    <div className="w-full lg:h-[300vh] z-50 relative" ref={container}>
+    <div className="w-full lg:h-[300vh] z-40 relative" ref={container}>
       <div className="md:sticky md:top-0 lg:top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
         {isMobile ? (
           <>
@@ -362,7 +362,7 @@ const Technologies = () => {
         )}
         {!isMobile &&
           <motion.div
-            className="z-50 text-black font-bold text-xl w-full bg-purple-400 flex justify-center items-center absolute"
+            className="z-40 text-black font-bold text-xl w-full bg-purple-400 flex justify-center items-center absolute"
             style={{ height: height, opacity, clipPath: clip }}
           >
             <WhyUs />

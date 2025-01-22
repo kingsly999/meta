@@ -15,7 +15,7 @@ type HeaderProps = {
 
     return (
         <>
-            <nav className="bg-transparent text-white p-2 items-center w-full z-40 sticky top-0 " style={{backgroundColor:background}}>
+            <nav className="bg-transparent text-white p-2 items-center w-full z-50 sticky top-0 " style={{backgroundColor:background}}>
                 <div className="flex justify-between items-center">
                     <div>
                         <img
