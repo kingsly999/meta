@@ -43,7 +43,7 @@ const Why_us = () => {
     return (
         <div className="w-full">
             <main className="flex flex-col justify-center items-center gap-14 mt-24 w-full px-4 sm:px-8 md:px-12 lg:px-16">
-                <motion.h1 className="text-white md:text-black text-3xl sm:text-4xl font-bold text-center">WHY US</motion.h1>
+                <motion.h1 className="text-white lg:text-black text-3xl sm:text-4xl font-bold text-center">WHY US</motion.h1>
                 <section className="w-full grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8 items-center justify-around">
                     {items.map((e, index) => {
                         return (
@@ -53,15 +53,15 @@ const Why_us = () => {
                                 style={{ opacity: opacity1 }}
                             >
                                 <motion.div>
-                                    <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mb-3 rounded-full bg-gray-300 flex items-center justify-center">
+                                    <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 mb-3 rounded-full bg-gray-100 flex items-center justify-center">
                                         <img alt={e.desc} className="h-10 sm:h-12 md:h-14 w-auto" src={e.image} />
                                     </div>
                                 </motion.div>
                                 <motion.div>
-                                    <div className="text-xl sm:text-2xl md:text-4xl font-bold text-white md:text-black">
+                                    <div className="text-xl sm:text-2xl md:text-2xl font-bold text-white lg:text-black">
                                         <CountUp enableScrollSpy end={e.title} /> <span>+</span>
                                     </div>
-                                    <p className="text-base sm:text-lg text-white md:text-black font-medium">
+                                    <p className="text-base sm:text-lg md:text-sm text-white lg:text-black font-medium">
                                         {e.desc}
                                     </p>
                                 </motion.div>

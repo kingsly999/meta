@@ -37,8 +37,8 @@ export default function Services() {
           SERVICES
         </h1>
 
-        <div className="flex flex-col md:flex-row lg:flex-row justify-center items-center h-full">
-          <div className="md:basis-5/12 w-full flex justify-center mb-6 md:mb-0">
+        <div className="flex flex-col md:flex-col lg:flex-row justify-center items-center h-full  ">
+          <div className="md:basis-5/12 w-full flex justify-center mb-6 md:mb-0 md:mt-40 lg:mt-0">
             {imagevalue === 1 ? (
               <motion.div
                 key={key}

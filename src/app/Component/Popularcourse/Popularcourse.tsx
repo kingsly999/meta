@@ -61,7 +61,7 @@ const cardsData = [
     image: "/images/cs.png",
     video: "/video/bg3.mp4",
     icon: "/course_icon/certificate.png",
-    title: "Global Cloud Certification",
+    title: "Global	Certifications",
     highlight: "cloud",
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
@@ -107,7 +107,7 @@ const Card = ({
         </div>
       )}
       <div className="absolute top-0 left-0 w-full h-full bg-black opacity-30"></div>
-      <div className="relative z-10 flex flex-col items-start justify-end w-full h-full p-4">
+      <div className="relative z-10 flex flex-col items-start justify-around w-full h-full p-4">
         {!active && (
           <div className="flex justify-center items-center mb-4">
             <div className="bg-white p-2 rounded-2xl">
@@ -123,15 +123,9 @@ const Card = ({
                 <img src={icon} alt="Icon" className="w-8 sm:w-10 h-8 sm:h-10" />
               </div>
               <h3 className="text-white font-bold text-lg sm:text-xl md:text-2xl">
-                {title.split(" ").map((word, i) =>
-                  word.toLowerCase() === highlight ? (
-                    <span key={i} className="text-[#ACFCE8]">
-                      {word}
+              <span  className="text-[#ACFCE8]">
+                      {title}
                     </span>
-                  ) : (
-                    <span key={i}>{word}</span>
-                  )
-                )}
               </h3>
             </div>
             <p className="text-white text-sm sm:text-base p-2 text-justify">

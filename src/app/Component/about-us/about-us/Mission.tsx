@@ -21,8 +21,7 @@ const Mission: React.FC = () => {
              Mission
               </h2>
               <p className="text-lg md:text-xl leading-relaxed text-justify">
-              To create Innovative and ethical AI solutions that can positively impact People’s lives and transform industries. <br/>
-</p>
+              To create Innovative and Ethical AI solutions that can positively impact people lives and transform industries. </p>
               {/* <div className="space-y-4">
                 {[
                   "Identify Career Prospects",

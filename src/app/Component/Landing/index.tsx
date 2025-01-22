@@ -125,11 +125,11 @@ export default function Landing() {
           >
             Your browser does not support the video tag.
           </video>
-          <div className="flex flex-col md:flex-row space-y-20 md:space-y-0">
+          <div className="flex flex-col lg:flex-row space-y-20 md:space-y-40 lg:space-y-0">
           <div className="basis-7/12 mt-10">
                 <div className="flex items-end w-full justify-end relative">
-                  <hr className="w-4/12 border-t-8 border-white -top-8 md:-top-16  right-6 md:right-28 absolute" />
-                  <hr className="w-4/12 border-t-4 border-[#711cbf] rotate-90  right-1 md:right-10  absolute" />
+                  <hr className="w-4/12 border-t-8 border-white -top-8 md:-top-16  right-6 lg:right-28 absolute" />
+                  <hr className="w-4/12 border-t-4 border-[#711cbf] rotate-90  right-1 md:-top-5 lg:right-10  absolute" />
                 </div>
 
                 <motion.h1
@@ -137,7 +137,7 @@ export default function Landing() {
                   whileInView={{ x: -100 }}
                   transition={{ type: "spring", duration: 2 }}
 
-                  className="text-4xl md:text-6xl  font-semibold text-white dark:text-white text-center ml-32 md:m-0 lg:m-0 "
+                  className="text-4xl md:text-6xl  font-semibold text-white dark:text-white text-center ml-32  md:m-0 "
                 >
                   LE<span className="text-[#711cbf]">A</span>RNING
                 </motion.h1>
@@ -152,9 +152,9 @@ export default function Landing() {
                 <hr className="w-4/12 border-t-8 border-[#711cbf] mt-10" />
                 <hr className="w-4/12 border-t-4 border-white rotate-90 -ml-10  md:-ml-16 -mt-10 md:-mt-12" />
               </div>
-            <div className="basis-full md:basis-5/12 text-justify">
+            <div className="basis-full md:basis-5/12 text-justify ">
               <hr className="w-1/12 border-t-4 border-[#711cbf] mb-2" />
-              <span className="text-sm md:text-base text-white font-Poppins">
+              <span className="text-sm md:text-2xl lg:text-sm text-white font-Poppins">
                 Meta Cognitive empowers students and professionals with
                 personalized pathways in emerging technologies, leveraging AI
                 to drive innovation and success. We deliver industry-relevant
@@ -167,7 +167,7 @@ export default function Landing() {
               <div className="flex flex-col sm:flex-row justify-start gap-6 md:gap-12 py-8 w-full md:w-3/4">
                 <button
                   type="submit"
-                  className="flex justify-center gap-2 items-center shadow-xl hover:scale-105 text-lg bg-gradient-to-b from-[#711cbf] via-[#7f56f3] to-[#5691f3] backdrop-blur-md lg:font-semibold isolation-auto relative z-10 px-4 py-2 rounded-full group"
+                  className="flex justify-center text-white gap-2 items-center shadow-xl hover:scale-105 text-lg bg-gradient-to-b from-[#711cbf] via-[#7f56f3] to-[#5691f3] backdrop-blur-md lg:font-semibold isolation-auto relative z-10 px-4 py-2 rounded-full group"
                 >
                   GET STARTED
                   <svg

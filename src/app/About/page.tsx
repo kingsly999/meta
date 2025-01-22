@@ -4,10 +4,10 @@ import Head from 'next/head';
 
 // import ContactUs from "@/components/contact/ContactUs";
 
-import Journey from "../../Component/about-us/about-us/Journey";
+import Journey from "../Component/about-us/about-us/Journey";
 import { ParallaxProvider } from "react-scroll-parallax";
-import Mission from "../../Component/about-us/about-us/Mission";
-import FixedImage from "../../Component/about-us/about-us/animation";
+import Mission from "../Component/about-us/about-us/Mission";
+import FixedImage from "../Component/about-us/about-us/animation";
 import Header from "@/app/Component/Header/Header";
 import Footer from "@/app/Component/Footer/Footer";
  

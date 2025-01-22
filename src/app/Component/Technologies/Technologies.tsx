@@ -24,7 +24,7 @@ const Technologies = () => {
 
     return matches;
   };
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  const isMobile = useMediaQuery("(max-width: 1034px)");
 
   const container = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -183,8 +183,8 @@ const Technologies = () => {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <h2 className="text-xl md:text-2xl font-bold text-white ml-3">{title}</h2>
-      <p className="text-sm md:text-base text-white opacity-80 m-3 line-clamp-3 text-justify">
+      <h2 className="text-xl md:text-4xl lg:text-2xl font-bold text-white ml-3">{title}</h2>
+      <p className="text-sm md:text-2xl lg:text-base text-white opacity-80 m-3 line-clamp-3  text-justify">
         {description}
       </p>
       <div className="w-full flex justify-start">
@@ -194,14 +194,14 @@ const Technologies = () => {
   );
 
   return (
-    <div className="w-full md:h-[300vh] lg:h-[300vh] relative" ref={container}>
+    <div className="w-full lg:h-[300vh] z-50 relative" ref={container}>
       <div className="md:sticky md:top-0 lg:top-0 flex items-center justify-center min-h-screen bg-black overflow-hidden">
         {isMobile ? (
           <>
             <div className="flex items-center justify-center min-h-screen bg-black overflow-hidden ">
               <div className="relative flex flex-col items-center mt-10">
-                <div className="relative w-24 h-24 md:w-24 md:h-24 lg:w-32 lg:h-32 bg-white rounded-full shadow-md flex items-center justify-self-center top-[70px] z-30">
-                  <h1 className="text-xs md:text-lg lg:text-xl font-semibold text-gray-800 m-2">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 lg:w-32 lg:h-32 bg-white rounded-full shadow-md flex items-center justify-self-center top-[70px] md:top-[100px] z-30">
+                  <h1 className="text-xs md:text-base lg:text-xl font-semibold text-gray-800 m-2">
                     Technologies
                   </h1>
                 </div>
@@ -237,7 +237,7 @@ const Technologies = () => {
                     );
                   })}
                 </div>
-                <div className="relative mt-40 flex  flex-col justify-center items-center gap-8 md:gap-32 lg:gap-72">
+                <div className="relative mt-40 md:mt-60 flex  flex-col justify-center items-center gap-8 md:gap-32 lg:gap-72">
                   <div className="flex flex-col items-center gap-2 md:gap-4">
                     <img
                       src="/arrow/Down.png"
@@ -251,7 +251,7 @@ const Technologies = () => {
                       }
                     />
                   </div>
-                  <div className="z-40 text-black font-bold text-xl w-full flex justify-center items-center">
+                  <div className="z-50 text-black font-bold text-xl w-full flex justify-center items-center">
                     <WhyUs />
                   </div>
                 </div>
@@ -362,7 +362,7 @@ const Technologies = () => {
         )}
         {!isMobile &&
           <motion.div
-            className="z-40 text-black font-bold text-xl w-full bg-white flex justify-center items-center absolute"
+            className="z-50 text-black font-bold text-xl w-full bg-purple-400 flex justify-center items-center absolute"
             style={{ height: height, opacity, clipPath: clip }}
           >
             <WhyUs />

@@ -15,6 +15,7 @@ export default {
   			'var(--font-poppins)'
   		]
   	},
+	
   	borderGradientColors: {
   		'purple-pink': [
   			'#6b46c1',
@@ -22,6 +23,11 @@ export default {
   		]
   	},
   	extend: {
+		screens: {
+			sm: '480px', // Example: Adjusting the `sm` breakpoint
+			md: '768px',
+			lg: '1034px',
+		  },
   		animation: {
   			aurora: 'aurora 60s linear infinite',
   			load: 'loadAnimation 2s infinite',

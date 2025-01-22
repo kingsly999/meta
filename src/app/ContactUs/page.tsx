@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 import Lottie from "lottie-react";
-import animationData from "../../../../public/animation/c1.json";
+import animationData from "../../../public/animation/c1.json";
+
 
 const Header = dynamic(() => import("@/app/Component/Header/Header"), {
   ssr: false,

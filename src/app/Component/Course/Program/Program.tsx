@@ -76,7 +76,7 @@ const cardDetails = [
     icon: <FaGraduationCap />,
   },
   {
-    title: "Study Generative AI Tool",
+    title: "Stu Generative AI Tool",
     description: "You will get access to generative AI tools, designed to cater to all your queries.",
     icon: <FaAtom />,
   },

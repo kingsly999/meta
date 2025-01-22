@@ -13,7 +13,7 @@ const Footer: React.FC<FooterProps> = (props) => {
 
   return (
     <>
-      <footer className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 p-4 md:p-4 bg-black text-white">
+      <footer className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 p-4 md:p-4 bg-black text-white">
         <section className="flex flex-col items-start md:items-start space-y-4">
           <h4 className="text-lg font-semibold text-blue-400">Reach us</h4>
           <p className="text-base">
@@ -22,7 +22,7 @@ const Footer: React.FC<FooterProps> = (props) => {
             <br /> 7th floor, Anna Road,
             <br /> Chennai - 600002.
           </p>
-          <div className="flex flex-col md:flex-row gap-2">
+          <div className="flex flex-col lg:flex-row gap-2">
             <div className="flex items-center gap-2">
               <img
                 alt="call icon"
@@ -72,17 +72,7 @@ const Footer: React.FC<FooterProps> = (props) => {
                 src={`.././Icon akar-instagram-fill.svg`}
               />
             </Link>
-            <Link
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                alt="youtube icon"
-                className="h-6 w-6"
-                src={`.././Icon feather-youtube.svg`}
-              />
-            </Link>
+        
             <Link
               href="https://www.linkedin.com/company/meta-cognitive/"
               target="_blank"
@@ -111,14 +101,14 @@ const Footer: React.FC<FooterProps> = (props) => {
         <section className="flex flex-col items-start md:items-center space-y-4">
           <h4 className="text-lg font-semibold text-purple-600">Company</h4>
           <div className="flex flex-col space-y-2">
-            <Link href="/about" className="text-sm ">
-              About Us
+            <Link href="/About" className="text-sm ">
+              Who We Are
             </Link>
-            <Link href="#" className="text-sm ">
+            <Link href="/Privacy" className="text-sm ">
               Privacy Policy
             </Link>
-            <Link href="#" className="text-sm ">
-              Terms of Use
+            <Link href="/Refund" className="text-sm ">
+              Refund Policy
             </Link>
           </div>
         </section>

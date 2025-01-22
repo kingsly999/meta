@@ -15,7 +15,7 @@ type HeaderProps = {
 
     return (
         <>
-            <nav className="bg-transparent text-white p-2 items-center w-full z-50 sticky top-0 " style={{backgroundColor:background}}>
+            <nav className="bg-transparent text-white p-2 items-center w-full z-40 sticky top-0 " style={{backgroundColor:background}}>
                 <div className="flex justify-between items-center">
                     <div>
                         <img
@@ -45,19 +45,19 @@ type HeaderProps = {
                         </span>
                         <span
                             className="hover:cursor-pointer hover:text-lg hover:font-bold"
-                            onClick={() => router.push('/pages/About')}
+                            onClick={() => router.push('/About')}
                         >
                             Who We Are
                         </span>
                         <span
                             className="hover:cursor-pointer hover:text-lg hover:font-bold"
-                            onClick={() => router.push('/pages/Courses')}
+                            onClick={() => router.push('/Courses')}
                         >
                             What We Offer
                         </span>
                         <span
                             className="hover:cursor-pointer hover:text-lg hover:font-bold"
-                            onClick={() => router.push('/pages/ContactUs')}
+                            onClick={() => router.push('/ContactUs')}
                         >
                             Contact Us
                         </span>

@@ -14,7 +14,7 @@ const Partner: React.FC = () => {
   ];
  
   return (
-    <div className="w-full min-h-screen bg-black flex items-center justify-center overflow-hidden">
+    <div className="w-full mt-10  bg-black flex items-center justify-center overflow-hidden">
       <div className="flex flex-col gap-8">
         {/* Header */}
         <div className="flex flex-row justify-center text-left space-y-6 p-4">
