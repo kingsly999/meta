@@ -1,3 +1,6 @@
+"use client"
+import { axiosPublic } from "@/app/common/axiosPublic";
+import { slugData } from "@/app/common/constants";
 import BootcampTopics from "@/app/Component/Course/Bootcamp/Bootcamp";
 import Course_details from "@/app/Component/Course/Course_details/Course_details";
 import Eligibility from "@/app/Component/Course/Eligibility/Eligibility";
@@ -9,9 +12,39 @@ import CardSection from "@/app/Component/Course/Program/Program";
 import Tools from "@/app/Component/Course/Tools/Tools";
 import Footer from "@/app/Component/Footer/Footer";
 import Header from "@/app/Component/Header/Header";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const Courses = () => {
+   const [Course, setCourse] = useState<any[]>([]);
+      const [loading, setLoading] = useState(true);
+
+      const pathname = usePathname(); // Get the current pathname
+      const slug = pathname.split("/").pop();
+      useEffect(() => {
+        if (slug) {
+            const getData = async () => {
+                const courses = await fetchCourseDetails(slug);
+                setCourse(courses);
+                setLoading(false);
+              };
+              getData();
+        }
+       
+      }, [slug]);
+      const fetchCourseDetails = async (slug: string) => {
+        try {
+          const response = await axiosPublic.get("/lms/course-details", {
+            params: { slug },
+          });
+          return response.data.courses;
+        } catch (error) {
+          console.error("Error fetching course details:", error);
+          return [];
+        }
+      };
+   
+     
   return (
     <div>
       <Header  background="black"/>
@@ -23,24 +56,26 @@ const Courses = () => {
         muted
       ></video> */}
       <div className="container mx-auto flex flex-col lg:flex-row items-center z-10">
-    
+   
         <div className="w-full space-y-6 z-10">
-          <Course_details />
+          <Course_details course={Course}/>
         </div>
       </div>
       <div>
-      <CardSection />
-      <Tools/>
-      <FeatureAndRolesSection />
-      <Eligibility/>
-      <BootcampTopics />
-      <FAQSection />
-      <Top_hiring_company />
+      <CardSection  />
+      <Tools course={Course}/>
+      <FeatureAndRolesSection course={Course} />
+      <Eligibility course={Course}/>
+      <BootcampTopics course={Course} />
+      <FAQSection course={Course}/>
+      <Top_hiring_company course={Course}/>
       <Footer/>
       </div>
-      
+     
     </div>
   );
 };
-
+ 
 export default Courses;
+ 
+ 

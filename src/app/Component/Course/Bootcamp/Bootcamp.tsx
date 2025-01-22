@@ -9,37 +9,38 @@ import {
 } from '@/components/ui/accordion';
 import { ChevronDown } from 'lucide-react';
 import axios from 'axios';
-import axiosPublic from "../../Constant/Api";
-
+import { slugData } from '@/app/common/constants';
+import { axiosPublic } from '@/app/common/axiosPublic';
+ 
 interface ModuleItem {
   moduleItemName: string;
   moduleItemId?: string;
   mode?: string;
 }
-
+ 
 interface Section {
   name: string;
   subtitle: string;
   description?: string;
   moduleItems?: ModuleItem[];
 }
-
+ 
 const fetchCourseDetails = async (slug: string): Promise<Section[]> => {
-
-
   try {
+    console.log(slug);
+    
     const response = await axiosPublic.get("/lms/course-details", {
       params: { slug },
     });
-
+ 
     const modules =
       response.data?.courses?.[0]?.CourseContent?.courseContent?.course
         ?.courseDetails?.content?.modules || [];
-
+ 
     if (!Array.isArray(modules)) {
       throw new Error("Modules data not found or invalid structure");
     }
-
+ 
     return modules.map((module: any) => ({
       name: module.name?.trim() || "Untitled Module",
       subtitle: module.name?.trim() || "Untitled Module",
@@ -55,28 +56,36 @@ const fetchCourseDetails = async (slug: string): Promise<Section[]> => {
     throw new Error("An unexpected error occurred");
   }
 };
-
-const CourseAccordion = () => {
+ 
+const CourseAccordion = ({course}:{course:any}) => {
   const [sections, setSections] = useState<Section[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchCourseDetails("gen-ai-for-all");
-        setSections(data);
-      } catch (err) {
-        setError((err as Error).message);
-      } finally {
-        setLoading(false);
-      }
-    };
+    if (course.length>0) {
+      console.log(course);
 
-    fetchData();
-  }, []);
-
+      const fetchData = async () => {
+        try {
+          setLoading(true);
+          
+          const data = await fetchCourseDetails(course[0].slug);
+          console.log(data);
+          
+          setSections(data);
+        } catch (err) {
+          setError((err as Error).message);
+        } finally {
+          setLoading(false);
+        }
+      };
+   
+      fetchData();
+    }
+ 
+  }, [course]);
+ 
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
@@ -84,7 +93,7 @@ const CourseAccordion = () => {
       </div>
     );
   }
-
+ 
   if (error) {
     return (
       <div className="min-h-screen bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
@@ -94,14 +103,14 @@ const CourseAccordion = () => {
       </div>
     );
   }
-
+ 
   return (
     <div className="min-h-screen bg-primary_color p-6">
-      <div className="max-w-4xl mx-auto z-50">
+      <div className="max-w-4xl mx-auto z-50">slug
         <h2 className="text-3xl font-bold text-white text-center mb-8 z-50">
           Things You Will Learn In This Bootcamp!
         </h2>
-
+ 
         <Card className="bg-black/40 backdrop-blur-sm border-purple-500/20">
           <Accordion type="single" collapsible className="w-full">
             {sections.map((section, index) => (
@@ -117,7 +126,7 @@ const CourseAccordion = () => {
                     </span>
                   </div>
                 </AccordionTrigger>
-                
+               
                 <AccordionContent className="text-gray-200">
                   {section.description && (
                     <p className="mb-4 text-gray-300 italic">
@@ -148,5 +157,6 @@ const CourseAccordion = () => {
     </div>
   );
 };
-
+ 
 export default CourseAccordion;
+ 

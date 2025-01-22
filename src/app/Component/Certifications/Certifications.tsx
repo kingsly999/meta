@@ -55,7 +55,7 @@ const Certifications: React.FC = () => {
           placeholder="Search certifications..."
           value={searchQuery}
           onChange={handleSearch}
-          className="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-gray-200 placeholder-gray-400 focus:border-lavender-500 focus:ring-2 focus:ring-lavender-600/25 transition-all"
+          className="w-full pl-10 pr-4 py-3 rounded-xl bg-black border border-gray-700 text-gray-200 placeholder-gray-400 focus:border-lavender-500 focus:ring-2 focus:ring-lavender-600/25 transition-all"
         />
         <svg
           className="absolute left-3 top-3.5 h-5 w-5 text-gray-400"
@@ -77,11 +77,12 @@ const Certifications: React.FC = () => {
         {filteredCertifications.map((certification) => (
           <div
             key={certification.certificateCourseId}
-            className="bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-lavender-900/20 hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105"
+            className="bg-black border rounded-2xl p-6 shadow-lg hover:shadow-lavender-900/20 hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105"
           >
             <h3 className="text-lg font-medium text-gray-200">
               {certification.title}
             </h3>
+            <span className='text-purple-500'>{certification.CertificateCourseCostPlans[0].CertificateCourseItems.length} Courses</span>
           </div>
         ))}
       </div>

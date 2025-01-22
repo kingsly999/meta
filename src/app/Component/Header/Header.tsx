@@ -84,7 +84,7 @@ type HeaderProps = {
                         className="text-2xl hover:text-gray-300"
                         onClick={() => {
                             setMenuOpen(false);
-                            router.push('/pages/About');
+                            router.push('/About');
                         }}
                     >
                         Who We Are
@@ -93,7 +93,7 @@ type HeaderProps = {
                         className="text-2xl hover:text-gray-300"
                         onClick={() => {
                             setMenuOpen(false);
-                            router.push('/pages/Courses');
+                            router.push('/Courses');
                         }}
                     >
                         What We Offer
@@ -102,7 +102,7 @@ type HeaderProps = {
                         className="text-2xl hover:text-gray-300"
                         onClick={() => {
                             setMenuOpen(false);
-                            router.push('/pages/ContactUs');
+                            router.push('/ContactUs');
                         }}
                     >
                         Contact Us

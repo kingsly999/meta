@@ -1,33 +1,53 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { FaCloud, FaShieldAlt, FaBoxes, FaDesktop } from "react-icons/fa";
 import Timeline from "@mui/lab/Timeline";
 import TimelineItem from "@mui/lab/TimelineItem";
 import TimelineSeparator from "@mui/lab/TimelineSeparator";
 import TimelineConnector from "@mui/lab/TimelineConnector";
 import TimelineContent from "@mui/lab/TimelineContent";
-import TimelineOppositeContent from "@mui/lab/TimelineOppositeContent";
 import TimelineDot from "@mui/lab/TimelineDot";
 import Typography from "@mui/material/Typography";
-
-const toolsData = [
-  { icon: <FaCloud />, title: "Google Cloud Platform Billing" },
-  { icon: <FaShieldAlt />, title: "Google Cloud IAM & Admin" },
-  { icon: <FaBoxes />, title: "Google Kubernetes Engine (GKE)" },
-  { icon: <FaDesktop />, title: "Google Cloud Console" },
-];
-
-const Tools: React.FC = () => {
-  const [isVisible, setIsVisible] = useState<boolean[]>(Array(toolsData.length).fill(false));
+import { axiosPublic } from "@/app/common/axiosPublic";
+import { slugData } from "@/app/common/constants";
+import imageHelper from "@/app/common/image_helper";
+ 
+const Tools = ({course}:{course:any}) => {
+  const [tools, setTools] = useState<any[]>([]);
+  const [description, setDescription] = useState<string>("");
+  const [isVisible, setIsVisible] = useState<boolean[]>(Array(4).fill(false));
   const [isH2Visible, setIsH2Visible] = useState<boolean>(false);
   const [isPVisible, setIsPVisible] = useState<boolean>(false);
-
+ 
+  const fetchTools = async (slug: string) => {
+    try {
+      const response = await axiosPublic.get("/lms/course-details", {
+        params: { slug },
+      });
+      const coveredTools = response.data?.courses?.[0]?.CourseContent?.courseContent?.course?.Covered_Tools || {};
+      setTools(coveredTools.tools || []);
+      setDescription(coveredTools.description || "");
+    } catch (error) {
+      console.error("Error fetching course details.", error);
+    }
+  };
+ 
+  useEffect(() => {
+    if(course.length>0){
+      const getData = async () => {
+        await fetchTools(course[0].slug
+        );
+      };
+      getData();
+    }
+    
+  }, [course]);
+ 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const target = entry.target;
           if (entry.isIntersecting) {
+            const target = entry.target;
             if (target.classList.contains("tool-card")) {
               const index = Number(target.getAttribute("data-index"));
               setIsVisible((prev) => {
@@ -45,15 +65,15 @@ const Tools: React.FC = () => {
       },
       { threshold: 0.5 }
     );
-
+ 
     const elements = document.querySelectorAll(".tool-card, #tools-section-h2, #tools-section-p");
     elements.forEach((el) => observer.observe(el));
-
+ 
     return () => {
       elements.forEach((el) => observer.unobserve(el));
     };
   }, []);
-
+ 
   return (
     <section id="tools-section" className="bg-black text-white py-12 px-4 md:px-8 lg:px-12">
       <div className="max-w-5xl mx-auto">
@@ -71,31 +91,21 @@ const Tools: React.FC = () => {
             isPVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.
+          {description}
         </p>
-
+ 
         <Timeline position="alternate">
-          {toolsData.map((tool, index) => (
+          {tools.map((tool: any, index: number) => (
             <TimelineItem key={index} className="tool-card" data-index={index}>
-              <TimelineOppositeContent
-                sx={{ m: "auto 0" }}
-                align={index % 2 === 0 ? "right" : "left"}
-                variant="body2"
-                color="text.secondary"
-              />
               <TimelineSeparator>
-                {index > 0 && <TimelineConnector className="h-4" />}
-                <TimelineDot
-                  color={index % 2 === 0 ? "primary" : "secondary"}
-                  className="text-4xl p-2"
-                >
-                  {tool.icon}
+                <TimelineDot color={index % 2 === 0 ? "primary" : "secondary"} className="p-2 w-14">
+                  <img src={imageHelper( tool.image)} alt={tool.toolName} className="w-12 h-12 object-contain" />
                 </TimelineDot>
-                {index < toolsData.length - 1 && <TimelineConnector className="h-4" />}
+                {index < tools.length - 1 && <TimelineConnector className="h-8" />}
               </TimelineSeparator>
               <TimelineContent className="py-6">
                 <Typography variant="h6" component="span">
-                  {tool.title}
+                  {tool.toolName}
                 </Typography>
               </TimelineContent>
             </TimelineItem>
@@ -105,5 +115,7 @@ const Tools: React.FC = () => {
     </section>
   );
 };
-
+ 
 export default Tools;
+ 
+ 

@@ -27,15 +27,22 @@ interface CertificationPartner {
   partnerId: number;
   partnerName: string;
 }
+interface Course {
+  id: number;
+  name: string;
+  duration: string;
+}
 
 interface CertificationCategory {
-  categoryName: string;
+  CertificateCourseItems: Course[];
 }
 
 export interface CertificationData {
   certificateCourseId: number;
   title: string;
   description?: string;
+  CertificateCourseCostPlans:CertificationCategory[];
+  
 
 }
 

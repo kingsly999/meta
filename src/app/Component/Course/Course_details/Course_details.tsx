@@ -3,52 +3,30 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "axios";
 import SessionForm from "../Form/SessionForm";
-import axiosPublic from "../../Constant/Api";
 
-const Course_details: React.FC = () => {
-    const [userCourse, setUserInfo] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true); // Add loading state
+ 
+const Course_details = ({course}:{course:any}) => {
+  const [isClient, setIsClient] = useState(false);
+  console.log(course);
   
-    
-  
-    const fetchCourseDetails = async (slug: string) => {
-      try {
-        const response = await axiosPublic.get("/lms/course-details", {
-          params: { slug },
-        });
-        return response.data.courses;
-      } catch (error) {
-        console.error("Error fetching course details:", error);
-        return [];
-      }
-    };
-  
-    useEffect(() => {
-      const getData = async () => {
-        const courses = await fetchCourseDetails("prompt-engineering-for-gen-ai");
-        setUserInfo(courses);
-        setLoading(false); // Update loading state after data is fetched
-      };
-      getData();
-    }, []);
-  
-    if (loading) {
-      return <div>Loading...</div>; // Show a loading indicator or placeholder
-    }
-  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+ 
+  if (!isClient) return null;
     return (
       <div className="flex  items-center justify-center relative ">
-        <img src="/course_icon/bg1.jpg" alt="bg" className="absolute w-full h-full object-fill opacity-90" />
-        <div className="bg-black bg-opacity-70 items-center justify-center rounded-lg w-[1000px] border-white border-[1px] border-opacity-15 z-10 md:grid grid-cols-2 sm:grid md:grid-cols-2 sm:grid-cols-1 mt-4">
+        <img src="/course_icon/bg1.jpg" alt="bg" className="absolute w-full h-[550px] object-fill opacity-90" />
+        <div className="bg-black bg-opacity-70 items-start justify-start rounded-lg w-[1000px] border-white border-[1px] border-opacity-15 z-10 md:grid grid-cols-2 sm:grid md:grid-cols-2 sm:grid-cols-1 mt-4">
           <div>
             <div className="text-left bg-transparent p-2">
-              {userCourse.length > 0 &&
-                userCourse.map((user, index) => (
+              {course.length > 0 &&
+                course.map((user:any, index:number) => (
                   <div key={user.id || index}>
                     <h1 className="text-4xl font-semibold text-blue-400 mt-10 mb-6 px-6 hover:text-white">
                       {user.title}
                     </h1>
-                    <p className="text-lg mt-4 w-full text-gray-200 content-left mb-4 px-6 text-justify">
+                    <p className="text-lg mt-4 w-full text-gray-200 content-left mb-4 px-6 text-justify line-clamp-6">
                       {user.description}
                     </p>
                   </div>
@@ -74,6 +52,7 @@ const Course_details: React.FC = () => {
       </div>
     );
   };
-  
-
+ 
+ 
 export default Course_details;
+ 
