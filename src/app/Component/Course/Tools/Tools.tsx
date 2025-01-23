@@ -24,8 +24,12 @@ const Tools = ({course}:{course:any}) => {
         params: { slug },
       });
       const coveredTools = response.data?.courses?.[0]?.CourseContent?.courseContent?.course?.Covered_Tools || {};
-      setTools(coveredTools.tools || []);
-      setDescription(coveredTools.description || "");
+        console.log(response.data?.courses?.[0]?.CourseContent?.courseContent?.course);
+        
+        setTools(coveredTools.tools || []);
+        setDescription(coveredTools.description || "");
+
+
     } catch (error) {
       console.error("Error fetching course details.", error);
     }
@@ -76,6 +80,8 @@ const Tools = ({course}:{course:any}) => {
  
   return (
     <section id="tools-section" className="bg-black text-white py-12 px-4 md:px-8 lg:px-12">
+          
+      
       <div className="max-w-5xl mx-auto">
         <h2
           id="tools-section-h2"
@@ -112,6 +118,7 @@ const Tools = ({course}:{course:any}) => {
           ))}
         </Timeline>
       </div>
+
     </section>
   );
 };

@@ -65,7 +65,7 @@ const KeyFeatures = ({course}:{course:any}) => {
   }, [course]);
  
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex justify-center items-center mt-10">
       <div className="w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-8 bg-black bg-opacity-30 rounded-2xl border-2 border-purple-400 border-opacity-35">
         <div className="space-y-8">
           <h1 className="text-2xl sm:text-3xl md:text-4xl text-center font-semibold text-blue-400 hover:text-white transition-all duration-700 ease-in-out">

@@ -63,7 +63,13 @@ const Courses = () => {
       </div>
       <div>
       <CardSection  />
-      <Tools course={Course}/>
+      {Course.length>0?
+Course[0].partnerId==3 ?
+    <Tools course={Course}/>:null  
+ :
+null
+      }
+
       <FeatureAndRolesSection course={Course} />
       <Eligibility course={Course}/>
       <BootcampTopics course={Course} />
