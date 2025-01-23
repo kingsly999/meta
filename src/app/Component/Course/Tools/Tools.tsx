@@ -23,9 +23,7 @@ const Tools = ({course}:{course:any}) => {
       const response = await axiosPublic.get("/lms/course-details", {
         params: { slug },
       });
-      const coveredTools = response.data?.courses?.[0]?.CourseContent?.courseContent?.course?.Covered_Tools || {};
-        console.log(response.data?.courses?.[0]?.CourseContent?.courseContent?.course);
-        
+      const coveredTools = response.data?.courses?.[0]?.CourseContent?.courseContent?.course?.Covered_Tools || {};        
         setTools(coveredTools.tools || []);
         setDescription(coveredTools.description || "");
 
