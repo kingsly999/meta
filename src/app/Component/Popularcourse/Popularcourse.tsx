@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 interface CardProps {
   image: string;
@@ -81,6 +82,7 @@ const Card = ({
   index,
 }: CardProps) => {
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const router=useRouter();
 
   return (
     <div
@@ -134,7 +136,8 @@ const Card = ({
             <button
               type="button"
               className="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-lg font-medium shadow hover:bg-emerald-500 hover:text-white transition-all"
-            >
+              onClick={() => router.push('/Courses')}
+              >
               Explore Now
             </button>
           </>

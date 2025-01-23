@@ -179,7 +179,7 @@ const Technologies = () => {
     description: string;
   }) => (
     <div
-      className="bg-gradient-to-bl from-gray-800 to-black opacity-100 rounded-lg space-y-2 p-2 w-64 md:w-72 lg:w-80 mt-4 md:mt-8"
+      className="bg-gradient-to-bl  from-gray-800 to-black shadow-md shadow-gray-800  opacity-100 rounded-lg space-y-2 p-2 w-64 md:w-72 lg:w-80 mt-4 md:mt-8"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -362,7 +362,7 @@ const Technologies = () => {
         )}
         {!isMobile &&
           <motion.div
-            className="z-40 text-black font-bold text-xl w-full bg-purple-400 flex justify-center items-center absolute"
+            className="z-40 text-black font-bold text-xl w-full bg-purple-300 flex justify-center items-center absolute"
             style={{ height: height, opacity, clipPath: clip }}
           >
             <WhyUs />
