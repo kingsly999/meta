@@ -213,9 +213,12 @@ export default function SessionForm({
                 />
                 {formik.errors.company && <div className="text-red text-xs mt-1">{formik.errors.company}</div>}
             </div>
-            <button type="submit" className="mt-8 w-full bg-blue-500 text-white px-4 py-2 font-bold rounded-md">
+            <div className='flex items-center w-full justify-center'>
+            <button type="submit" className="mt-8 w-[50%]  bg-blue-500 text-white px-4 py-2 font-bold rounded-md">
                 {isLoading ? "Loading..." : "Submit"}
             </button>
+            </div>
+           
         </form>
     );
 }
