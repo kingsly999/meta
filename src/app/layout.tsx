@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono,Poppins } from "next/font/google";
 import "./globals.css";
-
+import favicon from './favicon.ico'
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,8 +20,12 @@ const roboto_mono = Poppins({
   style: ["normal"],
 });
 export const metadata: Metadata = {
+  icons: {
+    icon: '/favicon.ico', 
+  },
   title: "Meta Cognitive",
   description: "LEARNING REDEFINED",
+ 
 };
 
 export default function RootLayout({

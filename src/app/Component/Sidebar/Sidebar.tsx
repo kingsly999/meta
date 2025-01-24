@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { CourseData } from '@/app/utils/api';
 
 interface SidebarProps {
@@ -15,6 +15,14 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
     search: ''
   });
 
+  useEffect(()=>{
+    filters.technology='Security'
+    console.log(filters.partner, filters.technology);
+    
+    // onFilter(filters.partner, filters.technology);
+    
+        },[])
+
   const { partners, technologies } = useMemo(() => {
     const partnerMap: Record<number, string> = {};
     const techSet = new Set<string>();
@@ -25,6 +33,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
       }
     });
+
+   
 
     // Get technologies based on selected partner
     const relevantCourses = filters.partner 
@@ -55,6 +65,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
     if (type === 'partner') {
       newFilters.technology = null;
     }
+    console.log(newFilters.partner, newFilters.technology);
     
     setFilters(newFilters);
     

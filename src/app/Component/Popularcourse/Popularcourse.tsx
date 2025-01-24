@@ -35,8 +35,8 @@ const cardsData = [
     image: "/images/DT.png",
     video: "/video/bg3.mp4",
     icon: "/course_icon/college.png",
-    title: "College",
-    highlight: "college",
+    title: "Academic Hub",
+    highlight: "Academic Hub",
     content:
       "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
   },
@@ -44,8 +44,8 @@ const cardsData = [
     image: "/images/bgcourse2.jpg",
     video: "/video/bg3.mp4",
     icon: "/course_icon/school.png",
-    title: "School",
-    highlight: "school",
+    title: "Education/Student Hub",
+    highlight: "Education/Student Hub",
     content:
       "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
   },
@@ -53,8 +53,8 @@ const cardsData = [
     image: "/images/inf.png",
     video: "/video/bg3.mp4",
     icon: "/course_icon/work.png",
-    title: "Work",
-    highlight: "work",
+    title: "Corporate Hub",
+    highlight: "Corporate Hub",
     content:
       "Cloud computing is one of the most transformative technologies of our time. It is revolutionizing the way businesses operate and is creating new opportunities for professionals in every field. If you are interested in a career in cloud computing, the best way to get started is by enrolling in a cloud computing program.",
   },
@@ -62,8 +62,8 @@ const cardsData = [
     image: "/images/cs.png",
     video: "/video/bg3.mp4",
     icon: "/course_icon/certificate.png",
-    title: "Global	Certifications",
-    highlight: "cloud",
+    title: "OEM Hub",
+    highlight: "OEM Hub",
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
   },
