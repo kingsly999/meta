@@ -7,8 +7,13 @@ import {
   useTransform,
 } from "framer-motion";
 import WhyUs from "../Why-us/Why-us";
+import { title } from "process";
+import { useRouter } from 'next/navigation';
+
 
 const Technologies = () => {
+          const router = useRouter();
+  
   const useMediaQuery = (query: string): boolean => {
     const [matches, setMatches] = useState(false);
 
@@ -90,21 +95,21 @@ const Technologies = () => {
       highlight: "cloud",
     },
     {
-      title: "Azure",
+      title: "Microsoft Azure",
       avatarSrc: "/user/ps1.jpeg",
       description:
         "Cloud computing is one of the mostg program will teach you the skills and knowledge you need to be successful in this exciting field.",
       highlight: "cloud",
     },
     {
-      title: "Azure Infrastructure",
+      title: "iScience",
       avatarSrc: "/user/ps1.jpeg",
       description:
         "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
       highlight: "desktop",
     },
     {
-      title: "Cloud-Computing",
+      title: "Cloud Computing",
       avatarSrc: "/user/ps1.jpeg",
       description:
         "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
@@ -150,26 +155,7 @@ const Technologies = () => {
     return () => clearInterval(interval);
   }, [isRotating, isPaused, logos.length]);
 
-  const ReadMoreButton = () => (
-    <button
-      type="submit"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="flex justify-center gap-2 items-center font-semibold ml-2 shadow-xl text-sm md:text-lg bg-purple-400 backdrop-blur-md isolation-auto before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 pl-2 text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden rounded-full group"
-    >
-      Read More
-      <svg
-        className="w-6 h-6 md:w-8 md:h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
-        viewBox="0 0 16 19"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
-          className="fill-gray-800 group-hover:fill-gray-800"
-        ></path>
-      </svg>
-    </button>
-  );
+
 
   const InfoCard = ({
     title,
@@ -183,12 +169,35 @@ const Technologies = () => {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <h2 className="text-xl md:text-4xl lg:text-2xl font-bold text-white ml-3">{title}</h2>
+      <h2 className="text-xl md:text-4xl lg:text-2xl font-bold text-white ml-3">
+        {title}
+      </h2>
       <p className="text-sm md:text-2xl lg:text-base text-white opacity-80 m-3 line-clamp-3  text-justify">
         {description}
       </p>
       <div className="w-full flex justify-start">
-        <ReadMoreButton />
+        <button
+          type="submit"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onClick={() => {
+            sessionStorage.setItem("Readmore", title); 
+            router.push(`/Courses`); 
+          }}
+          className="flex justify-center gap-2 items-center font-semibold ml-2 shadow-xl text-sm md:text-lg bg-purple-400 backdrop-blur-md isolation-auto before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 pl-2 text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden rounded-full group"
+        >
+          Read More
+          <svg
+            className="w-6 h-6 md:w-8 md:h-8 justify-end group-hover:rotate-90 bg-gray-50 text-gray-50 ease-linear duration-300 rounded-full border border-gray-700 group-hover:border-none p-2 rotate-45"
+            viewBox="0 0 16 19"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z"
+              className="fill-gray-800 group-hover:fill-gray-800"
+            ></path>
+          </svg>
+        </button>
       </div>
     </div>
   );
@@ -360,14 +369,14 @@ const Technologies = () => {
             </div>
           </div>
         )}
-        {!isMobile &&
+        {!isMobile && (
           <motion.div
             className="z-40 text-black font-bold text-xl w-full bg-purple-300 flex justify-center items-center absolute"
             style={{ height: height, opacity, clipPath: clip }}
           >
             <WhyUs />
           </motion.div>
-        }
+        )}
       </div>
     </div>
   );

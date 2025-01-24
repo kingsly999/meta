@@ -47,8 +47,12 @@ const Course_details = ({course}:{course:any}) => {
             </div>
           </div>
           <div className="z-20 justify-items-center">
-            <SessionForm />
-          </div>
+          <SessionForm
+            type="Course"
+            referenceId={course[0]?.courseId}
+            referenceCode={course[0]?.courseCode}
+            requestDescription={course[0]?.title}
+          />          </div>
         </div>
       </div>
     );

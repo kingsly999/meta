@@ -1,68 +1,84 @@
 import { useState, useEffect } from 'react';
 import { CourseData, fetchCourses } from '@/app/utils/api';
-
+ 
 export const useCourseManagement = (coursesPerPage: number) => {
   const [courses, setCourses] = useState<CourseData[]>([]);
   const [filteredCourses, setFilteredCourses] = useState<CourseData[]>([]);
   const [displayedCourses, setDisplayedCourses] = useState<CourseData[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isCoursesLoaded, setIsCoursesLoaded] = useState(false);
-
+  const [searchQuery, setSearchQuery] = useState('');
+  const readmoreValue = sessionStorage.getItem("Readmore");
+  const [currentFilters, setCurrentFilters] = useState({
+    partnerId: null as number | null,
+    technology: readmoreValue as string | null,
+  });
+ 
   useEffect(() => {
     const getCourses = async () => {
       const fetchedCourses = await fetchCourses();
       setCourses(fetchedCourses);
-      console.log(fetchedCourses);
-      setIsCoursesLoaded(true);
-      setFilteredCourses(fetchedCourses);
-      setDisplayedCourses(fetchedCourses.slice(0, coursesPerPage));
+ 
+      const defaultFilteredCourses = fetchedCourses.filter(
+        (course) => course.CourseCategory?.categoryName === readmoreValue
+      );
+      setFilteredCourses(defaultFilteredCourses);
+      setDisplayedCourses(defaultFilteredCourses.slice(0, coursesPerPage));
     };
-
+ 
     getCourses();
   }, [coursesPerPage]);
+ 
   useEffect(() => {
-    if (isCoursesLoaded) {
-      handleFilter(null,"Security")
-    }
-  }, [isCoursesLoaded]);
+    const applyFilters = () => {
+      let filtered = courses;
+      sessionStorage.removeItem("Readmore");
+      if (currentFilters.partnerId !== null) {
+        filtered = filtered.filter(
+          (course) => course.Partner?.partnerId === currentFilters.partnerId
+        );
+      }
+ 
+      if (currentFilters.partnerId === null && currentFilters.technology !== null) {
+        filtered = filtered.filter(
+          (course) => course.CourseCategory?.categoryName === currentFilters.technology
+        );
+      }
+      if (searchQuery) {
+        filtered = filtered.filter((course) =>
+          course.title.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      }
+ 
+      setFilteredCourses(filtered);
+      setDisplayedCourses(filtered.slice(0, coursesPerPage));
+      setCurrentPage(1);
+    };
+ 
+    applyFilters();
+  }, [courses, currentFilters, searchQuery, coursesPerPage]);
+ 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
     const startIndex = (nextPage - 1) * coursesPerPage;
     const endIndex = startIndex + coursesPerPage;
-    setDisplayedCourses(prev => [...prev, ...filteredCourses.slice(startIndex, endIndex)]);
+    setDisplayedCourses((prev) => [
+      ...prev,
+      ...filteredCourses.slice(startIndex, endIndex),
+    ]);
     setCurrentPage(nextPage);
   };
-
+ 
   const handleFilter = (partnerId: number | null, technology: string | null) => {
-    
-    console.log(courses);
-    
-    let filtered = courses;
-    if (partnerId) {
-      filtered = filtered.filter(course => course.Partner?.partnerId === partnerId);
-    }
-    if (technology) {
-
-      filtered = filtered.filter(course => course.CourseCategory?.categoryName === technology);
-    }
-    if (searchQuery) {
-      filtered = filtered.filter(course => 
-        course.title.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-    setFilteredCourses(filtered);
-    console.log(filtered);
-    
-    setDisplayedCourses(filtered.slice(0, coursesPerPage));
-    setCurrentPage(1);
+    setCurrentFilters({
+      partnerId: partnerId !== null ? partnerId : null,
+      technology: partnerId === null ? technology : null,
+    });
   };
-
+ 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    handleFilter(null, null);
   };
-
+ 
   return {
     courses,
     filteredCourses,
@@ -70,6 +86,8 @@ export const useCourseManagement = (coursesPerPage: number) => {
     handleLoadMore,
     handleFilter,
     handleSearch,
-    hasMore: displayedCourses.length < filteredCourses.length
+    hasMore: displayedCourses.length < filteredCourses.length,
   };
-}; 
+};
+ 
+ 

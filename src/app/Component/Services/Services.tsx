@@ -1,12 +1,17 @@
 "use client";
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Contactservices from "../Contactservices";
 export default function Services() {
   const container = useRef<HTMLDivElement | null>(null);
   const [imagevalue, setimagevalue] = useState(1);
 
   const [key, setKey] = useState(0);
-
+  const [PopupVisible, setPopupVisible] = useState(false);
+  const togglePopup = () => {
+    setPopupVisible(!PopupVisible);
+  };
+  
   useEffect(() => {
     setKey((prev) => prev + 1);
   }, [imagevalue]);
@@ -149,7 +154,8 @@ export default function Services() {
                   understanding key concepts such as machine learning, neural
                   networks, natural language processing, and computer vision.
                 </p>
-                <button className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-blue-300">
+                <button                 onClick={togglePopup}
+ className="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-blue-300">
                   Know More
                 </button>
               </motion.div>
@@ -171,7 +177,9 @@ export default function Services() {
                   resources and tools ensure a seamless and engaging learning
                   experience.
                 </p>
-                <button className="text-white bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-emerald-300">
+                <button           
+                      onClick={togglePopup}
+ className="text-white bg-gradient-to-r from-emerald-500 via-emerald-600 to-emerald-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-emerald-300">
                   Know More
                 </button>
               </motion.div>
@@ -192,12 +200,23 @@ export default function Services() {
                   expert instructors who provide personalized guidance and
                   support.
                 </p>
-                <button className="text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-purple-300">
+                <button
+                                onClick={togglePopup}
+                className="text-white bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 mt-4 px-5 py-2.5 rounded-lg shadow-lg hover:bg-gradient-to-br focus:ring-4 focus:ring-purple-300">
                   Know More
                 </button>
               </motion.div>
             )}
           </div>
+          {PopupVisible && (
+                <div className="fixed  top-10 inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+                <Contactservices
+                            isFromOffer={false}
+                            data={null}
+                            closeModel={() => setPopupVisible(false)}
+                 />
+                </div>
+            )}
         </div>
       </div>
     </div>

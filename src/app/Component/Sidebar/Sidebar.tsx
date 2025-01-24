@@ -9,9 +9,12 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
+
+  const tech=sessionStorage.getItem("Readmore");
+
   const [filters, setFilters] = useState({
     partner: null as number | null,
-    technology: null as string | null,
+    technology: tech as string | null,
     search: ''
   });
 
@@ -27,16 +30,11 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
     const partnerMap: Record<number, string> = {};
     const techSet = new Set<string>();
 
-    // Get all partners
     courses.forEach((course: CourseData) => {
       if (course.Partner) {
         partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
       }
     });
-
-   
-
-    // Get technologies based on selected partner
     const relevantCourses = filters.partner 
       ? courses.filter(course => course.Partner?.partnerId === filters.partner)
       : courses;
