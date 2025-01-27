@@ -16,7 +16,7 @@ const OffersCard: React.FC<CourseCardProps> = memo(({ courses }) => {
 
   return (
     <div className="overflow-x-hidden">
-        <h1 className="text-2xl text-purple-700 m-2">
+        <h1 className="text-2xl text-green-400 m-2">
             Artificial Intelligence
         </h1>
       <div className="flex flex-wrap gap-6 h-auto pt-2 m-2">
