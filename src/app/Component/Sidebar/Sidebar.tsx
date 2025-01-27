@@ -1,30 +1,43 @@
-"use client";
-import React, { useState, useMemo, useEffect } from 'react';
-import { CourseData } from '@/app/utils/api';
+import React, { useState, useMemo } from "react";
+import { CourseData } from "@/app/utils/api";
+import { useSearchParams } from "next/navigation";
 
 interface SidebarProps {
   onFilter: (partnerId: number | null, technology: string | null) => void;
   courses: CourseData[];
   onSearch: (query: string) => void;
+  setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
+  setDisplayedCourses: React.Dispatch<React.SetStateAction<CourseData[]>>;
+  setFilteredCourses: React.Dispatch<React.SetStateAction<CourseData[]>>;
+  setCurrentFilters: React.Dispatch<React.SetStateAction<any>>;
+  coursesPerPage: number;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
+interface Filters {
+  partner: number | null;
+  technology: string | null;
+  search: string;
+}
 
-  const tech=sessionStorage.getItem("Readmore");
+const Sidebar: React.FC<SidebarProps> = ({
+  onFilter,
+  courses,
+  onSearch,
+  setCurrentPage,
+  setDisplayedCourses,
+  setFilteredCourses,
+  setCurrentFilters,
+  coursesPerPage,
+}) => {
+  const searchParams = useSearchParams();
 
-  const [filters, setFilters] = useState({
-    partner: null as number | null,
+  const tech = searchParams.get("technology");
+  const filter = searchParams.get("filter");
+  const [filters, setFilters] = useState<Filters>({
+    partner: filter ? Number(filter) : null,
     technology: tech as string | null,
-    search: ''
+    search: "",
   });
-
-  useEffect(()=>{
-    filters.technology='Security'
-    console.log(filters.partner, filters.technology);
-    
-    // onFilter(filters.partner, filters.technology);
-    
-        },[])
 
   const { partners, technologies } = useMemo(() => {
     const partnerMap: Record<number, string> = {};
@@ -35,8 +48,11 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
       }
     });
-    const relevantCourses = filters.partner 
-      ? courses.filter(course => course.Partner?.partnerId === filters.partner)
+
+    const relevantCourses = filters.partner
+      ? courses.filter(
+          (course) => course.Partner?.partnerId === filters.partner
+        )
       : courses;
 
     relevantCourses.forEach((course: CourseData) => {
@@ -50,48 +66,58 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         id: Number(id),
         name,
       })),
-      technologies: Array.from(techSet)
+      technologies: Array.from(techSet),
     };
   }, [courses, filters.partner]);
 
   const handleFilterChange = (
-    type: 'partner' | 'technology' | 'search', 
-    value: number | string | null
+    type: keyof Filters,
+    value: string | number | null
   ) => {
-    const newFilters = { ...filters, [type]: value };
+    const newFilters = { ...filters };
     
-    if (type === 'partner') {
+    if (type === "partner") {
+      newFilters.partner = value as number | null;
       newFilters.technology = null;
+    } else if (type === "technology") {
+      newFilters.technology = value as string | null;
+    } else {
+      newFilters.search = value as string;
     }
-    console.log(newFilters.partner, newFilters.technology);
     
     setFilters(newFilters);
-    
-    if (type === 'search') {
-      onSearch(typeof value === 'string' ? value : '');
+
+    if (type === "search") {
+      onSearch(newFilters.search);
     } else {
       onFilter(newFilters.partner, newFilters.technology);
     }
   };
 
-  const resetFilters = () => {
-    setFilters({ partner: null, technology: null, search: '' });
+  const handleReset = () => {
+    setFilters({ partner: null, technology: null, search: "" });
+    onSearch("");
     onFilter(null, null);
-    onSearch('');
+    setFilteredCourses(courses);
+    setDisplayedCourses(courses.slice(0, coursesPerPage));
+    setCurrentPage(1);
+    setCurrentFilters({
+      partnerId: null,
+      technology: null,
+    });
   };
 
   return (
     <div className="p-6 bg-gray-850 rounded-2xl shadow-lg border border-gray-750">
       <h2 className="text-xl font-bold text-gray-200 mb-6">Course Filters</h2>
 
-      {/* Search Bar */}
       <div className="mb-6">
         <div className="relative">
           <input
             type="text"
             placeholder="Search courses..."
             value={filters.search}
-            onChange={(e) => handleFilterChange('search', e.target.value)}
+            onChange={(e) => handleFilterChange("search", e.target.value)}
             className="w-full pl-10 pr-4 py-3 rounded-xl bg-gray-700 border-gray-600 text-gray-200 placeholder-gray-400 focus:border-lavender-500 focus:ring-2 focus:ring-lavender-600/25 transition-all"
           />
           <svg
@@ -110,7 +136,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         </div>
       </div>
 
-      {/* Partner Filter */}
       <div className="mb-6">
         <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
           Partner
@@ -119,11 +144,11 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
           {partners.map((partner) => (
             <button
               key={partner.id}
-              onClick={() => handleFilterChange('partner', partner.id)}
+              onClick={() => handleFilterChange("partner", partner.id)}
               className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
                 filters.partner === partner.id
-                  ? 'bg-white text-lavender-200 font-medium border border-lavender-700'
-                  : 'text-gray-300  hover:text-white hover:font-bold'
+                  ? "bg-white text-lavender-200 font-medium border border-lavender-700"
+                  : "text-gray-300 hover:text-white hover:font-bold"
               }`}
             >
               {partner.name}
@@ -132,7 +157,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         </div>
       </div>
 
-      {/* Technology Filter */}
       <div className="mb-6">
         <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
           Technology
@@ -141,11 +165,11 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
           {technologies.map((technology) => (
             <button
               key={technology}
-              onClick={() => handleFilterChange('technology', technology)}
+              onClick={() => handleFilterChange("technology", technology)}
               className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
                 filters.technology === technology
-                ? 'bg-white text-lavender-200 font-medium border border-lavender-700'
-                  : 'text-gray-300  hover:text-white hover:font-bold'
+                  ? "bg-white text-lavender-200 font-medium border border-lavender-700"
+                  : "text-gray-300 hover:text-white hover:font-bold"
               }`}
             >
               {technology}
@@ -154,9 +178,8 @@ const Sidebar: React.FC<SidebarProps> = ({ onFilter, courses, onSearch }) => {
         </div>
       </div>
 
-      {/* Reset Button */}
       <button
-        onClick={resetFilters}
+        onClick={handleReset}
         className="w-full py-3 px-4 rounded-xl border-2 border-lavender-700/50 text-gray-300 hover:bg-lavender-900/20 transition-all font-medium hover:bg-white hover:text-black"
       >
         Reset All Filters

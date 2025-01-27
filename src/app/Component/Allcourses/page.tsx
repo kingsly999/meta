@@ -1,50 +1,86 @@
-"use client";
-import { useState } from "react";
-
+'use client'
+import { useState, useEffect } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import CourseCard from "../CourseCard/CourseCard";
 import CourseNav from "../CourseNav/CourseNav";
-import Certifications from '../Certifications/Certifications';
+import Certifications from "../Certifications/Certifications";
 import { useCourseManagement } from "@/app/hooks/useCourseManagement";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 
 export default function Home() {
+  const [isClient, setIsClient] = useState(false);
+  const [activeTab, setActiveTab] = useState<"courses" | "certifications">("courses");
+
   const {
     courses,
     displayedCourses,
     handleLoadMore,
     handleFilter,
     handleSearch,
-    hasMore
-  } = useCourseManagement(18);
-  
-  const [activeTab, setActiveTab] = useState<'courses' | 'certifications'>('courses');
+    hasMore,
+    setCurrentPage,
+    setDisplayedCourses,
+    setFilteredCourses,
+    setCurrentFilters,
+    coursesPerPage,
+  } = useCourseManagement(9);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return (
+      <div className="bg-black min-h-screen">
+        <Header background="black" />
+        <div className="container mx-auto px-4 py-8">
+          <div className="animate-pulse">
+            <div className="h-8 bg-gray-800 rounded w-48 mb-8"></div>
+            <div className="flex flex-col lg:flex-row gap-8">
+              <div className="lg:w-1/4">
+                <div className="h-96 bg-gray-800 rounded"></div>
+              </div>
+              <div className="lg:w-3/4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="h-64 bg-gray-800 rounded"></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
-    <div className=" bg-black">
-      <main >
-        
-    <Header background="black"/>
+    <div className="bg-black">
+      <main>
+        <Header background="black" />
 
         <div className="container mx-auto px-4 py-8">
-          <CourseNav 
-            activeTab={activeTab} 
-            onTabChange={setActiveTab}
-          />
-          
-          {activeTab === 'courses' ? (
-            <div className="flex flex-col lg:flex-row gap-4 h-full">
-              <aside className="lg:w-3/12">
-                <Sidebar 
-                  onFilter={handleFilter} 
-                  courses={courses} 
+          <CourseNav activeTab={activeTab} onTabChange={setActiveTab} />
+
+          {activeTab === "courses" ? (
+            <div className="flex flex-col lg:flex-row gap-8">
+              <aside className="lg:w-1/4">
+                <Sidebar
+                  onFilter={handleFilter}
+                  courses={courses}
                   onSearch={handleSearch}
+                  setCurrentPage={setCurrentPage}
+                  setDisplayedCourses={setDisplayedCourses}
+                  setFilteredCourses={setFilteredCourses}
+                  setCurrentFilters={setCurrentFilters}
+                  coursesPerPage={coursesPerPage}
                 />
               </aside>
-              <main className="lg:w-9/12 h-full">
-                <CourseCard 
-                  courses={displayedCourses} 
+              <main className="lg:w-3/4">
+                <CourseCard
+                  courses={displayedCourses}
                   onLoadMore={handleLoadMore}
                   hasMore={hasMore}
                 />
@@ -52,13 +88,11 @@ export default function Home() {
             </div>
           ) : (
             <div className="flex flex-col lg:flex-row gap-8 justify-center">
-           
-            <Certifications />
-
-          </div>
+              <Certifications />
+            </div>
           )}
         </div>
-        <Footer/>
+        <Footer />
       </main>
     </div>
   );
