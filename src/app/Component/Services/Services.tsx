@@ -168,7 +168,7 @@ export default function Services() {
                 className="w-full bg-white text-black p-4 md:p-5 rounded-xl"
               >
                 <motion.h1 className="text-[#59b165] font-bold text-xl md:text-3xl lg:text-3xl mb-4">
-                  Customize Learning
+                  Customized Learning
                 </motion.h1>
                 <p className="text-justify text-sm md:text-base lg:text-base">
                   Discover a personalized and interactive way to learn with our

@@ -34,7 +34,7 @@ export default function Home() {
           />
           
           {activeTab === 'courses' ? (
-            <div className="flex flex-col lg:flex-row gap-4">
+            <div className="flex flex-col lg:flex-row gap-4 h-full">
               <aside className="lg:w-3/12">
                 <Sidebar 
                   onFilter={handleFilter} 

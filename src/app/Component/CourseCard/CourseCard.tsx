@@ -12,7 +12,7 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
   const router = useRouter();
 
   return (
-    <div className='h-full'>
+    <div className='h-[190vh]'>
       <div className=" h-full overflow-y-scroll custom-scrollbar p-2">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {courses.map((course) => (
@@ -28,7 +28,7 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
                 <div className="flex justify-between">
                   {/* Partner Badge */}
                   {course.Partner && (
-                    <div className="mb-3">
+                    <div className="mb-3 flex whitespace-nowrap">
                       <span className="border-[0.3px] border-purple-400 group-hover:text-black group-hover:bg-white text-white text-sm px-3 py-1 rounded-full">
                         {course.Partner.partnerName}
                       </span>
@@ -36,7 +36,7 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
                   )}
 
                   {/* Category Tag */}
-                  <div className="flex items-center mb-3">
+                  <div className="flex items-center mb-3 whitespace-nowrap">
                     {course.CourseCategory && (
                       <span className="bg-lavender-900/50 text-purple-400  group-hover:text-black   text-xs px-0.5 py-1 rounded-full border-lavender-700 group-hover:font-Semi bold">
                         {course.CourseCategory.categoryName}
