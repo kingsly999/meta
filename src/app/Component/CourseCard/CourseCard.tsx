@@ -12,21 +12,24 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
   const router = useRouter();
 
   return (
-    <div>
-      <div className="h-[500px] overflow-y-auto overflow-x-hidden custom-scrollbar">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className='h-full'>
+      <div className=" h-full overflow-y-scroll custom-scrollbar p-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {courses.map((course) => (
             <div
               key={course.courseId}
-              className="bg-black shadow-gray-300 rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:transform hover:scale-105 hover:border-[0.3px] cursor-pointer hover:shadow-lg"
+              className="div h-[10em] w-full  bg-black border border-gray-500 m-auto rounded-[1em] overflow-hidden relative group p-2 z-0 cursor-pointer transition-all duration-300 hover:transform hover:scale-105"
               onClick={() => router.push(`/Courses/${course.slug}`)}
             >
+                <div
+    className="circle absolute h-[6em] w-[6em] -top-[5.5em] -right-[4em] rounded-full bg-purple-500 group-hover:scale-[800%] duration-500 z-[-1] op"
+  ></div>
               <div className="p-6">
                 <div className="flex justify-between">
                   {/* Partner Badge */}
                   {course.Partner && (
                     <div className="mb-3">
-                      <span className="border-[0.3px] border-purple-400 text-gray-300 text-sm px-3 py-1 rounded-full">
+                      <span className="border-[0.3px] border-purple-400 group-hover:text-black group-hover:bg-white text-white text-sm px-3 py-1 rounded-full">
                         {course.Partner.partnerName}
                       </span>
                     </div>
@@ -35,7 +38,7 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
                   {/* Category Tag */}
                   <div className="flex items-center mb-3">
                     {course.CourseCategory && (
-                      <span className="bg-lavender-900/50 text-purple-400 text-xs px-0.5 py-1 rounded-full border-lavender-700">
+                      <span className="bg-lavender-900/50 text-purple-400  group-hover:text-black   text-xs px-0.5 py-1 rounded-full border-lavender-700 group-hover:font-Semi bold">
                         {course.CourseCategory.categoryName}
                       </span>
                     )}
@@ -43,17 +46,14 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
                 </div>
 
                 {/* Course Title */}
-                <h3 className="text-lg font-medium text-gray-200 mb-3 line-clamp-2">
+                <h3 className="text-lg font-medium text-gray-200 mb-3 group-hover:text-black line-clamp-2 ">
                   {course.title}
                 </h3>
               </div>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Load More Button */}
-      {hasMore && (
+        {hasMore && (
         <div className="flex justify-center mt-10">
           <button
             onClick={onLoadMore}
@@ -63,6 +63,10 @@ const CourseCard: React.FC<CourseCardProps> = memo(({ courses, onLoadMore, hasMo
           </button>
         </div>
       )}
+      </div>
+
+      {/* Load More Button */}
+     
     </div>
   );
 });

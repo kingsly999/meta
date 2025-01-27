@@ -17,7 +17,7 @@ export default function Home() {
     handleFilter,
     handleSearch,
     hasMore
-  } = useCourseManagement(9);
+  } = useCourseManagement(18);
   
   const [activeTab, setActiveTab] = useState<'courses' | 'certifications'>('courses');
 
@@ -34,15 +34,15 @@ export default function Home() {
           />
           
           {activeTab === 'courses' ? (
-            <div className="flex flex-col lg:flex-row gap-8">
-              <aside className="lg:w-1/4">
+            <div className="flex flex-col lg:flex-row gap-4">
+              <aside className="lg:w-3/12">
                 <Sidebar 
                   onFilter={handleFilter} 
                   courses={courses} 
                   onSearch={handleSearch}
                 />
               </aside>
-              <main className="lg:w-3/4">
+              <main className="lg:w-9/12 h-full">
                 <CourseCard 
                   courses={displayedCourses} 
                   onLoadMore={handleLoadMore}
