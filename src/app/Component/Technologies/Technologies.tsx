@@ -181,8 +181,7 @@ const Technologies = () => {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onClick={() => {
-            sessionStorage.setItem("Readmore", title); 
-            router.push(`/Courses`); 
+            router.push(`/Courses?technology=${title}`); 
           }}
           className="flex justify-center gap-2 items-center font-semibold ml-2 shadow-xl text-sm md:text-lg bg-purple-400 backdrop-blur-md isolation-auto before:absolute before:w-full before:transition-all before:duration-700 before:hover:w-full before:-left-full before:hover:left-0 before:rounded-full before:bg-emerald-500 pl-2 text-gray-50 before:-z-10 before:aspect-square before:hover:scale-150 before:hover:duration-700 relative z-10 px-1 py-0.5 overflow-hidden rounded-full group"
         >

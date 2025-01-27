@@ -51,7 +51,7 @@ type HeaderProps = {
                         </span>
                         <span
                             className="hover:cursor-pointer hover:text-lg hover:font-bold"
-                            onClick={() => router.push('/Courses')}
+                            onClick={() => router.push('/Offers')}
                         >
                             What We Offer
                         </span>

@@ -23,11 +23,16 @@ export default {
       },
       animation: {
         aurora: "aurora 60s linear infinite",
+        rotateGradient: "rotate 5s linear infinite",
         load: "loadAnimation 2s infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
       keyframes: {
+        rotate: {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
         loadAnimation: {
           "100%": {
             "background-position": "-100% 0",
