@@ -1,28 +1,50 @@
 "use client";
-
-import dynamic from "next/dynamic";
-import { useState, useEffect } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useState } from "react";
 import Lottie from "lottie-react";
 import animationData from "../../../public/animation/c1.json";
-
-
-const Header = dynamic(() => import("@/app/Component/Header/Header"), {
-  ssr: false,
-});
-
-const Footer = dynamic(() => import("@/app/Component/Footer/Footer"), {
-  ssr: false,
-});
+import { axiosPublic } from "../common/axiosPublic";
+import Header from "../Component/Header/Header";
+import Footer from "../Component/Footer/Footer";
 
 const ContactUs = () => {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [isLoading, setLoading] = useState(false);
 
-  if (!mounted) {
-    return null;
-  }
+  const formik = useFormik({
+    validateOnBlur: false,
+    initialValues: {
+      fullName: "",
+      email: "",
+      message: "",
+    },
+    validationSchema: Yup.object({
+      fullName: Yup.string()
+
+        .required("Please enter a valid first name")
+        .matches(/^[A-Za-z\s]+$/, "Only letters are allowed"),
+
+      email: Yup.string()
+        .email("Invalid email address")
+        .required("Please enter a valid email"),
+      message: Yup.string().required("Please enter message"),
+    }),
+    onSubmit: async (values, { resetForm }) => {
+      if (isLoading) {
+        return;
+      }
+      setLoading(true);
+      let payload: any = {
+        fullName: values.fullName,
+        emailId: values.email,
+        message: values.message,
+      };
+      const result = await axiosPublic.post("/lms/contact-service", payload);
+
+      setLoading(false);
+      resetForm();
+    },
+  });
 
   return (
     <div className="min-h-screen bg-black flex flex-col">
@@ -47,7 +69,12 @@ const ContactUs = () => {
           </div>
 
           <div className="rounded-lg p-4 md:p-8">
-            <form className="space-y-6">
+            <form
+              className="space-y-6"
+              id="my-form"
+              autoComplete="off"
+              onSubmit={formik.handleSubmit}
+            >
               <div>
                 <label
                   htmlFor="fullName"
@@ -56,8 +83,10 @@ const ContactUs = () => {
                   Full Name:
                 </label>
                 <input
-                  id="fullName"
+                  {...formik.getFieldProps("fullName")}
                   type="text"
+                  maxLength={50}
+                  id="fullName"
                   placeholder="Enter your name"
                   className="w-full px-4 py-2 border border-purple-300 bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
                 />
@@ -70,8 +99,10 @@ const ContactUs = () => {
                   Email:
                 </label>
                 <input
+                  {...formik.getFieldProps("email")}
+                  type="text"
+                  maxLength={50}
                   id="email"
-                  type="email"
                   placeholder="Enter your email"
                   className="w-full px-4 py-2 border border-purple-300 bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
                 />
@@ -84,6 +115,8 @@ const ContactUs = () => {
                   Message:
                 </label>
                 <textarea
+                  {...formik.getFieldProps("message")}
+                  maxLength={100}
                   id="message"
                   placeholder="Write your message"
                   rows={4}
@@ -91,6 +124,7 @@ const ContactUs = () => {
                 />
               </div>
               <button
+                form="my-form"
                 type="submit"
                 className="w-full py-3 bg-purple-600 text-white font-bold rounded-md hover:bg-purple-700 transition"
               >
@@ -101,8 +135,7 @@ const ContactUs = () => {
         </div>
       </section>
       <div>
-      <Footer />
-
+        <Footer />
       </div>
     </div>
   );

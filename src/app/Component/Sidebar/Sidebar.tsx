@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { CourseData } from "@/app/utils/api";
 import { useSearchParams } from "next/navigation";
+import { MdDelete } from "react-icons/md";
 
 interface SidebarProps {
   onFilter: (partnerId: number | null, technology: string | null) => void;
@@ -75,7 +76,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     value: string | number | null
   ) => {
     const newFilters = { ...filters };
-    
+
     if (type === "partner") {
       newFilters.partner = value as number | null;
       newFilters.technology = null;
@@ -84,7 +85,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     } else {
       newFilters.search = value as string;
     }
-    
+
     setFilters(newFilters);
 
     if (type === "search") {
@@ -108,8 +109,16 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div className="p-6 bg-gray-850 rounded-2xl shadow-lg border border-gray-750">
-      <h2 className="text-xl font-bold text-gray-200 mb-6">Course Filters</h2>
+    <div className="p-6 bg-gray-850 rounded-2xl shadow-lg border border-gray-750 sticky top-24 ">
+      <div className="flex justify-between items-center mb-2">
+        <h2 className="text-xl font-bold text-gray-200 ">Course Filters</h2>
+        <button
+          onClick={handleReset}
+          className="rounded-xl p-2  border-lavender-700/50 text-purple-300 hover:bg-lavender-900/20 transition-all hover:underline"
+        >
+          Clear All{" "}
+        </button>
+      </div>
 
       <div className="mb-6">
         <div className="relative">
@@ -136,54 +145,49 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
-          Partner
-        </h3>
-        <div className="space-y-2">
-          {partners.map((partner) => (
-            <button
-              key={partner.id}
-              onClick={() => handleFilterChange("partner", partner.id)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
-                filters.partner === partner.id
-                  ? "bg-white text-lavender-200 font-medium border border-lavender-700"
-                  : "text-gray-300 hover:text-white hover:font-bold"
-              }`}
-            >
-              {partner.name}
-            </button>
-          ))}
+      <div className="h-96 overflow-y-auto custom-scrollbar">
+        <div className="mb-6">
+          <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
+            Partner
+          </h3>
+          <div className="space-y-2">
+            {partners.map((partner) => (
+              <button
+                key={partner.id}
+                onClick={() => handleFilterChange("partner", partner.id)}
+                className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
+                  filters.partner === partner.id
+                    ? "bg-white text-lavender-200 font-medium border border-lavender-700"
+                    : "text-gray-300 hover:text-white hover:font-bold"
+                }`}
+              >
+                {partner.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
+            Technology
+          </h3>
+          <div className="space-y-2 ">
+            {technologies.map((technology) => (
+              <button
+                key={technology}
+                onClick={() => handleFilterChange("technology", technology)}
+                className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
+                  filters.technology === technology
+                    ? "bg-white text-lavender-200 font-medium border border-lavender-700"
+                    : "text-gray-300 hover:text-white hover:font-bold"
+                }`}
+              >
+                {technology}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-
-      <div className="mb-6">
-        <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
-          Technology
-        </h3>
-        <div className="space-y-2">
-          {technologies.map((technology) => (
-            <button
-              key={technology}
-              onClick={() => handleFilterChange("technology", technology)}
-              className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
-                filters.technology === technology
-                  ? "bg-white text-lavender-200 font-medium border border-lavender-700"
-                  : "text-gray-300 hover:text-white hover:font-bold"
-              }`}
-            >
-              {technology}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <button
-        onClick={handleReset}
-        className="w-full py-3 px-4 rounded-xl border-2 border-lavender-700/50 text-gray-300 hover:bg-lavender-900/20 transition-all font-medium hover:bg-white hover:text-black"
-      >
-        Reset All Filters
-      </button>
     </div>
   );
 };
