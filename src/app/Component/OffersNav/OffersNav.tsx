@@ -16,7 +16,7 @@ const OffersNav: React.FC<CourseNavProps> = ({ activeTab, onTabChange }) => {
             : 'text-gray-400 hover:text-lavender-300'
         }`}
       >
-       Offer Courses
+       Courses
       </button>
       <span className="text-gray-600 text-2xl">|</span>
       <button 

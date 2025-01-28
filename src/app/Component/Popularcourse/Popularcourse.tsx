@@ -2,7 +2,13 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
+import { FaRedhat } from "react-icons/fa";
+import { SiGooglecloud } from "react-icons/si";
 
+interface partnerimg {
+  img: string;
+ id:number;
+}
 interface CardProps {
   image: string;
   video?: string;
@@ -10,6 +16,7 @@ interface CardProps {
   title: string;
   content: string;
   highlight: string;
+  listofpartner:partnerimg[];
   onClick: () => void;
   onHover: () => void;
   active: boolean;
@@ -37,6 +44,7 @@ const cardsData = [
     icon: "/course_icon/college.png",
     title: "Academic Hub",
     highlight: "Academic Hub",
+    listofpartner:[],
     content:
       "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
   },
@@ -46,6 +54,7 @@ const cardsData = [
     icon: "/course_icon/school.png",
     title: "Education/Student Hub",
     highlight: "Education/Student Hub",
+    listofpartner:[],
     content:
       "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
   },
@@ -55,6 +64,7 @@ const cardsData = [
     icon: "/course_icon/work.png",
     title: "Corporate Hub",
     highlight: "Corporate Hub",
+    listofpartner:[],
     content:
       "Cloud computing is one of the most transformative technologies of our time. It is revolutionizing the way businesses operate and is creating new opportunities for professionals in every field. If you are interested in a career in cloud computing, the best way to get started is by enrolling in a cloud computing program.",
   },
@@ -64,6 +74,13 @@ const cardsData = [
     icon: "/course_icon/certificate.png",
     title: "OEM Hub",
     highlight: "OEM Hub",
+    listofpartner:[
+      { img: "/redhat.png",id:2 },
+      { img: "/google_cloud.png",id:3 },
+      { img: "/ibm.png",id:5 },
+      { img: "/microsoft.png",id:4 },
+
+    ],
     content:
       "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
   },
@@ -75,6 +92,7 @@ const Card = ({
   icon,
   title,
   highlight,
+  listofpartner,
   content,
   onClick,
   onHover,
@@ -133,6 +151,9 @@ const Card = ({
             <p className="text-white text-sm sm:text-base p-2 text-justify">
               {content}
             </p>
+            <div className="flex gap-10  items-center">
+
+           
             <button
               type="button"
               className="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-lg font-medium shadow hover:bg-emerald-500 hover:text-white transition-all"
@@ -140,6 +161,22 @@ const Card = ({
               >
               Explore Now
             </button>
+            {listofpartner?.length>0?
+
+            listofpartner.map((img,index)=>(
+              < div key={index} onClick={() =>router.push(`/Courses?filter=${img.id}`)} >
+              {img.img=="/redhat.png"?
+              <FaRedhat style={{fill:"red",fontSize:"40px"}} className="hover:scale-125"/>:
+              img.img=="/microsoft.png"?
+              <img src={img.img} className="h-8 hover:scale-125"/>:
+              <img src={img.img} className="h-14 hover:scale-125"/>}
+
+  </div>
+            ))
+           
+:null}
+
+            </div>
           </>
         )}
       </div>
