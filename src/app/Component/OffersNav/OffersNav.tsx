@@ -1,17 +1,17 @@
 import React from 'react';
 
 interface CourseNavProps {
-  activeTab: 'offer courses' | 'webinars';
-  onTabChange: (tab: 'offer courses' | 'webinars') => void;
+  activeTab: 'Courses' | 'webinars';
+  onTabChange: (tab: 'Courses' | 'webinars') => void;
 }
 
 const OffersNav: React.FC<CourseNavProps> = ({ activeTab, onTabChange }) => {
   return (
     <div className="flex justify-center items-center space-x-8 mb-8">
       <button 
-        onClick={() => onTabChange('offer courses')}
+        onClick={() => onTabChange('Courses')}
         className={`text-2xl font-bold transition-colors ${
-          activeTab === 'offer courses' 
+          activeTab === 'Courses' 
             ? 'text-white' 
             : 'text-gray-400 hover:text-lavender-300'
         }`}

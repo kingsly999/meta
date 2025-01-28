@@ -15,7 +15,7 @@ export default function Offers() {
     hasMore
   } = useCourseManagement(9);
   
-  const [activeTab, setActiveTab] = useState<'offer courses' | 'webinars'>('offer courses');
+  const [activeTab, setActiveTab] = useState<'Courses' | 'webinars'>('Courses');
 
   return (
     <div className=" bg-black">
@@ -29,7 +29,7 @@ export default function Offers() {
             onTabChange={setActiveTab}
           />
           
-          {activeTab === 'offer courses' ? (
+          {activeTab === 'Courses' ? (
             <div className="flex flex-col lg:flex-row gap-8">
               <main>
                 <OffersCard 

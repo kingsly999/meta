@@ -65,8 +65,8 @@ export default function Home() {
           <CourseNav activeTab={activeTab} onTabChange={setActiveTab} />
 
           {activeTab === "courses" ? (
-            <div className="flex flex-col lg:flex-row gap-8">
-              <aside className="lg:w-1/4">
+            <div className="flex flex-col lg:flex-row gap-8 ">
+              <aside className="lg:w-1/4 ">
                 <Sidebar
                   onFilter={handleFilter}
                   courses={courses}
