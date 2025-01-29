@@ -1,3 +1,7 @@
+import { ReactNode } from "react";
+import { Key } from "readline";
+import { axiosPublic } from "../common/axiosPublic";
+
 interface Partner {
   partnerId: number;
   partnerName: string;
@@ -28,6 +32,8 @@ interface CertificationPartner {
   partnerName: string;
 }
 interface Course {
+  slug: Key | null | undefined;
+  title: ReactNode;
   id: number;
   name: string;
   duration: string;
@@ -87,4 +93,34 @@ export const fetchCoursesByPartner = async () => {
     console.error('Error fetching courses by partner:', error);
     return {};
   }
+};
+
+
+
+export interface CertificateCourseItem {
+  certificateCourseItemId: number;
+  courseId: number;
+  Course: Course;
+}
+
+export interface CertificateCourseCostPlan {
+  certificateCourseCostPlanId: number;
+  certificateCourseId: number;
+  CertificateCourseItems: CertificateCourseItem[];
+}
+
+export interface CertificateData {
+  slug: string;
+  title: string;
+  description: string | null;
+  CertificateCourseCostPlans: CertificateCourseCostPlan[];
+}
+
+export const fetchCertificateBySlug = async (slug: string): Promise<CertificateData> => {
+  const response = await axiosPublic.get("/lms/certificate-course", {
+      params: {
+          slug
+      }
+  });
+  return response.data.certificateCourses[0];
 };

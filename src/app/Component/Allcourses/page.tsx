@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import CourseCard from "../CourseCard/CourseCard";
 import CourseNav from "../CourseNav/CourseNav";
-import Certifications from "../Certifications/Certifications";
 import { useCourseManagement } from "@/app/hooks/useCourseManagement";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
+import Certifications from "@/app/Certifications/page";
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);

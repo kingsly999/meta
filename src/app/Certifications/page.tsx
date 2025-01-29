@@ -1,8 +1,10 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { CertificationData, fetchCertifications } from '@/app/utils/api';
+import { useRouter } from 'next/navigation';
 
-const Certifications: React.FC = () => {
+const Certifications = () => {
+  const router = useRouter();
   const [certifications, setCertifications] = useState<CertificationData[]>([]);
   const [filteredCertifications, setFilteredCertifications] = useState<CertificationData[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -33,18 +35,6 @@ const Certifications: React.FC = () => {
     );
     setFilteredCertifications(filtered);
   };
-
-  if (loading) {
-    return <div className="text-center text-gray-400">Loading certifications...</div>;
-  }
-
-  if (certifications.length === 0) {
-    return (
-      <div className="text-center text-gray-400">
-        No certifications available at the moment.
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
@@ -77,12 +67,15 @@ const Certifications: React.FC = () => {
         {filteredCertifications.map((certification) => (
           <div
             key={certification.certificateCourseId}
+            onClick={() => router.push(`/Certifications/${certification.title}`)}
             className="bg-black border rounded-2xl p-6 shadow-lg hover:shadow-lavender-900/20 hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105"
           >
             <h3 className="text-lg font-medium text-gray-200">
               {certification.title}
             </h3>
-            <span className='text-purple-500'>{certification.CertificateCourseCostPlans[0].CertificateCourseItems.length} Courses</span>
+            <span className='text-purple-500'>
+              {certification.CertificateCourseCostPlans[0].CertificateCourseItems.length} Courses
+            </span>
           </div>
         ))}
       </div>
@@ -90,4 +83,4 @@ const Certifications: React.FC = () => {
   );
 };
 
-export default Certifications; 
+export default Certifications;
