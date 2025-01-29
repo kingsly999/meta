@@ -44,6 +44,7 @@ interface CertificationCategory {
 }
 
 export interface CertificationData {
+  slug:string;
   certificateCourseId: number;
   title: string;
   description?: string;

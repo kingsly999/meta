@@ -8,27 +8,15 @@ import {
 } from '@/app/utils/api';
 import Header from '@/app/Component/Header/Header';
 import Footer from '@/app/Component/Footer/Footer';
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import SessionForm from '@/app/Component/Course/Form/SessionForm';
 
 const CertificationCourse = () => {
   const [certificateData, setCertificateData] = useState<CertificateData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pathname = usePathname();  
-  let slugParts = pathname.split('/');
-
-  if (slugParts.length > 1) {
-    slugParts = slugParts.slice(-2); 
-  } else {
-    slugParts = slugParts.slice(-1);
-  }
-  
-  let slug = slugParts.join(' ').trim(); 
-  slug = decodeURIComponent(slug); 
-  slug = slug.replace(/\s+/g, '-').replace(/\//g, '-').toLowerCase(); 
-  slug = slug.replace(/^certifications-/i, '');
-    
-  
+  let slug = pathname.split('/').pop();
+  const router=useRouter();
   
 
 
@@ -68,7 +56,7 @@ const CertificationCourse = () => {
     <>
       <Header background="black" />
       <main className="min-h-screen">
-                <div className="container mx-auto px-4 py-12 ">
+                <div className="container w-full px-14 py-12 ">
                     <div className="flex flex-col lg:flex-row gap- mb-12 border-[0.3px] rounded-xl">
                         <div className="lg:w-1/2">
                             <div className=" p-8 h-full flex flex-col justify-between ">
@@ -105,6 +93,8 @@ const CertificationCourse = () => {
                                     plan.CertificateCourseItems.map((item: CertificateCourseItem,index:number) => (
                                         <div 
                                         key={index}
+                                        onClick={() => router.push(`/Courses/${item.Course.slug}`)}
+
                                             className="w-full border-[0.5px] rounded-2xl cursor-pointer text-white p-[1em] flex flex-col gap-[0.75em] backdrop-blur-[12px] hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
                                         >
                                             <h4 className="text-lg font-medium">{item.Course.title}</h4>

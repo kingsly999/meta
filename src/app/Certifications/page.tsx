@@ -67,7 +67,7 @@ const Certifications = () => {
         {filteredCertifications.map((certification) => (
           <div
             key={certification.certificateCourseId}
-            onClick={() => router.push(`/Certifications/${certification.title}`)}
+            onClick={() => router.push(`/Certifications/${certification.slug}`)}
             className="bg-black border rounded-2xl p-6 shadow-lg hover:shadow-lavender-900/20 hover:shadow-lg transition-all duration-300 hover:transform hover:scale-105"
           >
             <h3 className="text-lg font-medium text-gray-200">
