@@ -16,6 +16,7 @@ export default function Offers() {
   } = useCourseManagement(9);
   
   const [activeTab, setActiveTab] = useState<'Courses' | 'webinars'>('Courses');
+console.log(displayedCourses);
 
   return (
     <div className=" bg-black">

@@ -19,7 +19,7 @@ const Tools = ({course}:{course:any}) => {
   const [isPVisible, setIsPVisible] = useState<boolean>(false);
  
   const fetchTools = async (slug: string) => {
-    try {
+    try { 
       const response = await axiosPublic.get("/lms/course-details", {
         params: { slug },
       });

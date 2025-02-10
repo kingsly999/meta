@@ -6,12 +6,17 @@ interface Partner {
   partnerId: number;
   partnerName: string;
 }
+interface Academic {
+  academicsId: number;
+  academicsName: string;
+}
 
 interface CourseCategory {
   categoryName: string;
 }
 
 export interface CourseData {
+  Academic?:Academic;
   Partner?: Partner;
   CourseCategory?: CourseCategory;
   courseId: number;

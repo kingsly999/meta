@@ -16,6 +16,7 @@ interface SidebarProps {
 
 interface Filters {
   partner: number | null;
+  HUB:number|null;
   technology: string | null;
   search: string;
 }
@@ -34,19 +35,27 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const tech = searchParams.get("technology");
   const filter = searchParams.get("filter");
+  const hub = searchParams.get("HUB");
+
   const [filters, setFilters] = useState<Filters>({
     partner: filter ? Number(filter) : null,
     technology: tech as string | null,
     search: "",
+    HUB: hub ? Number(filter) : null,
+
   });
 
-  const { partners, technologies } = useMemo(() => {
+  const { partners, technologies,HUB } = useMemo(() => {
     const partnerMap: Record<number, string> = {};
+    const hubnum: Record<number, string> = {};
     const techSet = new Set<string>();
 
     courses.forEach((course: CourseData) => {
       if (course.Partner) {
         partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
+      }
+      if (course.Academic) {
+        hubnum[course.Academic.academicsId]=course.Academic.academicsName
       }
     });
 
@@ -68,6 +77,10 @@ const Sidebar: React.FC<SidebarProps> = ({
         name,
       })),
       technologies: Array.from(techSet),
+      HUB: Object.entries(hubnum).map(([id, name]) => ({
+        id: Number(id),
+        name,
+      })),
     };
   }, [courses, filters.partner]);
 
@@ -82,7 +95,10 @@ const Sidebar: React.FC<SidebarProps> = ({
       newFilters.technology = null;
     } else if (type === "technology") {
       newFilters.technology = value as string | null;
-    } else {
+    }  else if (type === "HUB") {
+      newFilters.HUB = value as number | null;
+    }
+     else {
       newFilters.search = value as string;
     }
 
@@ -96,7 +112,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const handleReset = () => {
-    setFilters({ partner: null, technology: null, search: "" });
+    setFilters({ partner: null, technology: null, search: "",HUB:null });
     onSearch("");
     onFilter(null, null);
     setFilteredCourses(courses);
@@ -145,9 +161,29 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      <div className="h-96 overflow-y-auto custom-scrollbar">
-        <div className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
+      <div className="h-96 overflow-y-auto p-2 custom-scrollbar">
+      <div className="mb-6  p-1">
+          <h3 className="text-sm font-semibold text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
+            HUB
+          </h3>
+          <div className="space-y-2">
+            {HUB.map((hub) => (
+              <button
+                key={hub.id}
+                onClick={() => handleFilterChange("HUB", hub.id)}
+                className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
+                  filters.HUB === hub.id
+                    ? "bg-white text-lavender-200 font-medium border border-lavender-700"
+                    : "text-gray-300 hover:text-white hover:font-bold"
+                }`}
+              >
+                {hub.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mb-6  p-1">
+          <h3 className="text-sm font-semibold text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
             Partner
           </h3>
           <div className="space-y-2">
@@ -168,7 +204,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <div className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold  bg-purple-400 rounded-sm p-2  uppercase tracking-wider mb-3">
             Technology
           </h3>
           <div className="space-y-2 ">

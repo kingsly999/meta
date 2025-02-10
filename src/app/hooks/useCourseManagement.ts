@@ -15,10 +15,13 @@ export const useCourseManagement = (coursesPerPage: number) => {
 
   const technology = searchParams.get('technology');
   const filter = searchParams.get('filter');
+  const hub = searchParams.get("HUB");
 
   const [currentFilters, setCurrentFilters] = useState({
     partnerId: filter ? Number(filter) : null,
     technology: technology as string | null,
+    HUB: hub ? Number(hub) : null,
+
   });
 
 
@@ -37,14 +40,22 @@ export const useCourseManagement = (coursesPerPage: number) => {
         defaultFilteredCourses = fetchedCourses.filter(
           (course) => course.CourseCategory?.categoryName === technology
         );
+      }else if (hub) {
+        console.log("HUB");
+        
+        defaultFilteredCourses = fetchedCourses.filter(
+          (course) => course.Academic?.academicsId === Number(hub)
+        );
       }
   
       setFilteredCourses(defaultFilteredCourses);
+      console.log(defaultFilteredCourses);
+      
       setDisplayedCourses(defaultFilteredCourses.slice(0, coursesPerPage));
     };
   
     getCourses();
-  }, [coursesPerPage, filter ?? null, technology ?? null]);
+  }, [coursesPerPage, filter ?? null, technology ?? null,hub ?? null]);
 
   useEffect(() => {
     const applyFilters = () => {
@@ -62,11 +73,20 @@ export const useCourseManagement = (coursesPerPage: number) => {
             course.CourseCategory?.categoryName === currentFilters.technology
         );
       }
+      if (currentFilters.HUB) {
+        console.log("HUBS");
+        
+        filtered = filtered.filter(
+          (course) =>
+            course.Academic?.academicsId === currentFilters.HUB
+        );
+      }
         if (searchQuery.trim() !== "") {
         filtered = filtered.filter((course) =>
           course.title.toLowerCase().includes(searchQuery.toLowerCase())
         );
       }
+  console.log(filtered);
   
       setFilteredCourses(filtered);
       setDisplayedCourses(filtered.slice(0, coursesPerPage));
