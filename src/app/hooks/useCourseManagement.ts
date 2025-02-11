@@ -57,6 +57,8 @@ export const useCourseManagement = (coursesPerPage: number) => {
       let filtered = courses;
   
       if (currentFilters.partnerId !== null) {
+        console.log("Partnercurrent",currentFilters.partnerId);
+
         filtered = filtered.filter(
           (course) => course.Partner?.partnerId === currentFilters.partnerId
         );
@@ -69,6 +71,8 @@ export const useCourseManagement = (coursesPerPage: number) => {
       }
   
       if (currentFilters.HUB) {
+        console.log("HUBcurrent",currentFilters.HUB);
+        
         filtered = filtered.filter(
           (course) => course.Academic?.academicsId === currentFilters.HUB
         );
@@ -103,27 +107,31 @@ export const useCourseManagement = (coursesPerPage: number) => {
 
   const handleFilter = (partnerId: number | null, technology: string | null, hub: number | null) => {
     setCurrentFilters((prevFilters) => {
+      
       if (hub !== prevFilters.HUB) {
+
         return {
-          partnerId: null,
-          technology: null,
+          partnerId: partnerId,
+          technology: technology,
           HUB: hub,
         };
       }
   
-      if (partnerId !== prevFilters.partnerId) {
+      if (partnerId !==prevFilters.partnerId) {
         return {
           ...prevFilters,
-          partnerId: partnerId !== null ? partnerId : null,
+          partnerId: partnerId ,
           technology: null,
         };
       }
   
       return {
+        
         ...prevFilters,
         partnerId: partnerId !== null ? partnerId : prevFilters.partnerId,
         technology: technology !== null ? technology : prevFilters.technology,
         HUB: hub !== null ? hub : prevFilters.HUB,
+        
       };
     });
   

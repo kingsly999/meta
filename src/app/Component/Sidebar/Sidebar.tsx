@@ -108,6 +108,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     if (type === "search") {
       onSearch(newFilters.search);
     } else {
+      
       onFilter(newFilters.partner, newFilters.technology, newFilters.HUB);
     }
   };
@@ -116,13 +117,14 @@ const Sidebar: React.FC<SidebarProps> = ({
   const handleReset = () => {
     setFilters({ partner: null, technology: null, search: "",HUB:null });
     onSearch("");
-    onFilter(null, null,null);
+    onFilter(null,null,null);
     setFilteredCourses(courses);
     setDisplayedCourses(courses.slice(0, coursesPerPage));
     setCurrentPage(1);
     setCurrentFilters({
       partnerId: null,
       technology: null,
+      hub:null
     });
   };
 
