@@ -55,7 +55,7 @@ export default function Contactservices({
                     action : 'Book-Trial',
                 }
  
-                const result = await axiosPublic.post('/lms/book-trail', payload);
+                const result = await axiosPublic.post('/lms/add-contact-service', payload);
 
                 // const res = await axiosLead.post('/gktsage/gkcs/leadCapture/store', payloadData);
  
