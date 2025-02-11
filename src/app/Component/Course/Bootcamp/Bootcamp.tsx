@@ -88,7 +88,7 @@ const CourseAccordion = ({course}:{course:any}) => {
  
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
+      <div className="h-auto bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
         <div className="text-white text-xl">Loading course content...</div>
       </div>
     );
@@ -96,7 +96,7 @@ const CourseAccordion = ({course}:{course:any}) => {
  
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
+      <div className="h-auto bg-gradient-to-b from-purple-900 to-black p-6 flex items-center justify-center">
         <div className="p-4 text-red-500 bg-red-100 rounded-md">
           Error loading course content: {error}
         </div>
@@ -105,7 +105,7 @@ const CourseAccordion = ({course}:{course:any}) => {
   }
  
   return (
-    <div className="min-h-screen bg-primary_color p-6">
+    <div className="h-auto bg-primary_color p-6">
       <div className="max-w-4xl mx-auto z-50">slug
         <h2 className="text-3xl font-bold text-white text-center mb-8 z-50">
           Things You Will Learn In This Bootcamp!

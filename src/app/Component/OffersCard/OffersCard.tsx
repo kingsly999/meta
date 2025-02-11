@@ -39,10 +39,10 @@ const Academicshub = Allcourses
 
   return (
     <div className="overflow-x-hidden">
-       <h1 className="text-2xl text-green-400 m-2">
+       <h1 className="text-2xl text-green-400 mx-2 mt-5 ">
        Academics Hub
         </h1>
-      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2">
+      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2  md:flex-row md:justify-start flex-col lg:flex-row items-center justify-center  lg:justify-start">
         {Academicshub.map((course, index) => (
           <div
             key={course.courseId}
@@ -110,10 +110,10 @@ const Academicshub = Allcourses
 </button>
         </div>
       </div>
-        <h1 className="text-2xl text-green-400 m-2">
+        <h1 className="text-2xl text-green-400  mx-2 mt-5">
             Education Hub
         </h1>
-      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2">
+      <div className="flex flex-wrap gap-6 h-auto flex-col  md:flex-row md:justify-start lg:flex-row items-center pt-2 m-2 justify-center  lg:justify-start">
         {Educationhub.map((course, index) => (
           <div
             key={course.courseId}
@@ -181,10 +181,10 @@ const Academicshub = Allcourses
 </button>
         </div>
       </div>
-      <h1 className="text-2xl text-green-400 m-2">
+      <h1 className="text-2xl text-green-400  mx-2 mt-5">
             Corporate Hub
         </h1>
-      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2">
+      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2 flex-col  md:flex-row md:justify-start lg:flex-row items-center justify-center lg:justify-start">
         {Corporatehub.map((course, index) => (
           <div
             key={course.courseId}
@@ -217,7 +217,7 @@ const Academicshub = Allcourses
           </div>
         ))}
 
-        <div className="flex justify-center col-span-4 items-center">
+        <div className=" relative flex justify-center  items-center">
         
           <button
   className="bg-white text-center w-40 rounded-2xl h-10 relative text-black text-xl font-semibold group"
@@ -252,14 +252,14 @@ const Academicshub = Allcourses
 </button>
         </div>
       </div>
-      <h1 className="text-2xl text-green-400 m-2">
+      <h1 className="text-2xl text-green-400  mx-2 mt-5">
             OEM Hub
         </h1>
-      <div className="flex flex-wrap gap-6 h-auto pt-2 m-2">
+      <div className="flex flex-wrap flex-col md:flex-row md:justify-start lg:flex-row items-center gap-6 h-auto pt-2 m-2 justify-center  lg:justify-start">
         {OEMhub.map((course, index) => (
           <div
             key={course.courseId}
-            className="relative border-[0.3px] w-56 h-36 rounded-lg bg-[rgba(105,13,197,0.23)] flex flex-col overflow-hidden cursor-pointer transition-transform duration-500 hover:scale-105"
+            className="relative  border-[0.3px] w-56 h-36 rounded-lg bg-[rgba(105,13,197,0.23)] flex flex-col overflow-hidden cursor-pointer transition-transform duration-500 hover:scale-105"
             onMouseEnter={() => setIsHovered(index)}
             onMouseLeave={() => setIsHovered(null)}
             onClick={() => router.push(`/Courses/${course.slug}`)}
@@ -283,7 +283,7 @@ const Academicshub = Allcourses
                   </span>
                 )}
               </div>
-              <h3 className="text-sm leading-tight">{course.title}</h3>
+              <h3 className="text-sm leading-tight line-clamp-3">{course.title}</h3>
             </div>
           </div>
         ))}

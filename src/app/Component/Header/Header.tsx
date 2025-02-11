@@ -93,7 +93,7 @@ type HeaderProps = {
                         className="text-2xl hover:text-gray-300"
                         onClick={() => {
                             setMenuOpen(false);
-                            router.push('/Courses');
+                            router.push('/Offers');
                         }}
                     >
                         What We Offer

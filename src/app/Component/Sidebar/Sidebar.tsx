@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { MdDelete } from "react-icons/md";
 
 interface SidebarProps {
-  onFilter: (partnerId: number | null, technology: string | null) => void;
+  onFilter: (partnerId: number | null, technology: string | null, hub: number | null) => void;
   courses: CourseData[];
   onSearch: (query: string) => void;
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
@@ -41,7 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     partner: filter ? Number(filter) : null,
     technology: tech as string | null,
     search: "",
-    HUB: hub ? Number(filter) : null,
+    HUB: hub ? Number(hub) : null,
 
   });
 
@@ -89,32 +89,34 @@ const Sidebar: React.FC<SidebarProps> = ({
     value: string | number | null
   ) => {
     const newFilters = { ...filters };
-
-    if (type === "partner") {
+  
+    if (type === "HUB") {
+      newFilters.HUB = value as number | null;
+      newFilters.partner = null;
+      newFilters.technology = null;
+    } else if (type === "partner") {
       newFilters.partner = value as number | null;
       newFilters.technology = null;
     } else if (type === "technology") {
       newFilters.technology = value as string | null;
-    }  else if (type === "HUB") {
-      newFilters.HUB = value as number | null;
-    }
-     else {
+    } else {
       newFilters.search = value as string;
     }
-
+  
     setFilters(newFilters);
-
+  
     if (type === "search") {
       onSearch(newFilters.search);
     } else {
-      onFilter(newFilters.partner, newFilters.technology);
+      onFilter(newFilters.partner, newFilters.technology, newFilters.HUB);
     }
   };
-
+  
+  
   const handleReset = () => {
     setFilters({ partner: null, technology: null, search: "",HUB:null });
     onSearch("");
-    onFilter(null, null);
+    onFilter(null, null,null);
     setFilteredCourses(courses);
     setDisplayedCourses(courses.slice(0, coursesPerPage));
     setCurrentPage(1);
@@ -125,8 +127,8 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <div className="p-6 bg-gray-850 rounded-2xl shadow-lg border border-gray-750 sticky top-24 ">
-      <div className="flex justify-between items-center mb-2">
+    <div className="p-2 md:p-6 bg-gray-850 rounded-2xl shadow-lg border border-gray-750 sticky top-24 w-40 md:w-72">
+      <div className="flex justify-between items-center mb-2 flex-col md:flex-row">
         <h2 className="text-xl font-bold text-gray-200 ">Course Filters</h2>
         <button
           onClick={handleReset}
@@ -171,7 +173,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={hub.id}
                 onClick={() => handleFilterChange("HUB", hub.id)}
-                className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
+                className={`w-full text-left text-xs md:text-base px-2 py-2.5 rounded-xl transition-all ${
                   filters.HUB === hub.id
                     ? "bg-white text-lavender-200 font-medium border border-lavender-700"
                     : "text-gray-300 hover:text-white hover:font-bold"

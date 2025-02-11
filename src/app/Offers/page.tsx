@@ -39,10 +39,9 @@ console.log(displayedCourses);
               </main>
             </div>
           ) : (
-            <div className="flex flex-col lg:flex-row gap-8 justify-center">
-           
-            
-
+            <div className="flex flex-col lg:flex-col justify-center   items-center">
+           <img src='/online-meeting.png' className="h-20"/>
+            <h1 className="text-gray-600 text-lg font-semibold m-5">Enroll the Course and Join the Webinars</h1>
           </div>
           )}
         </div>
