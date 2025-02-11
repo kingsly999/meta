@@ -163,7 +163,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
       <div className="h-96 overflow-y-auto p-2 custom-scrollbar">
       <div className="mb-6  p-1">
-          <h3 className="text-sm font-semibold text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
+          <h3 className="text-lg font-semibold text-center text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
             HUB
           </h3>
           <div className="space-y-2">
@@ -183,7 +183,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
         <div className="mb-6  p-1">
-          <h3 className="text-sm font-semibold text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
+          <h3 className="text-lg text-center font-semibold text-black bg-purple-400 rounded-sm p-2 uppercase tracking-wider mb-3">
             Partner
           </h3>
           <div className="space-y-2">
@@ -204,7 +204,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <div className="mb-6">
-          <h3 className="text-sm font-semibold  bg-purple-400 rounded-sm p-2  uppercase tracking-wider mb-3">
+          <h3 className="text-lg font-semibold text-center  bg-purple-400 rounded-sm p-2  uppercase tracking-wider mb-3">
             Technology
           </h3>
           <div className="space-y-2 ">
