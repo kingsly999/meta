@@ -3,15 +3,146 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import axios from "axios";
 import SessionForm from "../Form/SessionForm";
-
+import CryptoJS from 'crypto-js';
+import { deleteCookie, hasCookie, setCookie, getCookie } from "cookies-next";
+import { axiosPublic } from "@/app/common/axiosPublic";
  
 const Course_details = ({course}:{course:any}) => {
   const [isClient, setIsClient] = useState(false);
+    const [startTime, setStartTime] = useState(0);
+    const [startTime_Date, setStartTime_Date] = useState<any>(null);
+    const ENCRYPTION_KEY = process.env.NEXT_PUBLIC_ENCRYPTION_KEY || 'ENCRYPTION-KEY-DATA-20';
+    const [timeSpent, setTimeSpent] = useState(0);
   console.log(course);
   
   useEffect(() => {
     setIsClient(true);
   }, []);
+  useEffect(() => {
+
+    // Set the start time when the component is mounted (first load)
+    setStartTime(Date.now());
+setStartTime_Date(new Date());
+    
+    
+console.log('ue',course[0]?.title);
+
+  }, [course]);
+  const decryptData = (encryptedData: any): any => {
+    try {
+      const decrypted = CryptoJS.AES.decrypt(encryptedData, ENCRYPTION_KEY);
+      return decrypted.toString(CryptoJS.enc.Utf8);
+    } catch (error) {
+      console.error("Decryption error:", error);
+      return "";
+    }
+  };
+  useEffect(() => {
+    console.log("course",course);
+
+    // Function to calculate time spent when the route changes
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+      if (startTime) {
+        const endTime = Date.now();
+        const timeSpentOnPage = (endTime - startTime) / 1000; // Time in seconds
+        setTimeSpent((prevTime) => prevTime + timeSpentOnPage); // Store the time spent
+        console.log(`Time spent on page: ${timeSpentOnPage} seconds in ${course[0]?.title}`,new Date().toLocaleTimeString('en-US'
+          , {  
+          hour
+          :
+          '2-digit'
+          ,  
+          minute
+          :
+          '2-digit'
+          ,  
+          second
+          :
+          '2-digit'
+          ,  
+          hour12
+          : true
+          // Toggle 12-hour or 24-hour format
+          }));
+          setStartTime(0);
+                    console.log(Date.now());
+          
+      }
+    }else if (document.visibilityState === 'visible') {
+      // Reset the start time when the user returns
+      setStartTime(Date.now());
+      setStartTime_Date(new Date());
+    }
+  }
+
+    // Listen to route changes to calculate the time spent when the user navigates away
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    // Cleanup the event listener on component unmount
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      // console.log(tabclose);
+      console.log(startTime);
+      
+            if (startTime) {
+        const endTime = Date.now();
+        const timeSpentOnPage = (endTime - startTime) / 1000; // Convert ms to seconds
+        setTimeSpent((prevTime) => prevTime + timeSpentOnPage); // Store the time spent when the page is unloaded
+        console.log(`Time spent on page: ${timeSpentOnPage} seconds in ${course[0]?.title},${course[0]?.Partner.partnerName},date:${startTime_Date.toLocaleDateString()},time:${startTime_Date.toLocaleTimeString()}`,startTime_Date,new Date(),new Date().toLocaleTimeString('en-US'
+          , {  
+          hour
+          :
+          '2-digit'
+          ,  
+          minute
+          :
+          '2-digit'
+          ,  
+          second
+          :
+          '2-digit'
+          ,  
+          hour12
+          : true
+          // Toggle 12-hour or 24-hour format
+          }));     
+        
+          const decrypteduserdetail =getCookie("uid")? decryptData(getCookie("uid")):"";
+          const decryptedreqform =getCookie("_req")? decryptData(getCookie("_req")):"";
+
+            // console.log(JSON.parse(decrypteduserdetail).phone);
+            // console.log(JSON.parse(decrypteduserdetail).email);
+          
+         
+          // console.log(JSON.parse(decryptedreqform));
+
+          console.log(getCookie("anonymous_id"));
+          if (Math.floor(timeSpentOnPage)>0) {
+
+          const result =  axiosPublic.post("/lms/add-cookies", {
+            userName:decrypteduserdetail!=""? JSON.parse(decrypteduserdetail).username:"",
+            email:decrypteduserdetail!=""? JSON.parse(decrypteduserdetail).email:"",
+            phoneNo:decrypteduserdetail!=""?  JSON.parse(decrypteduserdetail).phone:"",
+            visitorId:getCookie("anonymous_id"),
+            reqform_username:decryptedreqform!=""?JSON.parse(decryptedreqform).firstName:"",
+            reqform_email: decryptedreqform!=""?JSON.parse(decryptedreqform).email:"",
+            reqform_phoneno:decryptedreqform!=""?JSON.parse(decryptedreqform).phone:"",
+            visited_course: course[0]?.title,
+            visited_course_time:(Math.floor(timeSpentOnPage)>60?Math.floor(timeSpentOnPage / 60)+" min":Math.floor(timeSpentOnPage)+" sec"),
+            startTime:startTime_Date,
+            endTime:new Date(),
+            partner: course[0]?.Partner.partnerName,
+            page_type: "Course",
+            category: course[0]?.CourseCategory.categoryName,
+
+          });
+        }
+        }
+       
+          
+
+    };
+  }, [startTime]);
  
   if (!isClient) return null;
     return (

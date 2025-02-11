@@ -7,6 +7,7 @@ import animationData from "../../../public/animation/c1.json";
 import { axiosPublic } from "../common/axiosPublic";
 import Header from "../Component/Header/Header";
 import Footer from "../Component/Footer/Footer";
+import { toast } from "react-toastify";
 
 const ContactUs = () => {
   const [isLoading, setLoading] = useState(false);
@@ -27,22 +28,31 @@ const ContactUs = () => {
       email: Yup.string()
         .email("Invalid email address")
         .required("Please enter a valid email"),
-      message: Yup.string().required("Please enter message"),
+      message: Yup.string(),
     }),
     onSubmit: async (values, { resetForm }) => {
-      if (isLoading) {
-        return;
-      }
+
+      try{
       setLoading(true);
       let payload: any = {
         fullName: values.fullName,
-        emailId: values.email,
+        email: values.email, 
         message: values.message,
       };
-      const result = await axiosPublic.post("/lms/contact-service", payload);
+      const result = await axiosPublic.post("/lms/contact-us", payload);
+      
+                    toast.success(result.data.message)
 
       setLoading(false);
       resetForm();
+    } catch (error: any) {
+      setLoading(false);
+      console.log(error);
+      
+   
+      toast.error(error.response.data.error);
+
+  }
     },
   });
 

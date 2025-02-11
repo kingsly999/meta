@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { FaRedhat } from "react-icons/fa";
 import { SiGooglecloud } from "react-icons/si";
+import { toast } from "react-toastify";
+import axiosPublic from "../Constant/Api";
 
 interface partnerimg {
   img: string;
@@ -36,6 +38,8 @@ const useMediaQuery = (query: string): boolean => {
 
   return matches;
 };
+
+
 
 const cardsData = [
   {
@@ -102,6 +106,8 @@ const Card = ({
   const isMobile = useMediaQuery("(max-width: 768px)");
   const router=useRouter();
 
+
+
   return (
     <div
       className={`relative flex flex-col md:flex-row items-center justify-center bg-cover bg-center rounded-2xl p-2 transition-all duration-300 ease-in-out cursor-pointer overflow-hidden shadow-lg w-full ${
@@ -157,7 +163,7 @@ const Card = ({
             <button
               type="button"
               className="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-lg font-medium shadow hover:bg-emerald-500 hover:text-white transition-all"
-              onClick={() => router.push('/Courses')}
+              onClick={() => router.push(`/Courses?HUB=${index+1}`)}
               >
               Explore Now
             </button>
@@ -188,6 +194,27 @@ const Popular_courses = () => {
   const [activeCard, setActiveCard] = useState(0);
   const container = useRef<HTMLDivElement | null>(null);
   const isMobile = useMediaQuery("(max-width: 768px)");
+const [carddata,setcarddata]=useState([])
+  useEffect(()=>{
+
+    const fetchacademics=async()=>{
+          try{
+
+          const result = await axiosPublic.get("/lms/academics");
+          setcarddata(result.data.academics)
+                        toast.success(result.data.message)
+    
+
+        } catch (error: any) {
+          console.log(error);
+          
+       
+          toast.error(error.response.data.error);
+    
+      }
+    }
+    fetchacademics();
+  },[])
 
   const { scrollYProgress } = useScroll({
     target: container,
