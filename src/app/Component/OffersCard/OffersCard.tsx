@@ -210,7 +210,7 @@ console.log(courses);
                   </span>
                 )}
               </div>
-              <h3 className="text-sm leading-tight">{course.title}</h3>
+              <h3 className="text-sm leading-tight line-clamp-3">{course.title}</h3>
             </div>
           </div>
         ))}

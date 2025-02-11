@@ -24,7 +24,6 @@ export const useCourseManagement = (coursesPerPage: number) => {
 
   });
 
-
   useEffect(() => {
     const getCourses = async () => {
       const fetchedCourses = await fetchCourses();
@@ -40,23 +39,19 @@ export const useCourseManagement = (coursesPerPage: number) => {
         defaultFilteredCourses = fetchedCourses.filter(
           (course) => course.CourseCategory?.categoryName === technology
         );
-      }else if (hub) {
-        console.log("HUB");
-        
+      } else if (hub) {
         defaultFilteredCourses = fetchedCourses.filter(
           (course) => course.Academic?.academicsId === Number(hub)
         );
       }
   
       setFilteredCourses(defaultFilteredCourses);
-      console.log(defaultFilteredCourses);
-      
       setDisplayedCourses(defaultFilteredCourses.slice(0, coursesPerPage));
     };
   
     getCourses();
-  }, [coursesPerPage, filter ?? null, technology ?? null,hub ?? null]);
-
+  }, [coursesPerPage, filter, technology, hub]); // Ensure `hub` is included
+  
   useEffect(() => {
     const applyFilters = () => {
       let filtered = courses;
@@ -66,27 +61,24 @@ export const useCourseManagement = (coursesPerPage: number) => {
           (course) => course.Partner?.partnerId === currentFilters.partnerId
         );
       }
-
+  
       if (currentFilters.technology) {
         filtered = filtered.filter(
-          (course) =>
-            course.CourseCategory?.categoryName === currentFilters.technology
+          (course) => course.CourseCategory?.categoryName === currentFilters.technology
         );
       }
+  
       if (currentFilters.HUB) {
-        console.log("HUBS");
-        
         filtered = filtered.filter(
-          (course) =>
-            course.Academic?.academicsId === currentFilters.HUB
+          (course) => course.Academic?.academicsId === currentFilters.HUB
         );
       }
-        if (searchQuery.trim() !== "") {
+  
+      if (searchQuery.trim() !== "") {
         filtered = filtered.filter((course) =>
           course.title.toLowerCase().includes(searchQuery.toLowerCase())
         );
       }
-  console.log(filtered);
   
       setFilteredCourses(filtered);
       setDisplayedCourses(filtered.slice(0, coursesPerPage));
@@ -109,22 +101,35 @@ export const useCourseManagement = (coursesPerPage: number) => {
     setCurrentPage(nextPage);
   };
 
-  const handleFilter = (partnerId: number | null, technology: string | null) => {
+  const handleFilter = (partnerId: number | null, technology: string | null, hub: number | null) => {
     setCurrentFilters((prevFilters) => {
+      if (hub !== prevFilters.HUB) {
+        return {
+          partnerId: null,
+          technology: null,
+          HUB: hub,
+        };
+      }
+  
       if (partnerId !== prevFilters.partnerId) {
         return {
           ...prevFilters,
-          partnerId: partnerId !== null ? partnerId : prevFilters.partnerId,
+          partnerId: partnerId !== null ? partnerId : null,
           technology: null,
         };
       }
-        return {
+  
+      return {
         ...prevFilters,
         partnerId: partnerId !== null ? partnerId : prevFilters.partnerId,
         technology: technology !== null ? technology : prevFilters.technology,
+        HUB: hub !== null ? hub : prevFilters.HUB,
       };
     });
+  
+    setCurrentPage(1);
   };
+  
   
 
   const handleSearch = (query: string) => {
