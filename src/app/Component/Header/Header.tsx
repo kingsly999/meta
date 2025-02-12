@@ -1,4 +1,5 @@
 "use client";
+import { basepath } from '@/app/common/constants';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
@@ -19,7 +20,7 @@ type HeaderProps = {
                 <div className="flex justify-between items-center">
                     <div>
                         <img
-                            src="/MetaCognitivelogobg.png"
+                            src={`${basepath}/MetaCognitivelogobg.png`}
                             className="w-28 md:w-36 cursor-pointer"
                             onClick={() => router.push('/')}
                             alt="Logo"

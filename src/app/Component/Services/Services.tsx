@@ -2,6 +2,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Contactservices from "../Contactservices";
+import { basepath } from "@/app/common/constants";
 export default function Services() {
   const container = useRef<HTMLDivElement | null>(null);
   const [imagevalue, setimagevalue] = useState(1);
@@ -58,7 +59,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./ailearning.jpg"
+                    src={`${basepath}/ailearning.jpg`}
                     className="h-full w-full border object-cover"
                     style={{ clipPath: "circle(36% at 50% 50%)" }}
                   />
@@ -69,7 +70,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./ai-brain.png"
+                    src={`${basepath}/ai-brain.png`}
                     className="h-12 md:h-24"
                   />
                 </div>
@@ -88,7 +89,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./customize1.png"
+                    src={`${basepath}/customize1.png`}
                     className="h-full w-full border object-cover"
                     style={{ clipPath: "circle(40% at 50% 50%)" }}
                   />
@@ -99,7 +100,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./creativity.png"
+                    src={`${basepath}/creativity.png`}
                     className="h-12 md:h-24"
                   />
                 </div>
@@ -118,7 +119,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./1to1.jpg"
+                    src={`${basepath}/1to1.jpg`}
                     className="h-full w-full border object-cover"
                     style={{ clipPath: "circle(40% at 50% 50%)" }}
                   />
@@ -129,7 +130,7 @@ export default function Services() {
                     initial={{ scale: 0.5 }}
                     whileInView={{ scale: 1 }}
                     transition={{ type: "spring" }}
-                    src="./learning.png"
+                    src={`${basepath}/learning.png`}
                     className="h-12 md:h-24"
                   />
                 </div>

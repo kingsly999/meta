@@ -39,7 +39,7 @@ const Footer: React.FC<FooterProps> = (props) => {
                 src={`${basepath}/footer_email.svg`}
               />
               <a
-                href="mailto:"
+                href="mailto:Hello@metacognitive.co.in"
                 className="text-sm"
               >
                 Hello@metacognitive.co.in

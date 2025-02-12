@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import { basepath } from "@/app/common/constants";
 
 const Nasscom = () => {
   return (
@@ -39,7 +40,7 @@ const Nasscom = () => {
             className="bg-light_blue rounded-xl flex justify-center items-center p-4 shadow-md"
           >
             <img
-              src="/Techimages/nas.png"
+              src={`${basepath}/Techimages/nas.png`}
               alt="Nasscom"
               className="h-40 sm:h-48 md:h-52 lg:h-64 object-contain"
             />

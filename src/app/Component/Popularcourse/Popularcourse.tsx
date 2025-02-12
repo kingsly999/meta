@@ -6,6 +6,7 @@ import { FaRedhat } from "react-icons/fa";
 import { SiGooglecloud } from "react-icons/si";
 import { toast } from "react-toastify";
 import axiosPublic from "../Constant/Api";
+import { basepath } from "@/app/common/constants";
 
 interface partnerimg {
   img: string;
@@ -43,9 +44,9 @@ const useMediaQuery = (query: string): boolean => {
 
 const cardsData = [
   {
-    image: "/images/DT.png",
-    video: "/video/bg3.mp4",
-    icon: "/course_icon/college.png",
+    image: `${basepath}/images/DT.png`,
+    video: `${basepath}/video/bg3.mp4`,
+    icon: `${basepath}/course_icon/college.png`,
     title: "Academic Hub",
     highlight: "Academic Hub",
     listofpartner:[],
@@ -53,9 +54,9 @@ const cardsData = [
       "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
   },
   {
-    image: "/images/bgcourse2.jpg",
-    video: "/video/bg3.mp4",
-    icon: "/course_icon/school.png",
+    image: `${basepath}/images/bgcourse2.jpg`,
+    video: `${basepath}/video/bg3.mp4`,
+    icon: `${basepath}/course_icon/school.png`,
     title: "Education/Student Hub",
     highlight: "Education/Student Hub",
     listofpartner:[],
@@ -63,9 +64,9 @@ const cardsData = [
       "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
   },
   {
-    image: "/images/inf.png",
-    video: "/video/bg3.mp4",
-    icon: "/course_icon/work.png",
+    image: `${basepath}/images/inf.png`,
+    video: `${basepath}/video/bg3.mp4`,
+    icon: `${basepath}/course_icon/work.png`,
     title: "Corporate Hub",
     highlight: "Corporate Hub",
     listofpartner:[],
@@ -73,16 +74,16 @@ const cardsData = [
       "Cloud computing is one of the most transformative technologies of our time. It is revolutionizing the way businesses operate and is creating new opportunities for professionals in every field. If you are interested in a career in cloud computing, the best way to get started is by enrolling in a cloud computing program.",
   },
   {
-    image: "/images/cs.png",
-    video: "/video/bg3.mp4",
-    icon: "/course_icon/certificate.png",
+    image: `${basepath}/images/cs.png`,
+    video: `${basepath}/video/bg3.mp4`,
+    icon: `${basepath}/course_icon/certificate.png`,
     title: "OEM Hub",
     highlight: "OEM Hub",
     listofpartner:[
-      { img: "/redhat.png",id:2 },
-      { img: "/google_cloud.png",id:3 },
-      { img: "/ibm.png",id:5 },
-      { img: "/microsoft.png",id:4 },
+      { img: `${basepath}/redhat.png`,id:2 },
+      { img: `${basepath}/google_cloud.png`,id:3 },
+      { img: `${basepath}/ibm.png`,id:5 },
+      { img: `${basepath}/microsoft.png`,id:4 },
 
     ],
     content:
@@ -171,9 +172,9 @@ const Card = ({
 
             listofpartner.map((img,index)=>(
               < div key={index} onClick={() =>router.push(`/Courses?filter=${img.id}`)} >
-              {img.img=="/redhat.png"?
+              {img.img==`${basepath}/redhat.png`?
               <FaRedhat style={{fill:"red",fontSize:"40px"}} className="hover:scale-125"/>:
-              img.img=="/microsoft.png"?
+              img.img==`${basepath}/microsoft.png`?
               <img src={img.img} className="h-8 hover:scale-125"/>:
               <img src={img.img} className="h-14 hover:scale-125"/>}
 

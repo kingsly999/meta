@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+"use client"
+import React, { useState, useMemo,useEffect } from "react";
 import { CourseData } from "@/app/utils/api";
 import { useSearchParams } from "next/navigation";
 import { MdDelete } from "react-icons/md";
@@ -33,17 +34,28 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const searchParams = useSearchParams();
 
-  const tech = searchParams.get("technology");
-  const filter = searchParams.get("filter");
-  const hub = searchParams.get("HUB");
-
+  // const tech = searchParams.get("technology");
+  // const filter = searchParams.get("filter");
+  // const hub = searchParams.get("HUB");
   const [filters, setFilters] = useState<Filters>({
-    partner: filter ? Number(filter) : null,
-    technology: tech as string | null,
+    partner: null,
+    technology: null,
     search: "",
-    HUB: hub ? Number(hub) : null,
-
+    HUB: null,
   });
+
+  useEffect(() => {
+    const tech = searchParams.get("technology");
+    const partner = searchParams.get("filter");
+    const hub = searchParams.get("HUB");
+
+    setFilters({
+      partner: partner ? Number(partner) : null,
+      technology: tech || null,
+      search: "",
+      HUB: hub ? Number(hub) : null,
+    });
+  }, [searchParams]);
 
   const { partners, technologies,HUB } = useMemo(() => {
     const partnerMap: Record<number, string> = {};

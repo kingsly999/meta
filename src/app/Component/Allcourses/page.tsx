@@ -1,5 +1,6 @@
 'use client'
-import { useState, useEffect } from "react";
+export const dynamic = "force-dynamic";
+import { useState, useEffect, Suspense } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import CourseCard from "../CourseCard/CourseCard";
 import CourseNav from "../CourseNav/CourseNav";
@@ -33,6 +34,7 @@ export default function Home() {
   if (!isClient) {
     return (
       <div className="bg-black min-h-screen">
+        
         <Header background="black" />
         <div className="container mx-auto px-4 py-8">
           <div className="animate-pulse">
@@ -58,6 +60,7 @@ export default function Home() {
 
   return (
     <div className="bg-black">
+      
       <main>
         <Header background="black" />
 
@@ -67,6 +70,7 @@ export default function Home() {
           {activeTab === "courses" ? (
             <div className="flex flex-row lg:flex-row gap-8 ">
               <aside className="lg:w-1/4 ">
+
                 <Sidebar
                   onFilter={handleFilter}
                   courses={courses}
@@ -88,6 +92,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="flex flex-col lg:flex-row gap-8 justify-center">
+
               <Certifications />
             </div>
           )}

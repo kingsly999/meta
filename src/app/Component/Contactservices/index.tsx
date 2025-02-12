@@ -4,6 +4,7 @@ import * as Yup from 'yup';
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { axiosPublic } from '@/app/common/axiosPublic';
+import { basepath } from '@/app/common/constants';
 
 export default function Contactservices({
     isFromOffer=false,   data, closeModel,
@@ -87,7 +88,7 @@ export default function Contactservices({
             }}
             alt='cancel icon'
             className="cursor-pointer absolute text-blue-500 bg-black rounded-full h-6 w-6 top-4 right-4"
-            src={`/cancel.png`} />
+            src={`${basepath}/cancel.png`} />
  
         <form   id='my-form' autoComplete="off" onSubmit={formik.handleSubmit}>
             <p className='text-3xl font-semibold'>Contact Services </p>

@@ -1,16 +1,17 @@
+import { basepath } from "@/app/common/constants";
 import React from "react";
 import Marquee from "react-fast-marquee";
  
 const Partner: React.FC = () => {
   const logos = [
-    "/logo/11.png",
-    "/logo/12.png",
-    "/logo/13.png",
-    "/logo/12.png",
-    "/logo/13.png",
-    "/logo/12.png",
-    "/logo/13.png",
-    "/logo/14.png",
+    `${basepath}/logo/11.png`,
+    `${basepath}/logo/12.png`,
+    `${basepath}/logo/13.png`,
+    `${basepath}/logo/12.png`,
+    `${basepath}/logo/13.png`,
+    `${basepath}/logo/12.png`,
+    `${basepath}/logo/13.png`,
+    `${basepath}/logo/14.png`,
   ];
  
   return (

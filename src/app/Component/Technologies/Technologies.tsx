@@ -9,6 +9,7 @@ import {
 import WhyUs from "../Why-us/Why-us";
 import { title } from "process";
 import { useRouter } from 'next/navigation';
+import { basepath } from "@/app/common/constants";
 
 
 const Technologies = () => {
@@ -69,20 +70,20 @@ const Technologies = () => {
   }, []);
 
   const logos = [
-    "/Techimages/ai.png",
-    "/Techimages/azure.png",
-    "/Techimages/azureinfrastructure.png",
-    "/Techimages/cloud-computing.png",
-    "/Techimages/infrastructure.png",
-    "/Techimages/management.png",
-    "/Techimages/security.png",
-    "/Techimages/server.png",
+    `${basepath}/Techimages/ai.png`,
+    `${basepath}/Techimages/azure.png`,
+    `${basepath}/Techimages/azureinfrastructure.png`,
+    `${basepath}/Techimages/cloud-computing.png`,
+    `${basepath}/Techimages/infrastructure.png`,
+    `${basepath}/Techimages/management.png`,
+    `${basepath}/Techimages/security.png`,
+    `${basepath}/Techimages/server.png`,
   ];
 
   const data = [
     {
       title: "Cloud",
-      avatarSrc: "/user/ps1.jpeg",
+      avatarSrc: `${basepath}/user/ps1.jpeg`,
       description:
         "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
       highlight: "bootcamp",
@@ -248,7 +249,7 @@ const Technologies = () => {
                 <div className="relative mt-40 md:mt-60 flex  flex-col justify-center items-center gap-8 md:gap-32 lg:gap-72">
                   <div className="flex flex-col items-center gap-2 md:gap-4">
                     <img
-                      src="/arrow/Down.png"
+                      src={`${basepath}/arrow/Down.png`}
                       alt="left arrow"
                       className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
                     />
@@ -320,14 +321,14 @@ const Technologies = () => {
                   }
                 />
                 <img
-                  src="/arrow/Arrow_Left.png"
+                  src={`${basepath}/arrow/Arrow_Left.png`}
                   alt="left arrow"
                   className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
                 />
               </div>
               <div className="flex items-center gap-2 md:gap-4">
                 <img
-                  src="/arrow/Arrow_Right.png"
+                  src={`${basepath}/arrow/Arrow_Right.png`}
                   alt="right arrow"
                   className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
                 />
@@ -347,14 +348,14 @@ const Technologies = () => {
                   }
                 />
                 <img
-                  src="/arrow/Arrow_D_Left.png"
-                  alt="down left arrow"
+                  src={`${basepath}/arrow/Arrow_D_Left.png`}
+                  alt={`${basepath}down left arrow`}
                   className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
                 />
               </div>
               <div className="flex items-center gap-2 md:gap-4">
                 <img
-                  src="/arrow/Arrow_D_Right.png"
+                  src={`${basepath}/arrow/Arrow_D_Right.png`}
                   alt="down right arrow"
                   className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain"
                 />

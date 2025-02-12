@@ -1,4 +1,5 @@
 "use client"
+import { basepath } from "@/app/common/constants";
 import React, { useState, useEffect } from "react";
  
 interface TestimonialProps {
@@ -16,7 +17,7 @@ const TestimonialSection: React.FC = () => {
       RightSrc: "/images/blue-round.png",
       bottomSrc: "/images/gradient-round.png",
       avatarSrc:
-        "/user/ps1.jpg",
+        `${basepath}/user/ps1.jpg`,
       testimonialText:
         "If anyone is looking to create a book cover, this is the place you need to visit. My editor recommended design and I am glad she did. My only regret is that I didn't hear about them for my first 3 books. They did a great job!!",
       authorName: "Sagar",
@@ -26,7 +27,7 @@ const TestimonialSection: React.FC = () => {
       RightSrc: "/images/blue-round.png",
       bottomSrc: "/images/gradient-round.png",
       avatarSrc:
-      "/user/ps2.jpg",
+      `${basepath}/user/ps2.jpg`,
       testimonialText:
         "I had an amazing experience working with this team. The designs were outstanding, and the turnaround time was incredibly fast. Highly recommend!",
       authorName: "Samantha",
@@ -36,7 +37,7 @@ const TestimonialSection: React.FC = () => {
       RightSrc: "/images/blue-round.png",
       bottomSrc: "/images/gradient-round.png",
       avatarSrc:
-      "/user/ps3.jpg",
+      `${basepath}/user/ps3.jpg`,
       testimonialText:
         "Professional, talented, and creative—this team exceeded all my expectations! I love my new book cover!",
       authorName: "Disha",
@@ -46,7 +47,7 @@ const TestimonialSection: React.FC = () => {
       RightSrc: "/images/blue-round.png",
       bottomSrc: "/images/gradient-round.png",
       avatarSrc:
-      "/user/ps4.jpg",
+      `${basepath}/user/ps4.jpg`,
       testimonialText:
         "Simply the best! The attention to detail and quality of work are unmatched. I can't recommend them enough!",
       authorName: "Karthik",

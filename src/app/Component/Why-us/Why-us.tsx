@@ -6,28 +6,29 @@ import {
     useTransform
 } from "framer-motion";
 import CountUp from "react-countup";
+import { basepath } from "@/app/common/constants";
 
 const Why_us = () => {
     const container = useRef<HTMLDivElement | null>(null);
 
     const items = [
         {
-            image: "/mentor.png",
+            image: `${basepath}/mentor.png`,
             title: 20,
             desc: "Mentors",
         },
         {
-            image: "/year.png",
+            image: `${basepath}/year.png`,
             title: 25,
             desc: "Years",
         },
         {
-            image: "/book.png",
+            image: `${basepath}/book.png`,
             title: 50000,
             desc: "Courses",
         },
         {
-            image: "/students.png",
+            image: `${basepath}/students.png`,
             title: 15000,
             desc: "Students",
         },

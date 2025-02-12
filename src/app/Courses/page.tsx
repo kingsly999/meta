@@ -1,4 +1,5 @@
 import BootcampTopics from "@/app/Component/Course/Bootcamp/Bootcamp";
+export const dynamic = "force-dynamic";
 import Course_details from "@/app/Component/Course/Course_details/Course_details";
 import Eligibility from "@/app/Component/Course/Eligibility/Eligibility";
 import FAQSection from "@/app/Component/Course/FAQ/Faq";
@@ -9,7 +10,7 @@ import CardSection from "@/app/Component/Course/Program/Program";
 import Tools from "@/app/Component/Course/Tools/Tools";
 import Footer from "@/app/Component/Footer/Footer";
 import Header from "@/app/Component/Header/Header";
-import React from "react";
+import React, { Suspense } from "react";
 import Home from "../Component/Allcourses/page";
 const ALLCourses = () => {
   return (

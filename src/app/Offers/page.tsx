@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+export const dynamic = "force-dynamic";
 
 import { useCourseManagement } from "@/app/hooks/useCourseManagement";
 import Header from "../Component/Header/Header";
@@ -34,6 +35,7 @@ console.log(displayedCourses);
           {activeTab === 'Courses' ? (
             <div className="flex flex-col lg:flex-row gap-8">
               <main>
+                
                 <OffersCard 
                   courses={displayedCourses} 
                 />

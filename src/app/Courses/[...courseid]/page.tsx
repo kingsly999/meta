@@ -23,10 +23,7 @@ import { deleteCookie, hasCookie, setCookie, getCookie } from "cookies-next";
 const Courses = () => {
   const [Course, setCourse] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [startTime, setStartTime] = useState(0);
-  const [startTime_Date, setStartTime_Date] = useState<any>(null);
-  const ENCRYPTION_KEY = process.env.NEXT_PUBLIC_ENCRYPTION_KEY || 'ENCRYPTION-KEY-DATA-20';
-  const [timeSpent, setTimeSpent] = useState(0);
+
   const pathname = usePathname(); // Get the current pathname
   const slug = pathname.split("/").pop();
   useEffect(() => {

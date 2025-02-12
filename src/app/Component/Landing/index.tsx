@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 import dynamic from "next/dynamic";
 import Popular_courses from "../Popularcourse/Popularcourse";
 import Why_us from "../Why-us/Why-us";
+import { basepath } from "@/app/common/constants";
 
 export default function Landing() {
   const container = useRef<HTMLDivElement | null>(null);
@@ -120,7 +121,7 @@ export default function Landing() {
         <div className="flex items-center flex-col justify-center px-4 md:px-10 w-full h-full">
           <video
             className="absolute top-0 left-0 w-full bg-black opacity-30 h-full object-cover -z-10"
-            src={"/video/aibg.mp4"}
+            src={`${basepath}/video/aibg.mp4`}
             autoPlay
             loop
             muted

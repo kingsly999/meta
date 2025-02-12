@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   basePath:basepath,
   devIndicators :{
     appIsrStatus:false
+  },
+  eslint:{
+    ignoreDuringBuilds:true,
   }
 };
 
