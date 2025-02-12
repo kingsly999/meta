@@ -6,6 +6,7 @@ import Header from "../Component/Header/Header";
 import Footer from "../Component/Footer/Footer";
 import OffersNav from "../Component/OffersNav/OffersNav";
 import OffersCard from "../Component/OffersCard/OffersCard";
+import { basepath } from "../common/constants";
 
 export default function Offers() {
   const {
@@ -40,7 +41,7 @@ console.log(displayedCourses);
             </div>
           ) : (
             <div className="flex flex-col lg:flex-col justify-center   items-center">
-           <img src='/online-meeting.png' className="h-20"/>
+           <img src={`${basepath}/online-meeting.png`} className="h-20"/>
             <h1 className="text-gray-600 text-lg font-semibold m-5">Enroll the Course and Join the Webinars</h1>
           </div>
           )}

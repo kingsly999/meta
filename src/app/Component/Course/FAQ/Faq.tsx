@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { FaArrowCircleRight } from "react-icons/fa";
 import { axiosPublic } from "@/app/common/axiosPublic";
-import { slugData } from "@/app/common/constants";
+import { basepath, slugData } from "@/app/common/constants";
  
 interface FAQItem {
   question: string;
@@ -57,7 +57,7 @@ const FAQSection = ({course}:{course:any}) => {
           </p>
         </div>
         <Image
-          src="/icon/faq3.jpg"
+          src={`${basepath}/icon/faq3.jpg`}
           alt="Person working on laptop"
           width={600}
           height={400}

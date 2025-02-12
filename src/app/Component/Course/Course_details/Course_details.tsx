@@ -6,6 +6,7 @@ import SessionForm from "../Form/SessionForm";
 import CryptoJS from 'crypto-js';
 import { deleteCookie, hasCookie, setCookie, getCookie } from "cookies-next";
 import { axiosPublic } from "@/app/common/axiosPublic";
+import { basepath } from "@/app/common/constants";
  
 const Course_details = ({course}:{course:any}) => {
   const [isClient, setIsClient] = useState(false);
@@ -147,7 +148,7 @@ console.log('ue',course[0]?.title);
   if (!isClient) return null;
     return (
       <div className="flex  items-center justify-center relative ">
-        <img src="/course_icon/bg1.jpg" alt="bg" className="absolute w-full h-[550px] object-fill opacity-90" />
+        <img src={`${basepath}/course_icon/bg1.jpg`} alt="bg" className="absolute w-full h-[550px] object-fill opacity-90" />
         <div className="bg-black bg-opacity-70 items-start justify-start rounded-lg w-[1000px] border-white border-[1px] border-opacity-15 z-10 md:grid grid-cols-2 sm:grid md:grid-cols-2 sm:grid-cols-1 mt-4">
           <div>
             <div className="text-left bg-transparent p-2">
@@ -166,9 +167,9 @@ console.log('ue',course[0]?.title);
             {course[0]?.partnerId==3?
             <div className="flex items-center space-x-3 px-6">
               <div className="bg-gray-400 flex space-x-3 px-6 items-center rounded-xl bg-opacity-30">
-                <Image src="/Hiring-company/cloud.jpg" alt="cloud certificate logo" width={45} height={45} className="rounded-full" />
+                <Image src={`${basepath}/Hiring-company/cloud.jpg`} alt="cloud certificate logo" width={45} height={45} className="rounded-full" />
                 <span className="text-xl font-semibold text-white">Certified by</span>
-                <Image src="/Hiring-company/google.svg" alt="Google logo" width={80} height={80} />
+                <Image src={`${basepath}/Hiring-company/google.svg`} alt="Google logo" width={80} height={80} />
               </div>
             </div>:null}
             <div className="mt-4 space-x-4 px-6 mb-5">

@@ -10,6 +10,7 @@ import Mission from "../Component/about-us/about-us/Mission";
 import FixedImage from "../Component/about-us/about-us/animation";
 import Header from "@/app/Component/Header/Header";
 import Footer from "@/app/Component/Footer/Footer";
+import { basepath } from "../common/constants";
  
 const Aboutpage: React.FC = () => {
   const [visibleCardIndex, setVisibleCardIndex] = useState(0); // Track the currently visible card
@@ -26,7 +27,7 @@ const Aboutpage: React.FC = () => {
       <Head>
        <title></title>
         <meta name="description" content="This is my project description" />
-        <link rel="icon" href="/logo/mc1.png" />
+        <link rel="icon" href={`${basepath}/logo/mc1.png`} />
       </Head>
         <Header background="black"/>
 

@@ -1,4 +1,5 @@
 "use client";
+import { basepath } from "@/app/common/constants";
 import { useEffect, useState } from "react";
 
 const FixedImage: React.FC = () => {
@@ -49,7 +50,7 @@ const FixedImage: React.FC = () => {
   return (
     <div className="fixed w-full h-screen flex justify-center items-center bg-black overflow-hidden">
       <img
-        src="/logo/mc1.png"
+        src={`${basepath}/logo/mc1.png`}
         alt="Fixed Image"
         className={`absolute transition-transform ease-in-out duration-500 -mt-20 -ml-5 ${
           !isDesktop && "hidden"
@@ -93,7 +94,7 @@ const FixedImage: React.FC = () => {
           <div className="relative space-y-4 px-6">
             <div className="absolute inset-0 flex justify-center items-center opacity-40">
               <img
-                src="/logo/mc1.png"
+                src={`${basepath}/logo/mc1.png`}
                 alt="Background Logo"
                 className="h-52 w-52 object-contain"
               />

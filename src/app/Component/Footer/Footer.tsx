@@ -1,4 +1,5 @@
 "use client";
+import { basepath } from "@/app/common/constants";
 import Link from "next/link";
 import React from "react";
 import { useState } from "react";
@@ -27,7 +28,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="call icon"
                 className="h-4 w-4"
-                src={`.././footer_call.svg`}
+                src={`${basepath}/footer_call.svg`}
               />
               <p className="text-sm">+91 8310165136</p>
             </div>
@@ -35,7 +36,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="email icon"
                 className="h-4 w-4"
-                src={`.././footer_email.svg`}
+                src={`${basepath}/footer_email.svg`}
               />
               <a
                 href="mailto:"
@@ -58,7 +59,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="twitter icon"
                 className="h-6 w-6"
-                src={`.././Icon fa-brands-x-twitter.svg`}
+                src={`${basepath}/Icon fa-brands-x-twitter.svg`}
               />
             </Link>
             <Link
@@ -69,7 +70,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="instagram icon"
                 className="h-6 w-6"
-                src={`.././Icon akar-instagram-fill.svg`}
+                src={`${basepath}/Icon akar-instagram-fill.svg`}
               />
             </Link>
         
@@ -81,7 +82,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="linkedIn icon"
                 className="h-6 w-6"
-                src={`.././Icon ion-social-linkedin-outline.svg`}
+                src={`${basepath}/Icon ion-social-linkedin-outline.svg`}
               />
             </Link>
             <Link
@@ -92,7 +93,7 @@ const Footer: React.FC<FooterProps> = (props) => {
               <img
                 alt="facebook icon"
                 className="h-6 w-6"
-                src={`.././Icon-facebook.svg`}
+                src={`${basepath}/Icon-facebook.svg`}
               />
             </Link>
           </div>

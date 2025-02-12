@@ -1,3 +1,4 @@
+import { basepath } from "@/app/common/constants";
 import React from "react";
 import { Parallax } from "react-scroll-parallax";
 
@@ -41,7 +42,7 @@ const Mission: React.FC = () => {
             <Parallax translateY={[-20, 20]} className="h-full">
               <div className="w-full h-full bg-gradient-to-br rounded-lg">
                 <img
-                  src="/images/robot.jpeg"
+                  src={`${basepath}/images/robot.jpeg`}
                   alt="Mission"
                   className="w-full h-full object-cover opacity-90"
                 />
