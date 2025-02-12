@@ -105,7 +105,7 @@ const CourseAccordion = ({course}:{course:any}) => {
   }
  
   return (
-    <div className="h-auto bg-primary_color p-6">
+    <div className="min-h-screen bg-primary_color p-6">
       <div className="max-w-4xl mx-auto z-50">slug
         <h2 className="text-3xl font-bold text-white text-center mb-8 z-50">
           Things You Will Learn In This Bootcamp!

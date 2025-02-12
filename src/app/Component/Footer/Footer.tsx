@@ -29,7 +29,7 @@ const Footer: React.FC<FooterProps> = (props) => {
                 className="h-4 w-4"
                 src={`.././footer_call.svg`}
               />
-              <p className="text-sm">+91 7829696855</p>
+              <p className="text-sm">+91 8310165136</p>
             </div>
             <div className="flex items-center gap-2">
               <img
@@ -38,7 +38,7 @@ const Footer: React.FC<FooterProps> = (props) => {
                 src={`.././footer_email.svg`}
               />
               <a
-                href="mailto:support@gkcloud.ai"
+                href="mailto:"
                 className="text-sm"
               >
                 Hello@metacognitive.co.in
