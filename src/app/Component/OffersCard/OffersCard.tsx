@@ -12,7 +12,6 @@ const [Allcourses,setallcourses]=useState<CourseData[]>([]);
     const getCourses = async () => {
 
     const fetchedCourses = await fetchCourses();
-    console.log(fetchedCourses);
     const course=fetchedCourses;
     setallcourses(course)
 
@@ -23,7 +22,6 @@ const [Allcourses,setallcourses]=useState<CourseData[]>([]);
   
   const router = useRouter();
   const [isHovered, setIsHovered] = useState<number | null>(null);
-console.log(courses);
 const Academicshub = Allcourses
     .filter((course) => course.Academic?.academicsId === 1)
     .slice(0, 4);

@@ -39,9 +39,9 @@ export default function Home() {
       });
    
   return (
-<div className="h-full w-full " ref={container}>
+<div className="h-full w-full" ref={container}>
 
-  <Header background={backgroundColor} />
+  <Header  />
     <Landing/>
               <Popular_courses/> 
               <Nasscom/>

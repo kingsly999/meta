@@ -1,8 +1,9 @@
 "use client"
 import React, { useState, useMemo,useEffect } from "react";
 import { CourseData } from "@/app/utils/api";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { MdDelete } from "react-icons/md";
+import { useRouter } from "next/navigation";
 
 interface SidebarProps {
   onFilter: (partnerId: number | null, technology: string | null, hub: number | null) => void;
@@ -31,31 +32,24 @@ const Sidebar: React.FC<SidebarProps> = ({
   setFilteredCourses,
   setCurrentFilters,
   coursesPerPage,
+  
 }) => {
-  const searchParams = useSearchParams();
 
-  // const tech = searchParams.get("technology");
-  // const filter = searchParams.get("filter");
-  // const hub = searchParams.get("HUB");
+      const params = new URLSearchParams(window.location.search);
+
+        const tech= params.get("technology")
+       const filter= params.get("filter")
+       const hub= params.get("HUB")
+
   const [filters, setFilters] = useState<Filters>({
-    partner: null,
-    technology: null,
+    partner:filter ? Number(filter) : null,
+    technology: tech as string | null,
     search: "",
-    HUB: null,
+    HUB: hub ? Number(hub) : null,
+
   });
 
-  useEffect(() => {
-    const tech = searchParams.get("technology");
-    const partner = searchParams.get("filter");
-    const hub = searchParams.get("HUB");
-
-    setFilters({
-      partner: partner ? Number(partner) : null,
-      technology: tech || null,
-      search: "",
-      HUB: hub ? Number(hub) : null,
-    });
-  }, [searchParams]);
+  
 
   const { partners, technologies,HUB } = useMemo(() => {
     const partnerMap: Record<number, string> = {};
@@ -64,7 +58,12 @@ const Sidebar: React.FC<SidebarProps> = ({
 
     courses.forEach((course: CourseData) => {
       if (course.Partner) {
-        partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
+if (course.Partner.partnerId==1) {
+  
+}   else{
+  partnerMap[course.Partner.partnerId] = course.Partner.partnerName;
+
+}     
       }
       if (course.Academic) {
         hubnum[course.Academic.academicsId]=course.Academic.academicsName
@@ -100,6 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     type: keyof Filters,
     value: string | number | null
   ) => {
+    
     const newFilters = { ...filters };
   
     if (type === "HUB") {

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ToastContainer } from 'react-toastify';
 
 import favicon from './favicon.ico'
+import { basepath } from "./common/constants";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,7 +24,7 @@ const roboto_mono = Poppins({
 });
 export const metadata: Metadata = {
   icons: {
-    icon: '/favicon.ico', 
+    icon: `${basepath}/favicon.ico`, 
   },
   title: "Meta Cognitive",
   description: "LEARNING REDEFINED",

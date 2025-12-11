@@ -15,7 +15,9 @@ import Home from "../Component/Allcourses/page";
 const ALLCourses = () => {
   return (
     <div>
+          <Suspense fallback={<div>Loading...</div>}>
      <Home/>
+     </Suspense>
     </div>
   );
 };

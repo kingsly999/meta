@@ -64,7 +64,6 @@ const FixedImage: React.FC = () => {
       />
       <div className="relative z-10 flex flex-col items-center justify-center text-center text-white space-y-10 px-4">
         {isDesktop ? (
-          isMerged ? (
             <p className="text-sm md:text-xl duration-500 mt-6 max-w-3xl text-justify">
               At Metacognitive, we are dedicated to harnessing the power of AI
               to deliver transformative learning experiences for students and
@@ -72,24 +71,7 @@ const FixedImage: React.FC = () => {
               critical thinking, problem-solving, and self-regulation skills
               essential for success in today's dynamic world.
             </p>
-          ) : (
-            <div className="flex flex-col md:flex-row gap-6 md:gap-56">
-              <p
-                className={`text-sm md:text-xl mt-6 max-w-3xl text-justify transition-transform ease-in duration-300 ${positionR}`}
-              >
-                At Metacognitive, we are dedicated to harnessing the power of AI
-                to deliver transformative learning experiences for students and
-                professionals alike.
-              </p>
-              <p
-                className={`text-sm md:text-xl mt-6 max-w-3xl text-justify transition-transform ease-in duration-500 ${positionL}`}
-              >
-                Our curriculum empowers learners to develop critical thinking,
-                problem-solving, and self-regulation skills essential for
-                success in today's dynamic world.
-              </p>
-            </div>
-          )
+        
         ) : (
           <div className="relative space-y-4 px-6">
             <div className="absolute inset-0 flex justify-center items-center opacity-40">

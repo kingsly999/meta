@@ -117,24 +117,27 @@ export default {
     require("tailwindcss-border-gradients")(),
     addVariablesForColors,
     function customScrollbar({ addUtilities }: any) {
-      addUtilities({
+      addUtilities(
+        {
         '.custom-scrollbar': {
-          '&::-webkit-scrollbar': {
-            width: '8px',
-          },
-          '&::-webkit-scrollbar-track': {
-            background: 'transparent',
-          },
-          '&::-webkit-scrollbar-thumb': {
-            backgroundColor: '#555',
-            borderRadius: '10px',
-            // border: '3px solid #f1f1f1',
-          },
-          '&::-webkit-scrollbar-thumb:hover': {
-            backgroundColor: '#555',
-          },
-        },
-      });
+  '&::-webkit-scrollbar': {
+    width: '8px',
+  },
+  '&::-webkit-scrollbar-track': {
+    background: 'transparent',
+  },
+  '&::-webkit-scrollbar-thumb': {
+    backgroundColor: '#555',
+    borderRadius: '10px',
+  },
+  '&::-webkit-scrollbar-thumb:hover': {
+    backgroundColor: '#555',
+  },
+}
+
+        
+      }
+    );
     },
   ],
 } satisfies Config;

@@ -2,6 +2,7 @@
   "name": "meta_cognitive",
   "version": "0.1.0",
   "private": true,
+  "homepage": "/MCT",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -11,6 +12,8 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@headlessui/react": "^2.2.0",
+    "@heroicons/react": "^2.2.0",
     "@mui/icons-material": "^6.3.1",
     "@mui/lab": "^6.0.0-beta.22",
     "@mui/material": "^6.3.1",
@@ -28,6 +31,7 @@
     "framer-motion": "^11.16.4",
     "lottie-react": "^2.4.0",
     "lucide-react": "^0.469.0",
+    "moment": "^2.30.1",
     "motion": "^11.15.0",
     "next": "^15.1.2",
     "react": "^18.3.1",
@@ -35,7 +39,9 @@
     "react-dom": "^18.3.1",
     "react-fast-marquee": "^1.6.5",
     "react-icons": "^5.4.0",
+    "react-player": "^2.16.0",
     "react-scroll-parallax": "^3.4.5",
+    "react-share": "^5.2.2",
     "react-toastify": "^11.0.3",
     "simplex-noise": "^4.0.3",
     "styled-components": "^6.1.14",
@@ -43,6 +49,7 @@
     "tailwindcss-animate": "^1.0.7",
     "tailwindcss-border-gradients": "^2.0.3",
     "three": "^0.171.0",
+    "uuid": "^11.1.0",
     "yup": "^1.6.1"
   },
   "devDependencies": {

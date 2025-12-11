@@ -85,56 +85,56 @@ const Technologies = () => {
       title: "Cloud",
       avatarSrc: `${basepath}/user/ps1.jpeg`,
       description:
-        "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
+        "Cloud technology enables the delivery of computing services like storage, servers, databases, and software over the internet. It provides scalable, on-demand resources, reducing infrastructure costs and improving accessibility.",
       highlight: "bootcamp",
     },
     {
       title: "AI",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
+        "AI enables machines to learn, reason, and automate tasks, enhancing efficiency and decision-making.",
       highlight: "cloud",
     },
     {
       title: "Microsoft Azure",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "Cloud computing is one of the mostg program will teach you the skills and knowledge you need to be successful in this exciting field.",
+        "Microsoft Azure is a cloud computing platform offering services for computing, storage, AI, and more.",
       highlight: "cloud",
     },
     {
       title: "iScience",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
+        "iScience School, we are fortunate to be able to take a principled approach based on current research in education around the globe.",
       highlight: "desktop",
     },
     {
       title: "Cloud Computing",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
+        "Cloud computing enables on-demand access to computing resources, storage, and services over the internet. It offers scalability, flexibility, and cost efficiency for businesses and individuals.",
       highlight: "bootcamp",
     },
     {
       title: "Infrastructure",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
+        "Infrastructure technology provides scalable, secure, and high-performance computing, storage, and networking solutions for businesses to build and deploy applications efficiently.",
       highlight: "cloud",
     },
     {
       title: "Business Automation",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "Cloud computing is one of the mostg program will teach you the skills and knowledge you need to be successful in this exciting field.",
+        "Business Automation offers AI-powered solutions to streamline workflows, automate tasks, and enhance operational efficiency across enterprises.",
       highlight: "cloud",
     },
     {
       title: "Security",
       avatarSrc: "/user/ps1.jpeg",
       description:
-        "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
+        "Security provides advanced cybersecurity solutions, including threat detection, identity management, data protection, and AI-driven security analytics to help businesses safeguard their digital assets.",
       highlight: "desktop",
     },
   ];

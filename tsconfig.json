@@ -22,6 +22,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/Component/Landing/index.jsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/Component/Landing/index.jsx", "src/app/linearProgress/page.jsx", "src/app/circleProgress/page.jsx"],
   "exclude": ["node_modules"]
 }

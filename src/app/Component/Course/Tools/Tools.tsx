@@ -81,14 +81,14 @@ const Tools = ({course}:{course:any}) => {
           
       
       <div className="max-w-5xl mx-auto">
-        <h2
+       {tools.length>0? <h2
           id="tools-section-h2"
           className={`text-3xl font-bold text-center mb-6 transition-all duration-500 ease-in-out ${
-            isH2Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            isPVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
           Tools We Cover
-        </h2>
+        </h2>:null}
         <p
           id="tools-section-p"
           className={`text-justify text-gray-300 mb-12 transition-all duration-500 ease-in-out ${

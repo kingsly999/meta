@@ -32,7 +32,6 @@ const Courses = () => {
         const courses = await fetchCourseDetails(slug);
         setCourse(courses);
         setLoading(false);
-        console.log(courses[0]);
         
       };
       getData();
@@ -55,7 +54,7 @@ const Courses = () => {
   Course[0]?.CourseContent?.courseContent?.course?.courseDetails?.iScience || [];
   return (
     <div>
-      <Header background="black" />
+      <Header />
       {/* <video
         className="fixed top-0 left-0 w-full h-full object-cover opacity-90 blur-3xl"
         src="/video/course_bg1.mp4"
@@ -137,7 +136,7 @@ const Courses = () => {
      <>
         <CardSection course={Course}/>
         {Course.length > 0 ? (
-          Course[0].partnerId == 3 ? (
+          Course[0].academicsId== 1 ? (
             <Tools course={Course} />
           ) : null
         ) : null}

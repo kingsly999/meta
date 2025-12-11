@@ -12,7 +12,7 @@ const Mission: React.FC = () => {
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
           Vision
               </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-justify">
+              <p className="text-md leading-relaxed text-justify">
               To be a global leader in AI technology that drive sustainable development and improves the human experience.               </p>
              
             </div>
@@ -21,7 +21,7 @@ const Mission: React.FC = () => {
               <h2 className="text-2xl md:text-3xl font-bold text-blue-400">
              Mission
               </h2>
-              <p className="text-lg md:text-xl leading-relaxed text-justify">
+              <p className="text-md leading-relaxed text-justify">
               To create Innovative and Ethical AI solutions that can positively impact people lives and transform industries. </p>
               {/* <div className="space-y-4">
                 {[

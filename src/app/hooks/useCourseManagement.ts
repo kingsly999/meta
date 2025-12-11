@@ -2,19 +2,22 @@
 import { useState, useEffect } from "react";
 import { CourseData, fetchCourses } from "@/app/utils/api";
 import { useSearchParams } from "next/navigation";
-
-export const useCourseManagement = (coursesPerPage: number) => {
+import { useRouter } from "next/navigation";
+import { GetServerSideProps } from "next";
+export const useCourseManagement = (coursesPerPage: number,technology:string|null,filter:any,hub:any) => {
+  
   const [courses, setCourses] = useState<CourseData[]>([]);
   const [filteredCourses, setFilteredCourses] = useState<CourseData[]>([]);
   const [displayedCourses, setDisplayedCourses] = useState<CourseData[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
+  // const params = useSearchParams();
+  // const params = new URLSearchParams(window.location.search);
 
-  const searchParams = useSearchParams();
-
-  const technology = searchParams.get("technology");
-  const filter = searchParams.get("filter");
-  const hub = searchParams.get("HUB");
+//   const technology= params.get("technology")
+//  const filter= params.get("filter")
+//  const hub= params.get("HUB")
 
   const [currentFilters, setCurrentFilters] = useState({
     partnerId: filter ? Number(filter) : null,
@@ -23,6 +26,12 @@ export const useCourseManagement = (coursesPerPage: number) => {
   });
 
   useEffect(() => {
+  console.log(hub);
+  setCurrentFilters({
+    partnerId: filter ? Number(filter) : null,
+    technology: technology ,
+    HUB: hub ? Number(hub) : null,
+  })
     const getCourses = async () => {
       const fetchedCourses = await fetchCourses();
       setCourses(fetchedCourses);
@@ -38,10 +47,13 @@ export const useCourseManagement = (coursesPerPage: number) => {
           (course) => course.CourseCategory?.categoryName === technology
         );
       } else if (hub) {
+        console.log(hub,"hub");
+        
         defaultFilteredCourses = fetchedCourses.filter(
           (course) => course.Academic?.academicsId === Number(hub)
         );
       }
+console.log(defaultFilteredCourses);
 
       setFilteredCourses(defaultFilteredCourses);
       setDisplayedCourses(defaultFilteredCourses.slice(0, coursesPerPage));

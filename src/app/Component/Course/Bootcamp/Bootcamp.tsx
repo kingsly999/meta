@@ -108,8 +108,8 @@ const CourseAccordion = ({course}:{course:any}) => {
     <div className="h-auto bg-primary_color p-6">
       <div className="max-w-4xl mx-auto z-50">slug
         <h2 className="text-3xl font-bold text-white text-center mb-8 z-50">
-          Things You Will Learn In This Bootcamp!
-        </h2>
+        Modules covered in this course
+                </h2>
  
         <Card className="bg-black/40 backdrop-blur-sm border-purple-500/20">
           <Accordion type="single" collapsible className="w-full">
@@ -129,7 +129,7 @@ const CourseAccordion = ({course}:{course:any}) => {
                
                 <AccordionContent className="text-gray-200">
                   {section.description && (
-                    <p className="mb-4 text-gray-300 italic">
+                    <p className="mb-4 text-gray-300 text-start px-5 ">
                       {section.description}
                     </p>
                   )}

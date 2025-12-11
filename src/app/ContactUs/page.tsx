@@ -2,7 +2,8 @@
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useState } from "react";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 import animationData from "../../../public/animation/c1.json";
 import { axiosPublic } from "../common/axiosPublic";
 import Header from "../Component/Header/Header";
@@ -17,6 +18,7 @@ const ContactUs = () => {
     initialValues: {
       fullName: "",
       email: "",
+      phoneNo:'',
       message: "",
     },
     validationSchema: Yup.object({
@@ -28,6 +30,9 @@ const ContactUs = () => {
       email: Yup.string()
         .email("Invalid email address")
         .required("Please enter a valid email"),
+        phoneNo: Yup.string()
+        .matches(/^[6-9]\d{9}$/, "Invalid  mobile number")
+        .required("Mobile Number is required"),
       message: Yup.string(),
     }),
     onSubmit: async (values, { resetForm }) => {
@@ -37,6 +42,7 @@ const ContactUs = () => {
       let payload: any = {
         fullName: values.fullName,
         email: values.email, 
+        phoneNo:values.phoneNo,
         message: values.message,
       };
       const result = await axiosPublic.post("/lms/contact-us", payload);
@@ -58,7 +64,7 @@ const ContactUs = () => {
 
   return (
     <div className="min-h-screen bg-black flex flex-col">
-      <Header background="black" />
+      <Header  />
 
       <section className="w-full bg-black px-4 md:px-8 lg:px-32  h-auto">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
@@ -68,7 +74,7 @@ const ContactUs = () => {
             </h1>
             <p className="text-sm md:text-base text-white opacity-75">
               Have a question or need assistance? Reach out to us via email,
-              phone, or the contact form below. We're eager to assist you.
+              phone, or this contact form. We're eager to assist you.
             </p>
             <Lottie
               animationData={animationData}
@@ -119,6 +125,21 @@ const ContactUs = () => {
               </div>
               <div>
                 <label
+                  htmlFor="fullName"
+                  className="block text-white font-medium mb-1"
+                >
+                  Phone No:
+                </label>
+                <input
+                  {...formik.getFieldProps("phoneNo")}
+                  type="text"
+                  id="phoneNo"
+                  placeholder="Enter your phoneNo"
+                  className="w-full px-4 py-2 border border-purple-300 bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
+                />
+              </div>
+              <div>
+                <label
                   htmlFor="message"
                   className="block text-white font-medium mb-1"
                 >
@@ -133,6 +154,15 @@ const ContactUs = () => {
                   className="w-full px-4 py-2 border border-purple-300 bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 text-white"
                 />
               </div>
+              {formik.errors.fullName ? (
+        <div className="text-red-400 text-xs mt-1">{formik.errors.fullName}</div>
+      ) : formik.errors.email ? (
+        <div className="text-red-400 text-xs mt-1">{formik.errors.email}</div>
+      ) : formik.errors.phoneNo ? (
+        <div className="text-red-400 text-xs mt-1">{formik.errors.phoneNo}</div>
+      ) : formik.errors.message ? (
+        <div className="text-red-400 text-xs mt-1">{formik.errors.message}</div>
+      ): null}
               <button
                 form="my-form"
                 type="submit"

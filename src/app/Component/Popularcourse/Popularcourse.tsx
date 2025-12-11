@@ -51,7 +51,7 @@ const cardsData = [
     highlight: "Academic Hub",
     listofpartner:[],
     content:
-      "Elevate your tech and AI career with our cutting-edge Multi-platform Prompt Engineering Boot Camp program. Discover the limitless potential of prompt engineering and redefine your expertise in working with large language models.",
+      "The world is currently undergoing an extreme transformation due to rapid technological advancements and the emergence of new applications. Traditional education struggles to keep pace with these changes, resulting in a significant gap between theoretical knowledge and practical skills for graduates. Meta Cognitive technologies is here to bridge and address the learning skill gap that exists amongst academia and industry. We teach students, the practical tools rather than providing just theoretical knowledge in all areas especially Gen AI and other trending technologies. ",
   },
   {
     image: `${basepath}/images/bgcourse2.jpg`,
@@ -61,17 +61,17 @@ const cardsData = [
     highlight: "Education/Student Hub",
     listofpartner:[],
     content:
-      "The Google Associate Cloud Engineer (ACE) certification is a valuable credential that demonstrates your skills and knowledge in Google Cloud Platform (GCP). It is designed for individuals who have experience working with public clouds and on-premises solutions, and who are able to use the Google Cloud Console and the command-line interface to perform common platform-based tasks.",
+      "With our courses – AI for Middle school and iScience curriculum, we curate a principled approach based on current research in education around the globe. We design for outcomes that lead to personal development and high levels of engagement program, growth and real-world impact. We’re built to remain current. These are built on research and learning criteria that supports essential knowledge, future ready skills, and habits for success.",
   },
   {
-    image: `${basepath}/images/inf.png`,
+    image: `${basepath}/images/Inf.png`,
     video: `${basepath}/video/bg3.mp4`,
     icon: `${basepath}/course_icon/work.png`,
     title: "Corporate Hub",
     highlight: "Corporate Hub",
     listofpartner:[],
     content:
-      "Cloud computing is one of the most transformative technologies of our time. It is revolutionizing the way businesses operate and is creating new opportunities for professionals in every field. If you are interested in a career in cloud computing, the best way to get started is by enrolling in a cloud computing program.",
+      "The rapid pace of technological advancements, shifting market dynamics and changing customer preferences create a skill gap within the workforce that enterprises must bridge. AI is transforming the human-machine relationship. We enable and empower employees by cross-skilling, re-skilling and upskilling industry-ready professionals through technical and skill-based learning and certification programs ensuring they stay competitive and relevant. ",
   },
   {
     image: `${basepath}/images/cs.png`,
@@ -87,7 +87,7 @@ const cardsData = [
 
     ],
     content:
-      "Tableau Desktop is a powerful data visualization software that helps you create interactive dashboards and reports. It is a popular tool for business intelligence (BI) and data analytics professionals, and the demand for Tableau-skilled professionals is growing rapidly.",
+      "In today’s ever-evolving industry landscape, the demand for skilled and prepared talent is more pressing than ever. We are Authorized Training Partners of OEM alliances such as Google, Microsoft, IBM, RedHat, Tableau and many more. Working professionals taking up the relevant trainings and certifications eases them to get into client projects and adds value to their career. ",
   },
 ];
 
@@ -155,7 +155,7 @@ const Card = ({
                     </span>
               </h3>
             </div>
-            <p className="text-white text-sm sm:text-base p-2 text-justify">
+            <p className="text-white text-sm sm:text-base p-1 text-justify line-clamp-6">
               {content}
             </p>
             <div className="flex gap-10  items-center">
@@ -163,7 +163,7 @@ const Card = ({
            
             <button
               type="button"
-              className="flex items-center gap-2 px-4 py-2 bg-white rounded-full text-lg font-medium shadow hover:bg-emerald-500 hover:text-white transition-all"
+              className="flex items-center gap-2 px-4 py-2  bg-white rounded-full text-lg font-medium shadow hover:bg-emerald-500 hover:text-white transition-all"
               onClick={() => router.push(`/Courses?HUB=${index+1}`)}
               >
               Explore Now

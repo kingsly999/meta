@@ -110,7 +110,8 @@ export default function SessionForm({
     return (
         <form autoComplete="off" onSubmit={formik.handleSubmit} className="max-w-sm mx-auto m-4 relative overflow-hidden z-10 bg-[#171717] bg-opacity-100 p-8 rounded-lg shadow-md before:w-24 before:h-24 before:absolute before:bg-purple-600 before:bg-opacity-50 before:rounded-full before:-z-10 before:blur-2xl after:w-32 after:h-32 after:absolute after:bg-sky-400 after:bg-opacity-30 after:rounded-full after:-z-10 after:blur-xl after:top-24 after:-right-12">
    <h2 className="text-xl font-semibold text-center text-white mb-6">
-      Book Your One-One Session
+      {/* Book Your One-One Session */}
+      Enroll Now
        </h2>
             <div className="mt-8 flex flex-col gap-3">
                 <input

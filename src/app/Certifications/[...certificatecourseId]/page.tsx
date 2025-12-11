@@ -182,7 +182,7 @@ console.log('ue',certificateData?.title);
   }
   return (
     <>
-      <Header background="black" />
+      <Header />
       <main className="min-h-screen">
                 <div className="container w-full px-14 py-12 ">
                     <div className="flex flex-col lg:flex-row gap- mb-12 border-[0.3px] rounded-xl">

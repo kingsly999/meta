@@ -14,8 +14,8 @@ const Footer: React.FC<FooterProps> = (props) => {
 
   return (
     <>
-      <footer className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 p-4 md:p-4 bg-black text-white">
-        <section className="flex flex-col items-start md:items-start space-y-4">
+      <footer className="w-full grid grid-cols-1 justify-end items-center md:grid-cols-3 gap-8 md:gap-6 p-10 bg-black text-white">
+        <section className="flex flex-col items-start md:items-start justify-center space-y-4">
           <h4 className="text-lg font-semibold text-blue-400">Reach us</h4>
           <p className="text-base">
             Meta Cognitive Technologies Pvt Ltd <br />
@@ -39,10 +39,10 @@ const Footer: React.FC<FooterProps> = (props) => {
                 src={`${basepath}/footer_email.svg`}
               />
               <a
-                href="mailto:Hello@metacognitive.co.in"
+                href="mailto:support@metacognitive.co.in "
                 className="text-sm"
               >
-                Hello@metacognitive.co.in
+                support@metacognitive.co.in 
               </a>
             </div>
           </div>
@@ -102,9 +102,7 @@ const Footer: React.FC<FooterProps> = (props) => {
         <section className="flex flex-col items-start md:items-center space-y-4">
           <h4 className="text-lg font-semibold text-purple-600">Company</h4>
           <div className="flex flex-col space-y-2">
-            <Link href="/About" className="text-sm ">
-              Who We Are
-            </Link>
+
             <Link href="/Privacy" className="text-sm ">
               Privacy Policy
             </Link>

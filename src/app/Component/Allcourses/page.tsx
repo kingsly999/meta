@@ -1,5 +1,4 @@
 'use client'
-export const dynamic = "force-dynamic";
 import { useState, useEffect, Suspense } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import CourseCard from "../CourseCard/CourseCard";
@@ -8,11 +7,17 @@ import { useCourseManagement } from "@/app/hooks/useCourseManagement";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 import Certifications from "@/app/Certifications/page";
+//import { useSearchParams } from "next/navigation";
+import ClientSearchParams from "@/app/common/clientsearchparams";
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [activeTab, setActiveTab] = useState<"courses" | "certifications">("courses");
-
+  const [queryParams, setQueryParams] = useState<{ technology: string | null; filter: string | null; hub: string | null }>({
+    technology: null,
+    filter: null,
+    hub: null,
+  });
   const {
     courses,
     displayedCourses,
@@ -25,7 +30,7 @@ export default function Home() {
     setFilteredCourses,
     setCurrentFilters,
     coursesPerPage,
-  } = useCourseManagement(9);
+  } = useCourseManagement(9, queryParams.technology, queryParams.filter, queryParams.hub);
 
   useEffect(() => {
     setIsClient(true);
@@ -35,7 +40,7 @@ export default function Home() {
     return (
       <div className="bg-black min-h-screen">
         
-        <Header background="black" />
+        <Header  />
         <div className="container mx-auto px-4 py-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-800 rounded w-48 mb-8"></div>
@@ -60,9 +65,10 @@ export default function Home() {
 
   return (
     <div className="bg-black">
-      
+            <ClientSearchParams onParamsChange={setQueryParams} /> {/* ✅ Extract query params safely */}
+
       <main>
-        <Header background="black" />
+        <Header />
 
         <div className="container mx-auto px-4 py-8">
           <CourseNav activeTab={activeTab} onTabChange={setActiveTab} />
